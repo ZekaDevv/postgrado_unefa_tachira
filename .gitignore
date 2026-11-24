@@ -1,0 +1,71 @@
+# --- Variables de entorno y secretos ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# --- Dependencias ---
+node_modules/
+vendor/
+venv/
+.venv/
+env/
+
+# --- Compilación y distribución (Build) ---
+dist/
+build/
+out/
+target/
+*.egg-info/
+__pycache__/
+*.py[cod]
+
+# --- Logs y archivos temporales ---
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+
+# --- Editores e IDEs ---
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# --- Sistemas Operativos ---
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+*~
+
+# --- Cobertura de pruebas y caché ---
+coverage/
+.nyc_output/
+.pytest_cache/
+.cache/
+.eslintcache
+
+# --- Prisma ---
+
+server/src/generated/prisma
