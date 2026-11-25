@@ -173,6 +173,46 @@
     0 20px 36px -8px rgb(0 0 0 / 0.55), 0 4px 10px -4px rgb(0 0 0 / 0.35);
 }
 
+[data-login-light] {
+  color-scheme: light;
+
+  --bg-canvas: #f4f8fd;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --bg-surface-subtle: #eff6ff;
+  --bg-surface-hover: #dbeafe;
+  --bg-sidebar: #0c76e3;
+  --bg-sidebar-hover: #1d65bc;
+  --bg-sidebar-active: #2264b6;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #949393;
+  --text-inverse: #ffffff;
+
+  --color-brand: #0c76e3;
+  --color-brand-hover: #1d65bc;
+  --color-brand-subtle: rgb(12 118 227 / 0.1);
+  --color-on-brand: #ffffff;
+
+  --color-accent: #0c76e3;
+  --color-accent-hover: #2264b6;
+  --color-accent-subtle: rgb(12 118 227 / 0.12);
+  --color-on-accent: #ffffff;
+
+  --border-default: #dbe7f5;
+  --border-strong: #bfdbfe;
+  --ring-focus: #0c76e3;
+
+  --status-danger: #b91c1c;
+  --status-danger-bg: #fef2f2;
+  --status-danger-border: #fecaca;
+
+  --shadow-xs: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+  --shadow-sm:
+    0 1px 3px 0 rgb(15 23 42 / 0.06), 0 1px 2px -1px rgb(15 23 42 / 0.04);
+}
+
 /* ==========================================================================
    TAILWIND V4 THEME MAPPING
    Exposes semantic tokens as first-class utility classes (e.g., bg-surface,

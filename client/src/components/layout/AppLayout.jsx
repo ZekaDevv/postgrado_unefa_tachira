@@ -1,11 +1,25 @@
 import { useCallback, useState } from 'react'
-import { Outlet } from 'react-router'
+import { Outlet, useNavigate } from 'react-router'
+import { formatUserRole, getUserFullName } from '../../features/auth/authContext'
+import { useAuth } from '../../features/auth/useAuth'
 import { Navbar } from './Navbar'
 import { Sidebar } from './Sidebar'
 
 export function AppLayout({ user }) {
+  const { user: authUser, logout } = useAuth()
+  const navigate = useNavigate()
   const [isCollapsed, setIsCollapsed] = useState(false)
   const [isMobileOpen, setIsMobileOpen] = useState(false)
+
+  const currentUser =
+    user ??
+    (authUser
+      ? {
+          name: getUserFullName(authUser),
+          role: formatUserRole(authUser.rol),
+          avatarUrl: null,
+        }
+      : undefined)
 
   const handleToggleCollapse = useCallback(() => {
     setIsCollapsed((prev) => !prev)
@@ -19,6 +33,11 @@ export function AppLayout({ user }) {
     setIsMobileOpen(false)
   }, [])
 
+  const handleLogout = useCallback(() => {
+    logout()
+    navigate('/login', { replace: true })
+  }, [logout, navigate])
+
   return (
     <div className="flex h-dvh w-full overflow-hidden bg-canvas text-ink">
       <Sidebar
@@ -26,7 +45,8 @@ export function AppLayout({ user }) {
         isMobileOpen={isMobileOpen}
         onToggleCollapse={handleToggleCollapse}
         onCloseMobile={handleCloseMobile}
-        user={user}
+        user={currentUser}
+        onLogout={handleLogout}
       />
 
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">

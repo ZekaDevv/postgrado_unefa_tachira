@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { NavLink, useLocation } from 'react-router'
 import {
   ChevronDown,
+  LogOut,
   Moon,
   PanelLeftClose,
   PanelLeftOpen,
@@ -19,8 +20,8 @@ import { useTheme } from '../../hooks/useTheme'
 import { cn } from '../../utils/cn'
 
 const DEFAULT_USER = {
-  name: 'Dr. Carlos Méndez',
-  role: 'Coordinación de Postgrado',
+  name: 'Usuario',
+  role: 'Sesión activa',
   avatarUrl: null,
 }
 
@@ -99,60 +100,134 @@ function SidebarSettingsLink({ onNavigate }) {
   )
 }
 
-function SidebarFooter({ collapsedMode, user, isDark, onToggleTheme, onNavigate }) {
-  if (collapsedMode) {
-    return (
-      <div className="flex shrink-0 flex-col items-center gap-2 border-t border-edge-sidebar px-2 py-3">
-        <NavLink
-          to={PROFILE_ROUTE.path}
-          onClick={onNavigate}
-          aria-label={`${PROFILE_ROUTE.label}: ${user.name}`}
-          title={`${user.name} — ${user.role}`}
-          className={({ isActive }) =>
-            cn(
-              'flex h-9 w-9 items-center justify-center rounded-[var(--radius-md)] border transition-colors duration-150',
-              isActive
-                ? 'border-sidebar-accent/50 bg-sidebar-active'
-                : 'border-edge-sidebar bg-sidebar-hover/50 hover:bg-sidebar-hover',
-            )
-          }
-        >
-          <SidebarUserAvatar name={user.name} avatarUrl={user.avatarUrl} />
-        </NavLink>
-
-        <SidebarThemeButton isDark={isDark} onToggle={onToggleTheme} />
-        <SidebarSettingsLink onNavigate={onNavigate} />
-      </div>
-    )
-  }
-
+function SidebarUserMenu({
+  collapsedMode,
+  user,
+  isOpen,
+  isProfileActive,
+  onToggle,
+  onNavigate,
+  onLogout,
+}) {
   return (
-    <div className="flex shrink-0 items-center gap-1.5 border-t border-edge-sidebar px-2.5 py-2.5">
-      <NavLink
-        to={PROFILE_ROUTE.path}
-        onClick={onNavigate}
-        aria-label={`${PROFILE_ROUTE.label}: ${user.name}`}
+    <div
+      data-user-menu-root=""
+      className={cn('relative', !collapsedMode && 'min-w-0 flex-1')}
+    >
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-haspopup="menu"
+        aria-expanded={isOpen}
+        aria-label={`${user.name} — ${user.role}`}
         title={`${user.name} — ${user.role}`}
-        className={({ isActive }) =>
-          cn(
-            'flex min-w-0 flex-1 items-center gap-2 rounded-[var(--radius-md)] border px-2 py-1.5 text-left transition-colors duration-150',
-            isActive
-              ? 'border-sidebar-accent/50 bg-sidebar-active text-ink-sidebar-active'
-              : 'border-edge-sidebar bg-sidebar-hover/50 text-ink-sidebar hover:bg-sidebar-hover hover:text-ink-sidebar-active',
-          )
-        }
+        className={cn(
+          'border transition-colors duration-150',
+          collapsedMode
+            ? 'flex h-9 w-9 items-center justify-center rounded-[var(--radius-md)]'
+            : 'flex w-full min-w-0 items-center gap-2 rounded-[var(--radius-md)] px-2 py-1.5 text-left',
+          isOpen || isProfileActive
+            ? 'border-sidebar-accent/50 bg-sidebar-active text-ink-sidebar-active'
+            : 'border-edge-sidebar bg-sidebar-hover/50 text-ink-sidebar hover:bg-sidebar-hover hover:text-ink-sidebar-active',
+        )}
       >
         <SidebarUserAvatar name={user.name} avatarUrl={user.avatarUrl} />
-        <div className="min-w-0 flex-1 leading-tight">
-          <span className="block truncate text-xs font-semibold">
-            {user.name}
-          </span>
-          <span className="block truncate text-[11px] text-ink-sidebar-muted">
-            {user.role}
-          </span>
-        </div>
-      </NavLink>
+        {!collapsedMode && (
+          <div className="min-w-0 flex-1 leading-tight">
+            <span className="block truncate text-xs font-semibold">
+              {user.name}
+            </span>
+            <span className="block truncate text-[11px] text-ink-sidebar-muted">
+              {user.role}
+            </span>
+          </div>
+        )}
+      </button>
 
+      {isOpen && (
+        <div
+          role="menu"
+          aria-label="Opciones de usuario"
+          className={cn(
+            'z-50 rounded-[var(--radius-lg)] border border-edge bg-surface-elevated p-1.5 shadow-lg',
+            collapsedMode
+              ? 'absolute bottom-0 left-full ml-2.5 w-56'
+              : 'absolute bottom-full left-0 mb-2 w-full min-w-[208px]',
+          )}
+        >
+          <NavLink
+            to={PROFILE_ROUTE.path}
+            role="menuitem"
+            onClick={onNavigate}
+            className={({ isActive }) =>
+              cn(
+                'flex w-full items-center gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-2 text-sm transition-colors duration-150 focus-visible:outline-focus',
+                isActive
+                  ? 'bg-accent-subtle font-medium text-accent'
+                  : 'text-ink-secondary hover:bg-surface-subtle hover:text-ink',
+              )
+            }
+          >
+            <User
+              size={16}
+              strokeWidth={1.75}
+              aria-hidden="true"
+              className="shrink-0"
+            />
+            <span>Perfil de usuario</span>
+          </NavLink>
+
+          <div role="separator" className="my-1 border-t border-edge" />
+
+          <button
+            type="button"
+            role="menuitem"
+            onClick={onLogout}
+            className="flex w-full items-center gap-2.5 rounded-[var(--radius-sm)] bg-danger-bg px-2.5 py-2 text-left text-sm font-medium text-red-600 transition-colors duration-150 hover:bg-red-100 hover:text-red-700 focus-visible:outline-focus dark:bg-danger-bg dark:text-danger dark:hover:bg-danger/20"
+          >
+            <LogOut
+              size={16}
+              strokeWidth={1.75}
+              aria-hidden="true"
+              className="shrink-0"
+            />
+            <span>Cerrar sesión</span>
+          </button>
+        </div>
+      )}
+    </div>
+  )
+}
+
+function SidebarFooter({
+  collapsedMode,
+  user,
+  isDark,
+  isUserMenuOpen,
+  isProfileActive,
+  onToggleTheme,
+  onToggleUserMenu,
+  onNavigate,
+  onLogout,
+}) {
+  return (
+    <div
+      className={cn(
+        'flex shrink-0 border-t border-edge-sidebar',
+        collapsedMode
+          ? 'flex-col items-center gap-2 px-2 py-3'
+          : 'items-center gap-1.5 px-2.5 py-2.5',
+      )}
+    >
+      <SidebarUserMenu
+        collapsedMode={collapsedMode}
+        user={user}
+        isOpen={isUserMenuOpen}
+        isProfileActive={isProfileActive}
+        onToggle={onToggleUserMenu}
+        onNavigate={onNavigate}
+        onLogout={onLogout}
+      />
       <SidebarThemeButton isDark={isDark} onToggle={onToggleTheme} />
       <SidebarSettingsLink onNavigate={onNavigate} />
     </div>
@@ -314,15 +389,18 @@ export function Sidebar({
   onToggleCollapse,
   onCloseMobile,
   user = DEFAULT_USER,
+  onLogout,
 }) {
   const { pathname } = useLocation()
   const { isDark, toggleTheme } = useTheme()
   const activeSectionId = findSectionIdByPath(pathname)
+  const isProfileActive = pathname === PROFILE_ROUTE.path
 
   const [openSections, setOpenSections] = useState(() =>
     activeSectionId ? { [activeSectionId]: true } : {},
   )
   const [flyout, setFlyout] = useState(null)
+  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false)
   const flyoutRef = useRef(null)
 
   const handleToggleSection = useCallback((sectionId) => {
@@ -333,6 +411,7 @@ export function Sidebar({
   }, [])
 
   const handleOpenFlyout = useCallback((section, triggerElement) => {
+    setIsUserMenuOpen(false)
     setFlyout((prev) => {
       if (prev?.section.id === section.id) return null
       const rect = triggerElement.getBoundingClientRect()
@@ -350,15 +429,29 @@ export function Sidebar({
     })
   }, [])
 
+  const handleToggleUserMenu = useCallback(() => {
+    setFlyout(null)
+    setIsUserMenuOpen((prev) => !prev)
+  }, [])
+
   const handleToggleCollapseClick = useCallback(() => {
     setFlyout(null)
+    setIsUserMenuOpen(false)
     onToggleCollapse()
   }, [onToggleCollapse])
 
   const handleNavigate = useCallback(() => {
     setFlyout(null)
+    setIsUserMenuOpen(false)
     onCloseMobile()
   }, [onCloseMobile])
+
+  const handleLogoutClick = useCallback(() => {
+    setIsUserMenuOpen(false)
+    setFlyout(null)
+    onCloseMobile()
+    onLogout?.()
+  }, [onCloseMobile, onLogout])
 
   // Cerrar flyout al hacer clic fuera o presionar Escape
   useEffect(() => {
@@ -385,15 +478,36 @@ export function Sidebar({
     }
   }, [flyout])
 
-  // Cerrar drawer móvil con tecla Escape
+  // Cerrar menú de usuario al hacer clic fuera o presionar Escape
   useEffect(() => {
-    if (!isMobileOpen) return undefined
+    if (!isUserMenuOpen) return undefined
+
+    const handlePointerDown = (event) => {
+      if (event.target.closest?.('[data-user-menu-root]')) return
+      setIsUserMenuOpen(false)
+    }
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setIsUserMenuOpen(false)
+    }
+
+    document.addEventListener('mousedown', handlePointerDown)
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [isUserMenuOpen])
+
+  // Cerrar drawer móvil con tecla Escape (solo si el menú de usuario está cerrado)
+  useEffect(() => {
+    if (!isMobileOpen || isUserMenuOpen) return undefined
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') onCloseMobile()
     }
     document.addEventListener('keydown', handleKeyDown)
     return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [isMobileOpen, onCloseMobile])
+  }, [isMobileOpen, isUserMenuOpen, onCloseMobile])
 
   const renderSidebarContent = (collapsedMode, isDrawer = false) => (
     <div
@@ -480,8 +594,12 @@ export function Sidebar({
         collapsedMode={collapsedMode}
         user={user}
         isDark={isDark}
+        isUserMenuOpen={isUserMenuOpen}
+        isProfileActive={isProfileActive}
         onToggleTheme={toggleTheme}
+        onToggleUserMenu={handleToggleUserMenu}
         onNavigate={handleNavigate}
+        onLogout={handleLogoutClick}
       />
     </div>
   )
