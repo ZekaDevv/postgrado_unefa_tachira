@@ -1,0 +1,332 @@
+[
+  {
+    "id": "PA-001",
+    "cedula": "V-11.452.890",
+    "nombres": "Maria Jose",
+    "apellidos": "Fernandez",
+    "telefono": "0414-7124589",
+    "correo": "Maria_fenandez@gmail.com",
+    "gradoAcademico": "Doctorado",
+    "tituloProfesional": "Doctora en Innovaciones Educativas",
+    "procedencia": "Interno",
+    "institucionOrigen": "",
+    "recaudosExterno": {
+      "fondoNegroTitulo": false,
+      "sintesisCurricular": false,
+      "copiaCedula": false,
+      "declaracionNoParentesco": false
+    },
+    "condicion": "Ordinario",
+    "disponible": true,
+    "programas": [
+      "Doctorado en Innovaciones Educativas"
+    ],
+    "roles": [
+      "Docente",
+      "Tutor",
+      "Jurado",
+      "Miembro de Comité Académico"
+    ],
+    "lineasInvestigacion": [
+      "Innovación y Tecnología Educativa",
+      "Gerencia Estratégica y Desarrollo Organizacional"
+    ],
+    "tutoriasActivas": 4
+  },
+  {
+    "id": "PA-002",
+    "cedula": "V-09.834.120",
+    "nombres": "Julio César",
+    "apellidos": "Méndez",
+    "telefono": "0424-7083312",
+    "correo": "julio.mendez@unefa.edu.ve",
+    "gradoAcademico": "Postdoctorado",
+    "tituloProfesional": "Postdoctor en Ciencias Gerenciales",
+    "procedencia": "Interno",
+    "institucionOrigen": "",
+    "recaudosExterno": {
+      "fondoNegroTitulo": false,
+      "sintesisCurricular": false,
+      "copiaCedula": false,
+      "declaracionNoParentesco": false
+    },
+    "condicion": "Ordinario",
+    "disponible": true,
+    "programas": [
+      "Doctorado en Ciencias Gerenciales"
+    ],
+    "roles": [
+      "Docente",
+      "Tutor",
+      "Jurado",
+      "Miembro de Comité Académico"
+    ],
+    "lineasInvestigacion": [
+      "Gerencia Estratégica y Desarrollo Organizacional"
+    ],
+    "tutoriasActivas": 5
+  },
+  {
+    "id": "PA-003",
+    "cedula": "V-12.678.345",
+    "nombres": "Aída",
+    "apellidos": "Morales",
+    "telefono": "0416-6759014",
+    "correo": "aida.morales@unefa.edu.ve",
+    "gradoAcademico": "Doctorado",
+    "tituloProfesional": "Doctora en Ciencias Jurídicas",
+    "procedencia": "Interno",
+    "institucionOrigen": "",
+    "recaudosExterno": {
+      "fondoNegroTitulo": false,
+      "sintesisCurricular": false,
+      "copiaCedula": false,
+      "declaracionNoParentesco": false
+    },
+    "condicion": "Ordinario",
+    "disponible": true,
+    "programas": [
+      "Maestría en Ciencias Jurídicas"
+    ],
+    "roles": [
+      "Docente",
+      "Tutor",
+      "Miembro de Comité Académico"
+    ],
+    "lineasInvestigacion": [
+      "Derecho Público y Constitucional"
+    ],
+    "tutoriasActivas": 3
+  },
+  {
+    "id": "PA-004",
+    "cedula": "V-13.219.408",
+    "nombres": "Rafael Antonio",
+    "apellidos": "Zambrano Vivas",
+    "telefono": "0414-7458821",
+    "correo": "rafael.zambrano@unefa.edu.ve",
+    "gradoAcademico": "Doctorado",
+    "tituloProfesional": "Doctor en Ciencias Gerenciales",
+    "procedencia": "Interno",
+    "institucionOrigen": "",
+    "recaudosExterno": {
+      "fondoNegroTitulo": false,
+      "sintesisCurricular": false,
+      "copiaCedula": false,
+      "declaracionNoParentesco": false
+    },
+    "condicion": "Ordinario",
+    "disponible": true,
+    "programas": [
+      "Doctorado en Ciencias Gerenciales",
+      "Maestría en Gerencia de Recursos Humanos"
+    ],
+    "roles": [
+      "Docente",
+      "Tutor",
+      "Jurado",
+      "Miembro de Comité Académico"
+    ],
+    "lineasInvestigacion": [
+      "Gestión del Talento Humano",
+      "Gerencia Estratégica y Desarrollo Organizacional"
+    ],
+    "tutoriasActivas": 3
+  },
+  {
+    "id": "PA-005",
+    "cedula": "V-15.402.771",
+    "nombres": "Carmen Elena",
+    "apellidos": "Vivas Chacón",
+    "telefono": "0424-7319044",
+    "correo": "carmen.vivas@unefa.edu.ve",
+    "gradoAcademico": "Maestría",
+    "tituloProfesional": "Magíster Scientiarum en Gerencia Ambiental",
+    "procedencia": "Interno",
+    "institucionOrigen": "",
+    "recaudosExterno": {
+      "fondoNegroTitulo": false,
+      "sintesisCurricular": false,
+      "copiaCedula": false,
+      "declaracionNoParentesco": false
+    },
+    "condicion": "Contratado",
+    "disponible": true,
+    "programas": [
+      "Maestría en Gerencia Ambiental"
+    ],
+    "roles": [
+      "Docente",
+      "Tutor",
+      "Miembro de Comité Académico"
+    ],
+    "lineasInvestigacion": [
+      "Gestión y Saneamiento Ambiental"
+    ],
+    "tutoriasActivas": 2
+  },
+  {
+    "id": "PA-006",
+    "cedula": "V-10.184.593",
+    "nombres": "Héctor Luis",
+    "apellidos": "Chacón Contreras",
+    "telefono": "0414-7026190",
+    "correo": "hchacon.investigacion@gmail.com",
+    "gradoAcademico": "Postdoctorado",
+    "tituloProfesional": "Postdoctor en Ciencias de la Educación",
+    "procedencia": "Externo",
+    "institucionOrigen": "Universidad Nacional Experimental del Táchira (UNET)",
+    "recaudosExterno": {
+      "fondoNegroTitulo": true,
+      "sintesisCurricular": true,
+      "copiaCedula": true,
+      "declaracionNoParentesco": true
+    },
+    "condicion": "Invitado",
+    "disponible": true,
+    "programas": [
+      "Doctorado en Innovaciones Educativas",
+      "Doctorado en Ciencias Gerenciales"
+    ],
+    "roles": [
+      "Tutor",
+      "Jurado",
+      "Miembro de Comité Académico"
+    ],
+    "lineasInvestigacion": [
+      "Innovación y Tecnología Educativa",
+      "Gerencia Estratégica y Desarrollo Organizacional"
+    ],
+    "tutoriasActivas": 2
+  },
+  {
+    "id": "PA-007",
+    "cedula": "V-16.890.214",
+    "nombres": "Beatriz Eugenia",
+    "apellidos": "Parra Sánchez",
+    "telefono": "0412-6587410",
+    "correo": "beatriz.parra@unefa.edu.ve",
+    "gradoAcademico": "Maestría",
+    "tituloProfesional": "Magíster en Gerencia de Recursos Humanos",
+    "procedencia": "Interno",
+    "institucionOrigen": "",
+    "recaudosExterno": {
+      "fondoNegroTitulo": false,
+      "sintesisCurricular": false,
+      "copiaCedula": false,
+      "declaracionNoParentesco": false
+    },
+    "condicion": "Contratado",
+    "disponible": true,
+    "programas": [
+      "Maestría en Gerencia de Recursos Humanos"
+    ],
+    "roles": [
+      "Docente",
+      "Miembro de Comité Académico"
+    ],
+    "lineasInvestigacion": [
+      "Gestión del Talento Humano"
+    ],
+    "tutoriasActivas": 0
+  },
+  {
+    "id": "PA-008",
+    "cedula": "V-14.375.920",
+    "nombres": "Carlos Eduardo",
+    "apellidos": "Ramírez Osorio",
+    "telefono": "0416-3742209",
+    "correo": "cramirez.juridico@gmail.com",
+    "gradoAcademico": "Especialización",
+    "tituloProfesional": "Especialista en Derecho Procesal",
+    "procedencia": "Externo",
+    "institucionOrigen": "Universidad Católica del Táchira (UCAT)",
+    "recaudosExterno": {
+      "fondoNegroTitulo": true,
+      "sintesisCurricular": true,
+      "copiaCedula": true,
+      "declaracionNoParentesco": false
+    },
+    "condicion": "Invitado",
+    "disponible": false,
+    "programas": [
+      "Maestría en Ciencias Jurídicas"
+    ],
+    "roles": [
+      "Docente",
+      "Jurado"
+    ],
+    "lineasInvestigacion": [
+      "Derecho Público y Constitucional"
+    ],
+    "tutoriasActivas": 0
+  },
+  {
+    "id": "PA-009",
+    "cedula": "V-12.904.663",
+    "nombres": "Marisol",
+    "apellidos": "Quintero Pernía",
+    "telefono": "0414-9741156",
+    "correo": "marisol.quintero@ula.ve",
+    "gradoAcademico": "Doctorado",
+    "tituloProfesional": "Doctora en Gestión Ambiental",
+    "procedencia": "Externo",
+    "institucionOrigen": "Universidad de Los Andes (ULA) — Núcleo Táchira",
+    "recaudosExterno": {
+      "fondoNegroTitulo": true,
+      "sintesisCurricular": true,
+      "copiaCedula": true,
+      "declaracionNoParentesco": true
+    },
+    "condicion": "Invitado",
+    "disponible": true,
+    "programas": [
+      "Doctorado en Innovaciones Educativas",
+      "Maestría en Gerencia Ambiental"
+    ],
+    "roles": [
+      "Tutor",
+      "Jurado",
+      "Miembro de Comité Académico"
+    ],
+    "lineasInvestigacion": [
+      "Gestión y Saneamiento Ambiental",
+      "Innovación y Tecnología Educativa"
+    ],
+    "tutoriasActivas": 2
+  },
+  {
+    "id": "PA-010",
+    "cedula": "V-17.512.084",
+    "nombres": "Luis Alberto",
+    "apellidos": "Guerrero Márquez",
+    "telefono": "0424-7625530",
+    "correo": "luis.guerrero@unefa.edu.ve",
+    "gradoAcademico": "Maestría",
+    "tituloProfesional": "Magíster en Gerencia de Recursos Humanos",
+    "procedencia": "Interno",
+    "institucionOrigen": "",
+    "recaudosExterno": {
+      "fondoNegroTitulo": false,
+      "sintesisCurricular": false,
+      "copiaCedula": false,
+      "declaracionNoParentesco": false
+    },
+    "condicion": "Contratado",
+    "disponible": false,
+    "programas": [
+      "Maestría en Ciencias Jurídicas",
+      "Maestría en Gerencia de Recursos Humanos"
+    ],
+    "roles": [
+      "Docente",
+      "Tutor",
+      "Miembro de Comité Académico"
+    ],
+    "lineasInvestigacion": [
+      "Gestión del Talento Humano",
+      "Derecho Público y Constitucional"
+    ],
+    "tutoriasActivas": 1
+  }
+]

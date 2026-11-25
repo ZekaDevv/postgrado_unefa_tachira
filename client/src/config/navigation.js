@@ -12,6 +12,13 @@ import {
   Users,
 } from 'lucide-react'
 
+export const PERSONAL_ACADEMICO_PATHS = {
+  base: '/personal-academico',
+  directorio: '/personal-academico/directorio',
+  asignacionesCarga: '/personal-academico/asignaciones-carga',
+  comitesAcademicos: '/personal-academico/comites-academicos',
+}
+
 export const NAVIGATION_ITEMS = [
   {
     id: 'inicio',
@@ -105,17 +112,17 @@ export const NAVIGATION_ITEMS = [
       {
         id: 'personal-directorio',
         label: 'Directorio',
-        path: '/personal-academico/directorio',
+        path: PERSONAL_ACADEMICO_PATHS.directorio,
       },
       {
         id: 'personal-asignaciones-carga',
         label: 'Asignaciones y Carga',
-        path: '/personal-academico/asignaciones-carga',
+        path: PERSONAL_ACADEMICO_PATHS.asignacionesCarga,
       },
       {
         id: 'personal-comites-academicos',
         label: 'Comités Académicos',
-        path: '/personal-academico/comites-academicos',
+        path: PERSONAL_ACADEMICO_PATHS.comitesAcademicos,
       },
     ],
   },
