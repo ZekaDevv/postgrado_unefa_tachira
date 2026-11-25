@@ -1,41 +1,14 @@
-import { Menu, Moon, Sun, User } from 'lucide-react'
-import { useTheme } from '../../hooks/useTheme'
-import { cn } from '../../utils/cn'
+import { useLocation } from 'react-router'
+import { ChevronRight, Menu } from 'lucide-react'
+import { findRouteMetaByPath } from '../../config/navigation'
 
-const DEFAULT_USER = {
-  name: 'Dr. Carlos Méndez',
-  role: 'Coordinación de Postgrado',
-  avatarUrl: null,
-}
-
-function UserAvatar({ name, avatarUrl }) {
-  if (avatarUrl) {
-    return (
-      <img
-        src={avatarUrl}
-        alt={`Foto de perfil de ${name}`}
-        className="h-9 w-9 shrink-0 rounded-full border border-edge object-cover"
-      />
-    )
-  }
-
-  return (
-    <div
-      aria-hidden="true"
-      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-edge-strong bg-brand-subtle text-brand"
-    >
-      <User size={18} strokeWidth={1.75} />
-    </div>
-  )
-}
-
-export function Navbar({ onOpenMobileMenu, user = DEFAULT_USER }) {
-  const { isDark, toggleTheme } = useTheme()
+export function Navbar({ onOpenMobileMenu }) {
+  const { pathname } = useLocation()
+  const routeMeta = findRouteMetaByPath(pathname)
 
   return (
     <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-edge bg-surface px-4 sm:px-6">
-      {/* Izquierda: Trigger móvil */}
-      <div className="flex min-w-0 items-center">
+      <div className="flex min-w-0 items-center gap-3">
         <button
           type="button"
           onClick={onOpenMobileMenu}
@@ -44,49 +17,32 @@ export function Navbar({ onOpenMobileMenu, user = DEFAULT_USER }) {
         >
           <Menu size={18} strokeWidth={1.75} aria-hidden="true" />
         </button>
-      </div>
 
-      {/* Derecha: Botón Dark Mode + Espacio de usuario (foto y nombre) */}
-      <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
-        <button
-          type="button"
-          onClick={toggleTheme}
-          aria-label={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
-          aria-pressed={isDark}
-          title={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
-          className={cn(
-            'flex h-9.5 w-9.5 items-center justify-center rounded-[var(--radius-md)] border shadow-xs transition-colors duration-150',
-            isDark
-              ? 'border-edge bg-surface text-ink-secondary hover:border-edge-strong hover:bg-surface-subtle hover:text-ink'
-              : 'border-edge bg-surface text-amber-500 hover:border-amber-300 hover:bg-amber-50/60 hover:text-amber-600',
-          )}
+        <nav
+          aria-label="Ubicación actual"
+          className="flex min-w-0 items-center gap-1.5 text-sm"
         >
-          {isDark ? (
-            <Moon size={18} strokeWidth={1.75} aria-hidden="true" />
+          {routeMeta?.sectionLabel ? (
+            <>
+              <span className="hidden truncate text-ink-muted sm:inline">
+                {routeMeta.sectionLabel}
+              </span>
+              <ChevronRight
+                size={14}
+                strokeWidth={1.75}
+                aria-hidden="true"
+                className="hidden shrink-0 text-ink-muted sm:inline"
+              />
+              <span className="truncate font-medium text-ink">
+                {routeMeta.label}
+              </span>
+            </>
           ) : (
-            <Sun
-              size={18}
-              strokeWidth={1.75}
-              className="fill-amber-400/25 text-amber-500"
-              aria-hidden="true"
-            />
+            <span className="truncate font-medium text-ink">
+              {routeMeta?.label ?? 'Postgrado UNEFA Táchira'}
+            </span>
           )}
-        </button>
-
-        <div
-          aria-label="Perfil de usuario"
-          className="flex items-center gap-2.5 rounded-[var(--radius-md)] border border-edge bg-surface-subtle/50 py-1 pr-3 pl-1.5"
-        >
-          <UserAvatar name={user.name} avatarUrl={user.avatarUrl} />
-          <div className="hidden flex-col text-left leading-tight sm:flex">
-            <span className="max-w-[180px] truncate text-sm font-medium text-ink">
-              {user.name}
-            </span>
-            <span className="max-w-[180px] truncate text-[11px] text-ink-muted">
-              {user.role}
-            </span>
-          </div>
-        </div>
+        </nav>
       </div>
     </header>
   )

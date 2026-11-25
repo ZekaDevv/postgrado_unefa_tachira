@@ -4,26 +4,35 @@ import {
   ClipboardCheck,
   FileText,
   GraduationCap,
+  Home,
   LayoutDashboard,
   Settings,
+  SlidersHorizontal,
+  User,
   Users,
 } from 'lucide-react'
 
 export const NAVIGATION_ITEMS = [
   {
-    id: 'dashboard',
-    label: 'Dashboard',
+    id: 'inicio',
+    label: 'Inicio',
+    icon: Home,
+    path: '/inicio',
+  },
+  {
+    id: 'panel-control',
+    label: 'Panel de Control',
     icon: LayoutDashboard,
     children: [
       {
-        id: 'dashboard-resumen',
-        label: 'Resumen',
-        path: '/dashboard/resumen',
+        id: 'panel-resumen-ejecutivo',
+        label: 'Resumen Ejecutivo',
+        path: '/panel-control/resumen-ejecutivo',
       },
       {
-        id: 'dashboard-consultas',
-        label: 'Consultas',
-        path: '/dashboard/consultas',
+        id: 'panel-alertas-consultas',
+        label: 'Alertas y Consultas',
+        path: '/panel-control/alertas-consultas',
       },
     ],
   },
@@ -33,58 +42,58 @@ export const NAVIGATION_ITEMS = [
     icon: Users,
     children: [
       {
-        id: 'participantes-registro-admision',
-        label: 'Registro y Admisión',
-        path: '/participantes/registro-admision',
+        id: 'participantes-admision-ingreso',
+        label: 'Admisión e Ingreso',
+        path: '/participantes/admision-ingreso',
       },
       {
-        id: 'participantes-gestion-academica',
-        label: 'Gestión Académica',
-        path: '/participantes/gestion-academica',
+        id: 'participantes-trayectoria-academica',
+        label: 'Trayectoria Académica',
+        path: '/participantes/trayectoria-academica',
       },
       {
-        id: 'participantes-tramites-generales',
-        label: 'Trámites Generales',
-        path: '/participantes/tramites-generales',
+        id: 'participantes-movimientos-egreso',
+        label: 'Movimientos y Egreso',
+        path: '/participantes/movimientos-egreso',
       },
     ],
   },
   {
-    id: 'programacion-academica',
-    label: 'Programación Académica',
+    id: 'programacion',
+    label: 'Programación',
     icon: CalendarRange,
     children: [
       {
-        id: 'programacion-planificacion-periodos',
-        label: 'Planificación de Periodos',
-        path: '/programacion-academica/planificacion-periodos',
+        id: 'programacion-periodos-oferta',
+        label: 'Períodos y Oferta',
+        path: '/programacion/periodos-oferta',
       },
       {
-        id: 'programacion-control-ejecucion',
-        label: 'Control de Ejecución',
-        path: '/programacion-academica/control-ejecucion',
+        id: 'programacion-ejecucion-actas',
+        label: 'Ejecución y Actas',
+        path: '/programacion/ejecucion-actas',
       },
     ],
   },
   {
     id: 'investigacion',
-    label: 'Investigación y Trabajos de Grado',
+    label: 'Investigación',
     icon: GraduationCap,
     children: [
       {
-        id: 'investigacion-gestion-proyecto',
-        label: 'Gestión de Proyecto',
-        path: '/investigacion/gestion-proyecto',
+        id: 'investigacion-proyectos-lineas',
+        label: 'Proyectos y Líneas',
+        path: '/investigacion/proyectos-lineas',
       },
       {
-        id: 'investigacion-revisiones-entregas',
-        label: 'Revisiones y Entregas',
-        path: '/investigacion/revisiones-entregas',
+        id: 'investigacion-entrevistas-revisiones',
+        label: 'Entrevistas y Revisiones',
+        path: '/investigacion/entrevistas-revisiones',
       },
       {
-        id: 'investigacion-fase-evaluacion',
-        label: 'Fase de Evaluación',
-        path: '/investigacion/fase-evaluacion',
+        id: 'investigacion-defensas-veredictos',
+        label: 'Defensas y Veredictos',
+        path: '/investigacion/defensas-veredictos',
       },
     ],
   },
@@ -103,76 +112,123 @@ export const NAVIGATION_ITEMS = [
         label: 'Asignaciones y Carga',
         path: '/personal-academico/asignaciones-carga',
       },
+      {
+        id: 'personal-comites-academicos',
+        label: 'Comités Académicos',
+        path: '/personal-academico/comites-academicos',
+      },
     ],
   },
   {
-    id: 'tramites-administrativos',
-    label: 'Trámites Administrativos',
+    id: 'tramites',
+    label: 'Trámites',
     icon: FileText,
     children: [
       {
-        id: 'tramites-gestion-expedientes',
-        label: 'Gestión y Expedientes',
-        path: '/tramites-administrativos/gestion-expedientes',
+        id: 'tramites-solicitudes',
+        label: 'Solicitudes',
+        path: '/tramites/solicitudes',
       },
       {
-        id: 'tramites-catalogo-solicitudes',
-        label: 'Catálogo y Solicitudes',
-        path: '/tramites-administrativos/catalogo-solicitudes',
+        id: 'tramites-expedientes',
+        label: 'Expedientes',
+        path: '/tramites/expedientes',
       },
       {
         id: 'tramites-seguimiento',
         label: 'Seguimiento',
-        path: '/tramites-administrativos/seguimiento',
+        path: '/tramites/seguimiento',
       },
     ],
   },
   {
-    id: 'planificacion-compromisos',
-    label: 'Planificación y Compromisos',
+    id: 'planificacion',
+    label: 'Planificación',
     icon: ClipboardCheck,
     children: [
       {
-        id: 'planificacion-agenda-institucional',
-        label: 'Agenda Institucional',
-        path: '/planificacion-compromisos/agenda-institucional',
+        id: 'planificacion-calendario-maestro',
+        label: 'Calendario Maestro',
+        path: '/planificacion/calendario-maestro',
       },
       {
-        id: 'planificacion-control-ejecucion',
-        label: 'Control de Ejecución',
-        path: '/planificacion-compromisos/control-ejecucion',
+        id: 'planificacion-compromisos-acuerdos',
+        label: 'Compromisos y Acuerdos',
+        path: '/planificacion/compromisos-acuerdos',
       },
     ],
   },
   {
-    id: 'configuracion-administracion',
-    label: 'Configuración y Administración',
-    icon: Settings,
+    id: 'administracion',
+    label: 'Administración',
+    icon: SlidersHorizontal,
     children: [
       {
-        id: 'configuracion-seguridad-accesos',
-        label: 'Seguridad y Accesos',
-        path: '/configuracion/seguridad-accesos',
+        id: 'administracion-programas-catalogos',
+        label: 'Programas y Catálogos',
+        path: '/administracion/programas-catalogos',
       },
       {
-        id: 'configuracion-catalogos-sistema',
-        label: 'Catálogos del Sistema',
-        path: '/configuracion/catalogos-sistema',
+        id: 'administracion-usuarios-permisos',
+        label: 'Usuarios y Permisos',
+        path: '/administracion/usuarios-permisos',
       },
       {
-        id: 'configuracion-historiales-acciones',
-        label: 'Historiales de acciones',
-        path: '/configuracion/historiales-acciones',
+        id: 'administracion-auditoria-respaldos',
+        label: 'Auditoría y Respaldos',
+        path: '/administracion/auditoria-respaldos',
       },
     ],
   },
 ]
 
-export const ALL_NAV_ROUTES = NAVIGATION_ITEMS.flatMap((section) =>
-  section.children.map((child) => ({
-    ...child,
-    sectionId: section.id,
-    sectionLabel: section.label,
-    sectionIcon: section.icon,
+export const DEFAULT_ROUTE_PATH = '/inicio'
+
+export const PROFILE_ROUTE = {
+  id: 'perfil',
+  label: 'Perfil de Usuario',
+  path: '/perfil',
+  icon: User,
+}
+
+export const CONFIG_ROUTE = {
+  id: 'configuracion',
+  label: 'Configuración y Administración',
+  path: '/configuracion',
+  icon: Settings,
+}
+
+export const UTILITY_ROUTES = [PROFILE_ROUTE, CONFIG_ROUTE]
+
+export const ALL_NAV_ROUTES = [
+  ...NAVIGATION_ITEMS.flatMap((section) => {
+    if (!section.children?.length) {
+      return [
+        {
+          id: section.id,
+          label: section.label,
+          path: section.path,
+          sectionId: null,
+          sectionLabel: null,
+          sectionIcon: section.icon,
+        },
+      ]
+    }
+    return section.children.map((child) => ({
+      ...child,
+      sectionId: section.id,
+      sectionLabel: section.label,
+      sectionIcon: section.icon,
+    }))
+  }),
+  ...UTILITY_ROUTES.map((route) => ({
+    ...route,
+    sectionId: null,
+    sectionLabel: null,
+    sectionIcon: route.icon,
   })),
-)
+]
+
+export function findRouteMetaByPath(pathname) {
+  return ALL_NAV_ROUTES.find((route) => route.path === pathname) ?? null
+}

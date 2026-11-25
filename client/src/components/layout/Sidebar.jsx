@@ -1,14 +1,162 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { NavLink, useLocation } from 'react-router'
-import { ChevronDown, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react'
-import { NAVIGATION_ITEMS } from '../../config/navigation'
+import {
+  ChevronDown,
+  Moon,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Settings,
+  Sun,
+  User,
+  X,
+} from 'lucide-react'
+import {
+  CONFIG_ROUTE,
+  NAVIGATION_ITEMS,
+  PROFILE_ROUTE,
+} from '../../config/navigation'
+import { useTheme } from '../../hooks/useTheme'
 import { cn } from '../../utils/cn'
+
+const DEFAULT_USER = {
+  name: 'Dr. Carlos Méndez',
+  role: 'Coordinación de Postgrado',
+  avatarUrl: null,
+}
 
 function findSectionIdByPath(pathname) {
   const match = NAVIGATION_ITEMS.find((section) =>
-    section.children.some((child) => pathname === child.path),
+    section.children?.some((child) => pathname === child.path),
   )
   return match?.id ?? null
+}
+
+function SidebarUserAvatar({ name, avatarUrl }) {
+  if (avatarUrl) {
+    return (
+      <img
+        src={avatarUrl}
+        alt={`Foto de perfil de ${name}`}
+        className="h-8 w-8 shrink-0 rounded-full border border-edge-sidebar object-cover"
+      />
+    )
+  }
+
+  return (
+    <div
+      aria-hidden="true"
+      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-edge-sidebar bg-sidebar-active-subtle text-ink-sidebar-active"
+    >
+      <User size={16} strokeWidth={1.75} />
+    </div>
+  )
+}
+
+function SidebarThemeButton({ isDark, onToggle }) {
+  const label = isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'
+
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-label={label}
+      aria-pressed={isDark}
+      title={label}
+      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-edge-sidebar bg-sidebar-hover/50 text-ink-sidebar transition-colors duration-150 hover:bg-sidebar-hover hover:text-ink-sidebar-active"
+    >
+      {isDark ? (
+        <Moon size={17} strokeWidth={1.75} aria-hidden="true" />
+      ) : (
+        <Sun
+          size={17}
+          strokeWidth={1.75}
+          className="fill-sidebar-sun/25 text-sidebar-sun"
+          aria-hidden="true"
+        />
+      )}
+    </button>
+  )
+}
+
+function SidebarSettingsLink({ onNavigate }) {
+  return (
+    <NavLink
+      to={CONFIG_ROUTE.path}
+      onClick={onNavigate}
+      aria-label={CONFIG_ROUTE.label}
+      title={CONFIG_ROUTE.label}
+      className={({ isActive }) =>
+        cn(
+          'flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-md)] border transition-colors duration-150',
+          isActive
+            ? 'border-sidebar-accent/50 bg-sidebar-active text-sidebar-accent'
+            : 'border-edge-sidebar bg-sidebar-hover/50 text-ink-sidebar hover:bg-sidebar-hover hover:text-ink-sidebar-active',
+        )
+      }
+    >
+      <Settings size={17} strokeWidth={1.75} aria-hidden="true" />
+    </NavLink>
+  )
+}
+
+function SidebarFooter({ collapsedMode, user, isDark, onToggleTheme, onNavigate }) {
+  if (collapsedMode) {
+    return (
+      <div className="flex shrink-0 flex-col items-center gap-2 border-t border-edge-sidebar px-2 py-3">
+        <NavLink
+          to={PROFILE_ROUTE.path}
+          onClick={onNavigate}
+          aria-label={`${PROFILE_ROUTE.label}: ${user.name}`}
+          title={`${user.name} — ${user.role}`}
+          className={({ isActive }) =>
+            cn(
+              'flex h-9 w-9 items-center justify-center rounded-[var(--radius-md)] border transition-colors duration-150',
+              isActive
+                ? 'border-sidebar-accent/50 bg-sidebar-active'
+                : 'border-edge-sidebar bg-sidebar-hover/50 hover:bg-sidebar-hover',
+            )
+          }
+        >
+          <SidebarUserAvatar name={user.name} avatarUrl={user.avatarUrl} />
+        </NavLink>
+
+        <SidebarThemeButton isDark={isDark} onToggle={onToggleTheme} />
+        <SidebarSettingsLink onNavigate={onNavigate} />
+      </div>
+    )
+  }
+
+  return (
+    <div className="flex shrink-0 items-center gap-1.5 border-t border-edge-sidebar px-2.5 py-2.5">
+      <NavLink
+        to={PROFILE_ROUTE.path}
+        onClick={onNavigate}
+        aria-label={`${PROFILE_ROUTE.label}: ${user.name}`}
+        title={`${user.name} — ${user.role}`}
+        className={({ isActive }) =>
+          cn(
+            'flex min-w-0 flex-1 items-center gap-2 rounded-[var(--radius-md)] border px-2 py-1.5 text-left transition-colors duration-150',
+            isActive
+              ? 'border-sidebar-accent/50 bg-sidebar-active text-ink-sidebar-active'
+              : 'border-edge-sidebar bg-sidebar-hover/50 text-ink-sidebar hover:bg-sidebar-hover hover:text-ink-sidebar-active',
+          )
+        }
+      >
+        <SidebarUserAvatar name={user.name} avatarUrl={user.avatarUrl} />
+        <div className="min-w-0 flex-1 leading-tight">
+          <span className="block truncate text-xs font-semibold">
+            {user.name}
+          </span>
+          <span className="block truncate text-[11px] text-ink-sidebar-muted">
+            {user.role}
+          </span>
+        </div>
+      </NavLink>
+
+      <SidebarThemeButton isDark={isDark} onToggle={onToggleTheme} />
+      <SidebarSettingsLink onNavigate={onNavigate} />
+    </div>
+  )
 }
 
 function SidebarNavItem({
@@ -22,6 +170,51 @@ function SidebarNavItem({
   onNavigate,
 }) {
   const Icon = section.icon
+  const hasChildren = Boolean(section.children?.length)
+
+  if (!hasChildren) {
+    return (
+      <li>
+        <NavLink
+          to={section.path}
+          onClick={onNavigate}
+          aria-label={isCollapsed ? section.label : undefined}
+          title={isCollapsed ? section.label : undefined}
+          className={({ isActive }) =>
+            cn(
+              'group flex w-full items-center rounded-[var(--radius-md)] text-left text-sm font-medium transition-colors duration-150',
+              isCollapsed ? 'justify-center px-2 py-2.5' : 'gap-3 px-3 py-2.5',
+              isActive
+                ? 'bg-sidebar-active text-ink-sidebar-active'
+                : 'text-ink-sidebar/85 hover:bg-sidebar-hover hover:text-ink-sidebar-active',
+            )
+          }
+        >
+          {({ isActive }) => (
+            <>
+              <Icon
+                size={18}
+                strokeWidth={1.75}
+                aria-hidden="true"
+                className={cn(
+                  'shrink-0 transition-colors duration-150',
+                  isActive
+                    ? 'text-sidebar-accent'
+                    : 'text-ink-sidebar-muted group-hover:text-ink-sidebar-active',
+                )}
+              />
+              {!isCollapsed && (
+                <span className="min-w-0 flex-1 leading-snug">
+                  {section.label}
+                </span>
+              )}
+            </>
+          )}
+        </NavLink>
+      </li>
+    )
+  }
+
   const submenuId = `sidebar-submenu-${section.id}`
 
   return (
@@ -44,8 +237,8 @@ function SidebarNavItem({
           'group flex w-full items-center rounded-[var(--radius-md)] text-left text-sm font-medium transition-colors duration-150',
           isCollapsed ? 'justify-center px-2 py-2.5' : 'gap-3 px-3 py-2.5',
           isSectionActive || isFlyoutOpen
-            ? 'bg-sidebar-active text-on-brand'
-            : 'text-ink-sidebar/85 hover:bg-sidebar-hover hover:text-on-brand',
+            ? 'bg-sidebar-active text-ink-sidebar-active'
+            : 'text-ink-sidebar/85 hover:bg-sidebar-hover hover:text-ink-sidebar-active',
         )}
       >
         <Icon
@@ -55,8 +248,8 @@ function SidebarNavItem({
           className={cn(
             'shrink-0 transition-colors duration-150',
             isSectionActive || isFlyoutOpen
-              ? 'text-accent'
-              : 'text-ink-sidebar-muted group-hover:text-ink-sidebar',
+              ? 'text-sidebar-accent'
+              : 'text-ink-sidebar-muted group-hover:text-ink-sidebar-active',
           )}
         />
 
@@ -69,7 +262,7 @@ function SidebarNavItem({
               aria-hidden="true"
               className={cn(
                 'shrink-0 text-ink-sidebar-muted transition-transform duration-200',
-                isExpanded && 'rotate-180 text-ink-sidebar',
+                isExpanded && 'rotate-180 text-ink-sidebar-active',
               )}
             />
           </>
@@ -98,8 +291,8 @@ function SidebarNavItem({
                       cn(
                         'block rounded-[var(--radius-sm)] px-2.5 py-2 text-[13px] leading-snug transition-colors duration-150',
                         isActive
-                          ? 'bg-accent/20 font-medium text-on-brand'
-                          : 'text-ink-sidebar-muted hover:bg-sidebar-hover hover:text-ink-sidebar',
+                          ? 'bg-sidebar-active-subtle font-medium text-ink-sidebar-active'
+                          : 'text-ink-sidebar-muted hover:bg-sidebar-hover hover:text-ink-sidebar-active',
                       )
                     }
                   >
@@ -120,13 +313,15 @@ export function Sidebar({
   isMobileOpen,
   onToggleCollapse,
   onCloseMobile,
+  user = DEFAULT_USER,
 }) {
   const { pathname } = useLocation()
+  const { isDark, toggleTheme } = useTheme()
   const activeSectionId = findSectionIdByPath(pathname)
 
-  const [openSections, setOpenSections] = useState(() => ({
-    [activeSectionId || NAVIGATION_ITEMS[0].id]: true,
-  }))
+  const [openSections, setOpenSections] = useState(() =>
+    activeSectionId ? { [activeSectionId]: true } : {},
+  )
   const [flyout, setFlyout] = useState(null)
   const flyoutRef = useRef(null)
 
@@ -201,7 +396,10 @@ export function Sidebar({
   }, [isMobileOpen, onCloseMobile])
 
   const renderSidebarContent = (collapsedMode, isDrawer = false) => (
-    <div className="flex h-full flex-col bg-sidebar text-ink-sidebar">
+    <div
+      data-sidebar=""
+      className="flex h-full flex-col bg-sidebar text-ink-sidebar"
+    >
       {/* Encabezado de la Sidebar: Título + Botón Colapsar/Expandir */}
       <div
         className={cn(
@@ -211,7 +409,7 @@ export function Sidebar({
       >
         {!collapsedMode && (
           <div className="min-w-0 flex-1">
-            <span className="block truncate font-serif text-[15px] font-semibold tracking-tight text-on-brand">
+            <span className="block truncate font-brand text-[15px] font-semibold tracking-tight text-ink-sidebar-active">
               Postgrado UNEFA Táchira
             </span>
           </div>
@@ -222,7 +420,7 @@ export function Sidebar({
             type="button"
             onClick={onCloseMobile}
             aria-label="Cerrar menú de navegación"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-edge-sidebar bg-sidebar-hover/60 text-ink-sidebar transition-colors duration-150 hover:bg-sidebar-hover hover:text-on-brand"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-edge-sidebar bg-sidebar-hover/60 text-ink-sidebar transition-colors duration-150 hover:bg-sidebar-hover hover:text-ink-sidebar-active"
           >
             <X size={18} strokeWidth={1.75} aria-hidden="true" />
           </button>
@@ -237,7 +435,7 @@ export function Sidebar({
             }
             aria-expanded={!collapsedMode}
             title={collapsedMode ? 'Expandir menú' : 'Colapsar menú'}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-edge-sidebar bg-sidebar-hover/60 text-ink-sidebar transition-colors duration-150 hover:bg-sidebar-hover hover:text-on-brand"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-edge-sidebar bg-sidebar-hover/60 text-ink-sidebar transition-colors duration-150 hover:bg-sidebar-hover hover:text-ink-sidebar-active"
           >
             {collapsedMode ? (
               <PanelLeftOpen size={18} strokeWidth={1.75} aria-hidden="true" />
@@ -276,6 +474,15 @@ export function Sidebar({
           })}
         </ul>
       </nav>
+
+      {/* Pie de Sidebar: Perfil + Modo Claro/Oscuro + Configuración */}
+      <SidebarFooter
+        collapsedMode={collapsedMode}
+        user={user}
+        isDark={isDark}
+        onToggleTheme={toggleTheme}
+        onNavigate={handleNavigate}
+      />
     </div>
   )
 
@@ -286,7 +493,7 @@ export function Sidebar({
         aria-label="Barra lateral de navegación"
         className={cn(
           'hidden h-full shrink-0 border-r border-edge-sidebar transition-[width] duration-200 ease-out lg:block',
-          isCollapsed ? 'w-[72px]' : 'w-68',
+          isCollapsed ? 'w-[72px]' : 'w-72',
         )}
       >
         {renderSidebarContent(isCollapsed, false)}

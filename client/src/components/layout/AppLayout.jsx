@@ -3,7 +3,7 @@ import { Outlet } from 'react-router'
 import { Navbar } from './Navbar'
 import { Sidebar } from './Sidebar'
 
-export function AppLayout() {
+export function AppLayout({ user }) {
   const [isCollapsed, setIsCollapsed] = useState(false)
   const [isMobileOpen, setIsMobileOpen] = useState(false)
 
@@ -26,6 +26,7 @@ export function AppLayout() {
         isMobileOpen={isMobileOpen}
         onToggleCollapse={handleToggleCollapse}
         onCloseMobile={handleCloseMobile}
+        user={user}
       />
 
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
