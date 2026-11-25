@@ -51,7 +51,7 @@ export const RECAUDOS_EXTERNOS = [
   { key: 'declaracionNoParentesco', label: 'Declaración de no parentesco' },
 ]
 
-const STORAGE_KEY = 'unefa-postgrado-personal-academico-v2'
+const STORAGE_KEY = 'unefa-postgrado-personal-academico-v4'
 
 const EMPTY_RECAUDOS = {
   fondoNegroTitulo: false,

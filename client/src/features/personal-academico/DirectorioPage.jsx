@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   BarChart3,
   CheckCircle2,
   ChevronDown,
   Eye,
+  FileDown,
   Pencil,
   RotateCcw,
   Search,
@@ -14,6 +15,7 @@ import {
 import { Button } from '../../components/ui/Button'
 import { Input } from '../../components/ui/Input'
 import { cn } from '../../utils/cn'
+import { ExportarPersonalModal } from './ExportarPersonalModal'
 import { PersonalDetalleModal } from './PersonalDetalleModal'
 import { PersonalFormModal } from './PersonalFormModal'
 import {
@@ -48,12 +50,43 @@ export function DirectorioPage() {
 
   const [isSummaryOpen, setIsSummaryOpen] = useState(true)
   const [isFormOpen, setIsFormOpen] = useState(false)
+  const [isExportModalOpen, setIsExportModalOpen] = useState(false)
   const [editingPerson, setEditingPerson] = useState(null)
   const [viewingPersonId, setViewingPersonId] = useState(null)
+  const [selectedIds, setSelectedIds] = useState([])
+
+  const headerCheckboxRef = useRef(null)
 
   const viewingPerson = viewingPersonId
     ? (personal.find((item) => item.id === viewingPersonId) ?? null)
     : null
+
+  // Lógica de selección de checkboxes
+  const visibleIds = filteredPersonal.map((person) => person.id)
+  const allVisibleSelected =
+    visibleIds.length > 0 && visibleIds.every((id) => selectedIds.includes(id))
+  const someVisibleSelected =
+    visibleIds.some((id) => selectedIds.includes(id)) && !allVisibleSelected
+
+  useEffect(() => {
+    if (headerCheckboxRef.current) {
+      headerCheckboxRef.current.indeterminate = someVisibleSelected
+    }
+  }, [someVisibleSelected])
+
+  const handleToggleSelectAll = () => {
+    if (allVisibleSelected) {
+      setSelectedIds((prev) => prev.filter((id) => !visibleIds.includes(id)))
+    } else {
+      setSelectedIds((prev) => Array.from(new Set([...prev, ...visibleIds])))
+    }
+  }
+
+  const handleToggleSelectRow = (id) => {
+    setSelectedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    )
+  }
 
   const handleOpenCreate = () => {
     setEditingPerson(null)
@@ -89,15 +122,33 @@ export function DirectorioPage() {
           </h1>
         </div>
 
-        <Button
-          variant="primary"
-          size="md"
-          onClick={handleOpenCreate}
-          className="shrink-0 self-start sm:self-auto"
-        >
-          <UserPlus size={16} strokeWidth={1.75} aria-hidden="true" />
-          <span>Registrar Personal</span>
-        </Button>
+        {/* Acciones principales superiores */}
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            variant="secondary"
+            size="md"
+            onClick={() => setIsExportModalOpen(true)}
+            className="shrink-0"
+          >
+            <FileDown size={16} strokeWidth={1.75} aria-hidden="true" />
+            <span>Exportar Listado</span>
+            {selectedIds.length > 0 && (
+              <span className="ml-1 rounded-[var(--radius-xs)] bg-accent-subtle px-1.5 py-0.2 font-mono text-xs font-semibold text-accent">
+                {selectedIds.length}
+              </span>
+            )}
+          </Button>
+
+          <Button
+            variant="primary"
+            size="md"
+            onClick={handleOpenCreate}
+            className="shrink-0"
+          >
+            <UserPlus size={16} strokeWidth={1.75} aria-hidden="true" />
+            <span>Registrar Personal</span>
+          </Button>
+        </div>
       </div>
 
       {/* Resumen estadístico minimalista y desplegable */}
@@ -289,11 +340,33 @@ export function DirectorioPage() {
         </div>
 
         <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-edge/70 pt-2 text-xs text-ink-muted">
-          <span className="tabular-nums">
-            Mostrando <strong className="text-ink">{filteredPersonal.length}</strong>{' '}
-            de <strong className="text-ink">{personal.length}</strong>{' '}
-            registros
-          </span>
+          <div className="flex flex-wrap items-center gap-3 tabular-nums">
+            <span>
+              Mostrando <strong className="text-ink">{filteredPersonal.length}</strong>{' '}
+              de <strong className="text-ink">{personal.length}</strong>{' '}
+              registros
+            </span>
+            {selectedIds.length > 0 && (
+              <>
+                <span aria-hidden="true" className="text-edge-strong">
+                  |
+                </span>
+                <span className="font-medium text-accent">
+                  {selectedIds.length}{' '}
+                  {selectedIds.length === 1
+                    ? 'seleccionado'
+                    : 'seleccionados'}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setSelectedIds([])}
+                  className="text-xs text-ink-muted hover:text-ink underline"
+                >
+                  Deseleccionar todos
+                </button>
+              </>
+            )}
+          </div>
 
           {hasActiveFilters && (
             <button
@@ -308,12 +381,26 @@ export function DirectorioPage() {
         </div>
       </section>
 
-      {/* Tabla densa estilo ERP universitario */}
+      {/* Tabla densa estilo ERP universitario con selección opcional */}
       <section aria-label="Listado de personal académico">
         <div className="overflow-x-auto rounded-[var(--radius-lg)] border border-edge bg-surface shadow-xs">
-          <table className="w-full min-w-[980px] border-collapse text-left text-sm">
+          <table className="w-full min-w-[1020px] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-edge bg-surface-subtle text-xs font-semibold tracking-wider text-ink-secondary uppercase">
+                {/* Columna inicial con checkbox para seleccionar todos */}
+                <th
+                  scope="col"
+                  className="w-10 px-3 py-2.5 text-center whitespace-nowrap"
+                >
+                  <input
+                    ref={headerCheckboxRef}
+                    type="checkbox"
+                    checked={allVisibleSelected}
+                    onChange={handleToggleSelectAll}
+                    aria-label="Seleccionar o deseleccionar todos los registros visibles"
+                    className="h-3.5 w-3.5 rounded border-edge-strong accent-accent cursor-pointer"
+                  />
+                </th>
                 <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
                   Cédula
                 </th>
@@ -343,7 +430,7 @@ export function DirectorioPage() {
             <tbody className="divide-y divide-edge">
               {filteredPersonal.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="px-6 py-10 text-center">
+                  <td colSpan={9} className="px-6 py-10 text-center">
                     <p className="text-sm font-medium text-ink">
                       No se encontraron registros con los criterios actuales.
                     </p>
@@ -365,18 +452,35 @@ export function DirectorioPage() {
                   const vinculacionText = formatVinculacion(person)
                   const rolesText = formatRolesList(person.roles)
                   const isActivo = person.disponible
+                  const isRowSelected = selectedIds.includes(person.id)
 
                   return (
                     <tr
                       key={person.id}
-                      className="transition-colors duration-100 hover:bg-surface-subtle/50"
+                      className={cn(
+                        'transition-colors duration-100',
+                        isRowSelected
+                          ? 'bg-accent-subtle/35 hover:bg-accent-subtle/50'
+                          : 'hover:bg-surface-subtle/50',
+                      )}
                     >
+                      {/* Checkbox de selección de fila */}
+                      <td className="w-10 px-3 py-2.5 text-center whitespace-nowrap">
+                        <input
+                          type="checkbox"
+                          checked={isRowSelected}
+                          onChange={() => handleToggleSelectRow(person.id)}
+                          aria-label={`Seleccionar a ${apellidosNombres}`}
+                          className="h-3.5 w-3.5 rounded border-edge-strong accent-accent cursor-pointer"
+                        />
+                      </td>
+
                       {/* CÉDULA */}
                       <td className="px-3.5 py-2.5 font-mono text-[13px] font-medium whitespace-nowrap text-ink tabular-nums">
                         {person.cedula}
                       </td>
 
-                      {/* APELLIDOS Y NOMBRES (una sola línea limpia) */}
+                      {/* APELLIDOS Y NOMBRES */}
                       <td className="px-3.5 py-2.5 font-medium whitespace-nowrap text-ink">
                         {apellidosNombres}
                       </td>
@@ -501,6 +605,16 @@ export function DirectorioPage() {
           </table>
         </div>
       </section>
+
+      {/* Modal de exportación e impresión formal */}
+      <ExportarPersonalModal
+        isOpen={isExportModalOpen}
+        onClose={() => setIsExportModalOpen(false)}
+        personal={personal}
+        filteredPersonal={filteredPersonal}
+        selectedIds={selectedIds}
+        onClearSelection={() => setSelectedIds([])}
+      />
 
       <PersonalFormModal
         isOpen={isFormOpen}
