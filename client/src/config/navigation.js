@@ -12,6 +12,13 @@ import {
   Users,
 } from 'lucide-react'
 
+export const PARTICIPANTES_PATHS = {
+  base: '/participantes',
+  admisionIngreso: '/participantes/admision-ingreso',
+  trayectoriaAcademica: '/participantes/trayectoria-academica',
+  movimientosEgreso: '/participantes/movimientos-egreso',
+}
+
 export const NAVIGATION_ITEMS = [
   {
     id: 'inicio',
@@ -44,17 +51,17 @@ export const NAVIGATION_ITEMS = [
       {
         id: 'participantes-admision-ingreso',
         label: 'Admisión e Ingreso',
-        path: '/participantes/admision-ingreso',
+        path: PARTICIPANTES_PATHS.admisionIngreso,
       },
       {
         id: 'participantes-trayectoria-academica',
         label: 'Trayectoria Académica',
-        path: '/participantes/trayectoria-academica',
+        path: PARTICIPANTES_PATHS.trayectoriaAcademica,
       },
       {
         id: 'participantes-movimientos-egreso',
         label: 'Movimientos y Egreso',
-        path: '/participantes/movimientos-egreso',
+        path: PARTICIPANTES_PATHS.movimientosEgreso,
       },
     ],
   },

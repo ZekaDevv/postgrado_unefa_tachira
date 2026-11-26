@@ -1,0 +1,1373 @@
+[
+  {
+    "id": "PART-001",
+    "expediente": "EXP-2026-001",
+    "cedula": "V-21.482.910",
+    "nombres": "Mariana Alejandra",
+    "apellidos": "Rivas Chacón",
+    "telefono": "0414-7321840",
+    "correo": "mariana.rivas@correo.unefa.edu.ve",
+    "origenTitulo": "UNEFA",
+    "tituloPregrado": "Ingeniera en Sistemas",
+    "universidadOrigen": "UNEFA — Núcleo Táchira",
+    "esExtranjeroResidente": false,
+    "programa": "Doctorado en Innovaciones Educativas",
+    "cohorte": "2026-I",
+    "periodoIngreso": "2026-2",
+    "fechaPreinscripcion": "2026-10-12",
+    "fechaIngreso": null,
+    "condicionAcademica": "Aspirante",
+    "periodoActual": null,
+    "terminoActual": null,
+    "inscritoPeriodoActual": false,
+    "admision": {
+      "estado": "En Revisión",
+      "fechaEntrevista": null,
+      "puntajeBaremo": 78,
+      "propuestaInvestigacion": {
+        "tituloTentativo": "Entornos adaptativos de aprendizaje apoyados en analítica educativa para postgrado",
+        "lineaInvestigacion": "Innovación y Tecnología Educativa"
+      },
+      "recaudos": {
+        "cedulaIdentidad": true,
+        "recordONotas": true,
+        "tituloCertificado": false,
+        "resumenCurricular": true,
+        "cartaExposicionMotivos": true,
+        "fotosCarnet": false,
+        "comprobanteAranceles": true,
+        "registroDefensaIntegral": false,
+        "partidaNacimientoDatosFiliatorios": false,
+        "cartasRecomendacion": false,
+        "apostillaYTraduccion": false,
+        "estadiaLegalOConvenio": false
+      },
+      "observaciones": "Pendiente consignar 2 fotos carnet y copia del Registro para la Defensa Integral de la Nación."
+    },
+    "trayectoria": {
+      "unidadesCreditoAprobadas": 0,
+      "unidadesCreditoReconocidas": { "internas": 0, "externas": 0 },
+      "unidadesCreditoAcreditadas": 0,
+      "indiceAcademico": 0,
+      "prorrogaAprobadaAnios": 0,
+      "idiomaInstrumental": {
+        "idioma": "Inglés",
+        "estado": "Pendiente",
+        "nota": null
+      },
+      "estudiosIndividualizados": {
+        "aprobados": 0,
+        "enCurso": false
+      },
+      "investigacion": {
+        "etapa": "Sin iniciar",
+        "tituloTrabajo": "",
+        "lineaInvestigacion": "Innovación y Tecnología Educativa",
+        "tutorNombre": ""
+      },
+      "asignaturasCursadas": []
+    },
+    "movimientos": [],
+    "cambiosProgramaRealizados": 0,
+    "reingresosAcademicosRealizados": 0,
+    "egreso": {
+      "elegibleGrado": false,
+      "modalidadGrado": null,
+      "fechaEgreso": null,
+      "requisitosGrado": {
+        "cargaAcademicaAprobada": false,
+        "trabajoOTesisAprobado": false,
+        "arancelesGraduacion": false,
+        "ejemplarBibliotecaCD": false,
+        "solvenciaPostgrado": false,
+        "actaGradoFirmada": false,
+        "sinProcesoDisciplinario": true
+      }
+    }
+  },
+  {
+    "id": "PART-002",
+    "expediente": "EXP-2026-002",
+    "cedula": "V-19.654.302",
+    "nombres": "Luis Eduardo",
+    "apellidos": "Cárdenas Zambrano",
+    "telefono": "0424-7194022",
+    "correo": "luis.cardenas@abogados.ve",
+    "origenTitulo": "Nacional",
+    "tituloPregrado": "Abogado",
+    "universidadOrigen": "Universidad de Los Andes (ULA)",
+    "esExtranjeroResidente": false,
+    "programa": "Maestría en Ciencias Jurídicas",
+    "cohorte": "2026-I",
+    "periodoIngreso": "2026-2",
+    "fechaPreinscripcion": "2026-10-08",
+    "fechaIngreso": null,
+    "condicionAcademica": "Aspirante",
+    "periodoActual": null,
+    "terminoActual": null,
+    "inscritoPeriodoActual": false,
+    "admision": {
+      "estado": "Entrevista Programada",
+      "fechaEntrevista": "2026-12-03",
+      "puntajeBaremo": 86,
+      "propuestaInvestigacion": {
+        "tituloTentativo": "Control jurisdiccional de los actos administrativos en la contratación pública electrónica",
+        "lineaInvestigacion": "Derecho Público y Constitucional"
+      },
+      "recaudos": {
+        "cedulaIdentidad": true,
+        "recordONotas": true,
+        "tituloCertificado": true,
+        "resumenCurricular": true,
+        "cartaExposicionMotivos": true,
+        "fotosCarnet": true,
+        "comprobanteAranceles": true,
+        "registroDefensaIntegral": true,
+        "partidaNacimientoDatosFiliatorios": true,
+        "cartasRecomendacion": false,
+        "apostillaYTraduccion": false,
+        "estadiaLegalOConvenio": false
+      },
+      "observaciones": "Expediente completo. Convocado ante el Comité Académico de Maestría en Ciencias Jurídicas."
+    },
+    "trayectoria": {
+      "unidadesCreditoAprobadas": 0,
+      "unidadesCreditoReconocidas": { "internas": 0, "externas": 0 },
+      "unidadesCreditoAcreditadas": 0,
+      "indiceAcademico": 0,
+      "prorrogaAprobadaAnios": 0,
+      "idiomaInstrumental": {
+        "idioma": "Inglés",
+        "estado": "Aprobado (Suficiencia)",
+        "nota": 17
+      },
+      "estudiosIndividualizados": {
+        "aprobados": 0,
+        "enCurso": false
+      },
+      "investigacion": {
+        "etapa": "Sin iniciar",
+        "tituloTrabajo": "",
+        "lineaInvestigacion": "Derecho Público y Constitucional",
+        "tutorNombre": ""
+      },
+      "asignaturasCursadas": []
+    },
+    "movimientos": [],
+    "cambiosProgramaRealizados": 0,
+    "reingresosAcademicosRealizados": 0,
+    "egreso": {
+      "elegibleGrado": false,
+      "modalidadGrado": null,
+      "fechaEgreso": null,
+      "requisitosGrado": {
+        "cargaAcademicaAprobada": false,
+        "trabajoOTesisAprobado": false,
+        "arancelesGraduacion": false,
+        "ejemplarBibliotecaCD": false,
+        "solvenciaPostgrado": false,
+        "actaGradoFirmada": false,
+        "sinProcesoDisciplinario": true
+      }
+    }
+  },
+  {
+    "id": "PART-003",
+    "expediente": "EXP-2026-003",
+    "cedula": "E-82.910.445",
+    "nombres": "Camila Andrea",
+    "apellidos": "Velásquez Ortiz",
+    "telefono": "0416-7451980",
+    "correo": "camila.velasquez@ambiental.org",
+    "origenTitulo": "Extranjero",
+    "tituloPregrado": "Ingeniera Ambiental",
+    "universidadOrigen": "Universidad de Santander (Colombia)",
+    "esExtranjeroResidente": true,
+    "programa": "Maestría en Gerencia Ambiental",
+    "cohorte": "2026-I",
+    "periodoIngreso": "2026-2",
+    "fechaPreinscripcion": "2026-10-15",
+    "fechaIngreso": null,
+    "condicionAcademica": "Aspirante",
+    "periodoActual": null,
+    "terminoActual": null,
+    "inscritoPeriodoActual": false,
+    "admision": {
+      "estado": "Preinscrito",
+      "fechaEntrevista": null,
+      "puntajeBaremo": null,
+      "propuestaInvestigacion": {
+        "tituloTentativo": "Gestión integral de residuos sólidos en zonas fronterizas del estado Táchira",
+        "lineaInvestigacion": "Gestión y Saneamiento Ambiental"
+      },
+      "recaudos": {
+        "cedulaIdentidad": true,
+        "recordONotas": true,
+        "tituloCertificado": true,
+        "resumenCurricular": true,
+        "cartaExposicionMotivos": true,
+        "fotosCarnet": true,
+        "comprobanteAranceles": true,
+        "registroDefensaIntegral": false,
+        "partidaNacimientoDatosFiliatorios": true,
+        "cartasRecomendacion": true,
+        "apostillaYTraduccion": false,
+        "estadiaLegalOConvenio": true
+      },
+      "observaciones": "Pendiente apostilla de notas certificadas de pregrado y Registro para la Defensa Integral."
+    },
+    "trayectoria": {
+      "unidadesCreditoAprobadas": 0,
+      "unidadesCreditoReconocidas": { "internas": 0, "externas": 0 },
+      "unidadesCreditoAcreditadas": 0,
+      "indiceAcademico": 0,
+      "prorrogaAprobadaAnios": 0,
+      "idiomaInstrumental": {
+        "idioma": "Inglés",
+        "estado": "Pendiente",
+        "nota": null
+      },
+      "estudiosIndividualizados": {
+        "aprobados": 0,
+        "enCurso": false
+      },
+      "investigacion": {
+        "etapa": "Sin iniciar",
+        "tituloTrabajo": "",
+        "lineaInvestigacion": "Gestión y Saneamiento Ambiental",
+        "tutorNombre": ""
+      },
+      "asignaturasCursadas": []
+    },
+    "movimientos": [],
+    "cambiosProgramaRealizados": 0,
+    "reingresosAcademicosRealizados": 0,
+    "egreso": {
+      "elegibleGrado": false,
+      "modalidadGrado": null,
+      "fechaEgreso": null,
+      "requisitosGrado": {
+        "cargaAcademicaAprobada": false,
+        "trabajoOTesisAprobado": false,
+        "arancelesGraduacion": false,
+        "ejemplarBibliotecaCD": false,
+        "solvenciaPostgrado": false,
+        "actaGradoFirmada": false,
+        "sinProcesoDisciplinario": true
+      }
+    }
+  },
+  {
+    "id": "PART-004",
+    "expediente": "EXP-2024-014",
+    "cedula": "V-15.308.771",
+    "nombres": "Carlos Alberto",
+    "apellidos": "Peña Useche",
+    "telefono": "0414-7098123",
+    "correo": "carlos.pena@unefa.edu.ve",
+    "origenTitulo": "Nacional",
+    "tituloPregrado": "Licenciado en Administración",
+    "universidadOrigen": "Universidad Católica del Táchira (UCAT)",
+    "esExtranjeroResidente": false,
+    "programa": "Doctorado en Ciencias Gerenciales",
+    "cohorte": "2024-I",
+    "periodoIngreso": "2024-1",
+    "fechaPreinscripcion": "2024-02-05",
+    "fechaIngreso": "2024-03-11",
+    "condicionAcademica": "Activo",
+    "periodoActual": "2026-2",
+    "terminoActual": 5,
+    "inscritoPeriodoActual": true,
+    "admision": {
+      "estado": "Admitido",
+      "fechaEntrevista": "2024-02-22",
+      "puntajeBaremo": 91,
+      "propuestaInvestigacion": {
+        "tituloTentativo": "Modelos de gobernanza financiera en empresas mixtas estratégicas",
+        "lineaInvestigacion": "Gerencia Estratégica y Desarrollo Organizacional"
+      },
+      "recaudos": {
+        "cedulaIdentidad": true,
+        "recordONotas": true,
+        "tituloCertificado": true,
+        "resumenCurricular": true,
+        "cartaExposicionMotivos": true,
+        "fotosCarnet": true,
+        "comprobanteAranceles": true,
+        "registroDefensaIntegral": true,
+        "partidaNacimientoDatosFiliatorios": true,
+        "cartasRecomendacion": false,
+        "apostillaYTraduccion": false,
+        "estadiaLegalOConvenio": false
+      },
+      "observaciones": "Ingreso regular cohorte 2024-I."
+    },
+    "trayectoria": {
+      "unidadesCreditoAprobadas": 36,
+      "unidadesCreditoReconocidas": { "internas": 0, "externas": 0 },
+      "unidadesCreditoAcreditadas": 6,
+      "indiceAcademico": 18.25,
+      "prorrogaAprobadaAnios": 0,
+      "idiomaInstrumental": {
+        "idioma": "Inglés",
+        "estado": "Aprobado (Certificado 80h)",
+        "nota": null
+      },
+      "estudiosIndividualizados": {
+        "aprobados": 2,
+        "enCurso": true
+      },
+      "investigacion": {
+        "etapa": "Proyecto Aprobado",
+        "tituloTrabajo": "Arquitectura de gobernanza y sostenibilidad financiera en entes públicos descentralizados",
+        "lineaInvestigacion": "Gerencia Estratégica y Desarrollo Organizacional",
+        "tutorNombre": "Dr. Julio César Méndez"
+      },
+      "asignaturasCursadas": [
+        {
+          "codigo": "DCG-101",
+          "nombre": "Epistemología de las Ciencias Gerenciales",
+          "uc": 4,
+          "periodo": "2024-1",
+          "calificacion": 19,
+          "estado": "Aprobada",
+          "intento": 1,
+          "inasistenciaPct": 0,
+          "pruebaSuficiencia": false
+        },
+        {
+          "codigo": "DCG-204",
+          "nombre": "Seminario de Investigación I",
+          "uc": 4,
+          "periodo": "2024-2",
+          "calificacion": 18,
+          "estado": "Aprobada",
+          "intento": 1,
+          "inasistenciaPct": 5,
+          "pruebaSuficiencia": false
+        },
+        {
+          "codigo": "DCG-302",
+          "nombre": "Estudio Individualizado II (Artículo Arbitrado)",
+          "uc": 4,
+          "periodo": "2025-2",
+          "calificacion": 18,
+          "estado": "Aprobada",
+          "intento": 1,
+          "inasistenciaPct": 0,
+          "pruebaSuficiencia": false
+        },
+        {
+          "codigo": "DCG-401",
+          "nombre": "Seminario de Tesis Doctoral",
+          "uc": 5,
+          "periodo": "2026-2",
+          "calificacion": null,
+          "estado": "Cursando",
+          "intento": 1,
+          "inasistenciaPct": 4,
+          "pruebaSuficiencia": false
+        }
+      ]
+    },
+    "movimientos": [
+      {
+        "id": "MOV-001",
+        "tipo": "Acreditación por Baremo",
+        "fechaSolicitud": "2025-04-10",
+        "periodo": "2025-1",
+        "motivo": "Publicación de dos artículos arbitrados en revistas indexadas (ISSN) afines al programa.",
+        "estado": "Aprobado",
+        "resolucion": "Aprobadas 6 UC acreditadas conforme al baremo.",
+        "fechaResolucion": "2025-05-02"
+      }
+    ],
+    "cambiosProgramaRealizados": 0,
+    "reingresosAcademicosRealizados": 0,
+    "egreso": {
+      "elegibleGrado": false,
+      "modalidadGrado": null,
+      "fechaEgreso": null,
+      "requisitosGrado": {
+        "cargaAcademicaAprobada": false,
+        "trabajoOTesisAprobado": false,
+        "arancelesGraduacion": false,
+        "ejemplarBibliotecaCD": false,
+        "solvenciaPostgrado": false,
+        "actaGradoFirmada": false,
+        "sinProcesoDisciplinario": true
+      }
+    }
+  },
+  {
+    "id": "PART-005",
+    "expediente": "EXP-2025-008",
+    "cedula": "V-17.892.340",
+    "nombres": "Yoselyn del Carmen",
+    "apellidos": "Salazar Nieto",
+    "telefono": "0424-7552190",
+    "correo": "yoselyn.salazar@rrhh.com.ve",
+    "origenTitulo": "UNEFA",
+    "tituloPregrado": "Licenciada en Administración y Gestión Municipal",
+    "universidadOrigen": "UNEFA — Núcleo Táchira",
+    "esExtranjeroResidente": false,
+    "programa": "Maestría en Gerencia de Recursos Humanos",
+    "cohorte": "2025-II",
+    "periodoIngreso": "2025-2",
+    "fechaPreinscripcion": "2025-09-02",
+    "fechaIngreso": "2025-10-06",
+    "condicionAcademica": "Activo",
+    "periodoActual": "2026-2",
+    "terminoActual": 3,
+    "inscritoPeriodoActual": true,
+    "admision": {
+      "estado": "Admitido",
+      "fechaEntrevista": "2025-09-18",
+      "puntajeBaremo": 84,
+      "propuestaInvestigacion": {
+        "tituloTentativo": "Clima organizacional y retención del talento técnico en instituciones universitarias",
+        "lineaInvestigacion": "Gestión del Talento Humano"
+      },
+      "recaudos": {
+        "cedulaIdentidad": true,
+        "recordONotas": true,
+        "tituloCertificado": false,
+        "resumenCurricular": true,
+        "cartaExposicionMotivos": true,
+        "fotosCarnet": true,
+        "comprobanteAranceles": true,
+        "registroDefensaIntegral": true,
+        "partidaNacimientoDatosFiliatorios": false,
+        "cartasRecomendacion": false,
+        "apostillaYTraduccion": false,
+        "estadiaLegalOConvenio": false
+      },
+      "observaciones": "Reconocimiento interno de 6 UC aprobadas en especialización previa de la UNEFA."
+    },
+    "trayectoria": {
+      "unidadesCreditoAprobadas": 15,
+      "unidadesCreditoReconocidas": { "internas": 6, "externas": 0 },
+      "unidadesCreditoAcreditadas": 0,
+      "indiceAcademico": 16.8,
+      "prorrogaAprobadaAnios": 0,
+      "idiomaInstrumental": {
+        "idioma": "Inglés",
+        "estado": "Cursando Curso",
+        "nota": null
+      },
+      "estudiosIndividualizados": {
+        "aprobados": 1,
+        "enCurso": false
+      },
+      "investigacion": {
+        "etapa": "Proyecto en Elaboración",
+        "tituloTrabajo": "Estrategias de retención del talento docente en la educación universitaria",
+        "lineaInvestigacion": "Gestión del Talento Humano",
+        "tutorNombre": "Dr. Rafael Antonio Zambrano Vivas"
+      },
+      "asignaturasCursadas": [
+        {
+          "codigo": "MGRH-101",
+          "nombre": "Comportamiento Humano en las Organizaciones",
+          "uc": 3,
+          "periodo": "2025-2",
+          "calificacion": 17,
+          "estado": "Reconocida",
+          "intento": 1,
+          "inasistenciaPct": 0,
+          "pruebaSuficiencia": false
+        },
+        {
+          "codigo": "MGRH-103",
+          "nombre": "Planificación Estratégica de Recursos Humanos",
+          "uc": 3,
+          "periodo": "2025-2",
+          "calificacion": 16,
+          "estado": "Reconocida",
+          "intento": 1,
+          "inasistenciaPct": 0,
+          "pruebaSuficiencia": false
+        },
+        {
+          "codigo": "MGRH-202",
+          "nombre": "Compensación y Evaluación del Desempeño",
+          "uc": 3,
+          "periodo": "2026-1",
+          "calificacion": 17,
+          "estado": "Aprobada",
+          "intento": 1,
+          "inasistenciaPct": 5,
+          "pruebaSuficiencia": false
+        }
+      ]
+    },
+    "movimientos": [
+      {
+        "id": "MOV-002",
+        "tipo": "Reconocimiento de UC",
+        "fechaSolicitud": "2025-10-10",
+        "periodo": "2025-2",
+        "motivo": "Solicitud de reconocimiento interno de 2 unidades curriculares cursadas en 2023 en UNEFA (nota >= 16).",
+        "estado": "Aprobado",
+        "resolucion": "Aprobado reconocimiento interno de 6 UC (25% del programa).",
+        "fechaResolucion": "2025-11-12"
+      }
+    ],
+    "cambiosProgramaRealizados": 0,
+    "reingresosAcademicosRealizados": 0,
+    "egreso": {
+      "elegibleGrado": false,
+      "modalidadGrado": null,
+      "fechaEgreso": null,
+      "requisitosGrado": {
+        "cargaAcademicaAprobada": false,
+        "trabajoOTesisAprobado": false,
+        "arancelesGraduacion": false,
+        "ejemplarBibliotecaCD": false,
+        "solvenciaPostgrado": false,
+        "actaGradoFirmada": false,
+        "sinProcesoDisciplinario": true
+      }
+    }
+  },
+  {
+    "id": "PART-006",
+    "expediente": "EXP-2025-019",
+    "cedula": "V-20.114.875",
+    "nombres": "Jhonatan Javier",
+    "apellidos": "Mora Quintero",
+    "telefono": "0412-6893401",
+    "correo": "jhonatan.mora@juridico.ve",
+    "origenTitulo": "Nacional",
+    "tituloPregrado": "Abogado",
+    "universidadOrigen": "Universidad Valle del Momboy",
+    "esExtranjeroResidente": false,
+    "programa": "Maestría en Ciencias Jurídicas",
+    "cohorte": "2025-I",
+    "periodoIngreso": "2025-1",
+    "fechaPreinscripcion": "2025-01-20",
+    "fechaIngreso": "2025-03-03",
+    "condicionAcademica": "En Riesgo",
+    "periodoActual": "2026-2",
+    "terminoActual": 4,
+    "inscritoPeriodoActual": true,
+    "admision": {
+      "estado": "Admitido",
+      "fechaEntrevista": "2025-02-11",
+      "puntajeBaremo": 72,
+      "propuestaInvestigacion": {
+        "tituloTentativo": "Responsabilidad patrimonial del Estado en servicios públicos municipales",
+        "lineaInvestigacion": "Derecho Público y Constitucional"
+      },
+      "recaudos": {
+        "cedulaIdentidad": true,
+        "recordONotas": true,
+        "tituloCertificado": true,
+        "resumenCurricular": true,
+        "cartaExposicionMotivos": true,
+        "fotosCarnet": true,
+        "comprobanteAranceles": true,
+        "registroDefensaIntegral": true,
+        "partidaNacimientoDatosFiliatorios": true,
+        "cartasRecomendacion": false,
+        "apostillaYTraduccion": false,
+        "estadiaLegalOConvenio": false
+      },
+      "observaciones": "Índice acumulado (14,10) por debajo del mínimo de permanencia (14,50) y cursa unidad repetida."
+    },
+    "trayectoria": {
+      "unidadesCreditoAprobadas": 15,
+      "unidadesCreditoReconocidas": { "internas": 0, "externas": 0 },
+      "unidadesCreditoAcreditadas": 0,
+      "indiceAcademico": 14.1,
+      "prorrogaAprobadaAnios": 0,
+      "idiomaInstrumental": {
+        "idioma": "Inglés",
+        "estado": "Pendiente",
+        "nota": null
+      },
+      "estudiosIndividualizados": {
+        "aprobados": 0,
+        "enCurso": true
+      },
+      "investigacion": {
+        "etapa": "Proyecto en Elaboración",
+        "tituloTrabajo": "Régimen de responsabilidad patrimonial en entes municipales",
+        "lineaInvestigacion": "Derecho Público y Constitucional",
+        "tutorNombre": "Dra. Aída Morales"
+      },
+      "asignaturasCursadas": [
+        {
+          "codigo": "MCJ-101",
+          "nombre": "Teoría General del Derecho Público",
+          "uc": 3,
+          "periodo": "2025-1",
+          "calificacion": 15,
+          "estado": "Aprobada",
+          "intento": 1,
+          "inasistenciaPct": 10,
+          "pruebaSuficiencia": false
+        },
+        {
+          "codigo": "MCJ-203",
+          "nombre": "Derecho Procesal Constitucional",
+          "uc": 3,
+          "periodo": "2026-1",
+          "calificacion": 12,
+          "estado": "Reprobada",
+          "intento": 1,
+          "inasistenciaPct": 15,
+          "pruebaSuficiencia": false
+        },
+        {
+          "codigo": "MCJ-203",
+          "nombre": "Derecho Procesal Constitucional",
+          "uc": 3,
+          "periodo": "2026-2",
+          "calificacion": null,
+          "estado": "Cursando",
+          "intento": 2,
+          "inasistenciaPct": 20,
+          "pruebaSuficiencia": false
+        }
+      ]
+    },
+    "movimientos": [],
+    "cambiosProgramaRealizados": 0,
+    "reingresosAcademicosRealizados": 0,
+    "egreso": {
+      "elegibleGrado": false,
+      "modalidadGrado": null,
+      "fechaEgreso": null,
+      "requisitosGrado": {
+        "cargaAcademicaAprobada": false,
+        "trabajoOTesisAprobado": false,
+        "arancelesGraduacion": false,
+        "ejemplarBibliotecaCD": false,
+        "solvenciaPostgrado": false,
+        "actaGradoFirmada": false,
+        "sinProcesoDisciplinario": true
+      }
+    }
+  },
+  {
+    "id": "PART-007",
+    "expediente": "EXP-2022-004",
+    "cedula": "V-12.904.611",
+    "nombres": "Elena Beatriz",
+    "apellidos": "Vivas Moncada",
+    "telefono": "0414-7012249",
+    "correo": "elena.vivas@unefa.edu.ve",
+    "origenTitulo": "UNEFA",
+    "tituloPregrado": "Licenciada en Educación",
+    "universidadOrigen": "UNEFA — Núcleo Táchira",
+    "esExtranjeroResidente": false,
+    "programa": "Doctorado en Innovaciones Educativas",
+    "cohorte": "2022-I",
+    "periodoIngreso": "2022-1",
+    "fechaPreinscripcion": "2022-01-18",
+    "fechaIngreso": "2022-03-07",
+    "condicionAcademica": "Solo Trabajo/Tesis",
+    "periodoActual": "2026-2",
+    "terminoActual": 9,
+    "inscritoPeriodoActual": true,
+    "admision": {
+      "estado": "Admitido",
+      "fechaEntrevista": "2022-02-14",
+      "puntajeBaremo": 94,
+      "propuestaInvestigacion": {
+        "tituloTentativo": "Competencias investigativas en entornos híbridos de educación universitaria militar",
+        "lineaInvestigacion": "Innovación y Tecnología Educativa"
+      },
+      "recaudos": {
+        "cedulaIdentidad": true,
+        "recordONotas": true,
+        "tituloCertificado": false,
+        "resumenCurricular": true,
+        "cartaExposicionMotivos": true,
+        "fotosCarnet": true,
+        "comprobanteAranceles": true,
+        "registroDefensaIntegral": true,
+        "partidaNacimientoDatosFiliatorios": false,
+        "cartasRecomendacion": false,
+        "apostillaYTraduccion": false,
+        "estadiaLegalOConvenio": false
+      },
+      "observaciones": "Carga académica completada (45 UC). Inscrita únicamente en Tesis Doctoral."
+    },
+    "trayectoria": {
+      "unidadesCreditoAprobadas": 45,
+      "unidadesCreditoReconocidas": { "internas": 0, "externas": 0 },
+      "unidadesCreditoAcreditadas": 12,
+      "indiceAcademico": 19.1,
+      "prorrogaAprobadaAnios": 0,
+      "idiomaInstrumental": {
+        "idioma": "Inglés",
+        "estado": "Aprobado (Suficiencia)",
+        "nota": 19
+      },
+      "estudiosIndividualizados": {
+        "aprobados": 3,
+        "enCurso": false
+      },
+      "investigacion": {
+        "etapa": "En Revisión Jurado",
+        "tituloTrabajo": "Modelo pedagógico de innovación tecnológica para la formación investigativa en postgrado",
+        "lineaInvestigacion": "Innovación y Tecnología Educativa",
+        "tutorNombre": "Dra. Beatriz Elena Contreras"
+      },
+      "asignaturasCursadas": [
+        {
+          "codigo": "DIE-101",
+          "nombre": "Fundamentos Filosóficos de la Innovación Educativa",
+          "uc": 4,
+          "periodo": "2022-1",
+          "calificacion": 19,
+          "estado": "Aprobada",
+          "intento": 1,
+          "inasistenciaPct": 0,
+          "pruebaSuficiencia": false
+        },
+        {
+          "codigo": "DIE-402",
+          "nombre": "Seminario de Tesis Doctoral",
+          "uc": 5,
+          "periodo": "2025-1",
+          "calificacion": 20,
+          "estado": "Aprobada",
+          "intento": 1,
+          "inasistenciaPct": 0,
+          "pruebaSuficiencia": false
+        }
+      ]
+    },
+    "movimientos": [],
+    "cambiosProgramaRealizados": 0,
+    "reingresosAcademicosRealizados": 0,
+    "egreso": {
+      "elegibleGrado": false,
+      "modalidadGrado": null,
+      "fechaEgreso": null,
+      "requisitosGrado": {
+        "cargaAcademicaAprobada": true,
+        "trabajoOTesisAprobado": false,
+        "arancelesGraduacion": false,
+        "ejemplarBibliotecaCD": false,
+        "solvenciaPostgrado": true,
+        "actaGradoFirmada": false,
+        "sinProcesoDisciplinario": true
+      }
+    }
+  },
+  {
+    "id": "PART-008",
+    "expediente": "EXP-2024-027",
+    "cedula": "V-18.340.519",
+    "nombres": "Héctor Manuel",
+    "apellidos": "Durán Labrador",
+    "telefono": "0426-7781209",
+    "correo": "hector.duran@correo.ve",
+    "origenTitulo": "Nacional",
+    "tituloPregrado": "Ingeniero Industrial",
+    "universidadOrigen": "UNET",
+    "esExtranjeroResidente": false,
+    "programa": "Maestría en Gerencia de Recursos Humanos",
+    "cohorte": "2024-I",
+    "periodoIngreso": "2024-1",
+    "fechaPreinscripcion": "2024-02-01",
+    "fechaIngreso": "2024-03-11",
+    "condicionAcademica": "Retirado",
+    "periodoActual": null,
+    "terminoActual": 3,
+    "inscritoPeriodoActual": false,
+    "admision": {
+      "estado": "Admitido",
+      "fechaEntrevista": "2024-02-20",
+      "puntajeBaremo": 75,
+      "propuestaInvestigacion": {
+        "tituloTentativo": "Indicadores de productividad y bienestar laboral en el sector manufacturero",
+        "lineaInvestigacion": "Comportamiento Organizacional y Liderazgo"
+      },
+      "recaudos": {
+        "cedulaIdentidad": true,
+        "recordONotas": true,
+        "tituloCertificado": true,
+        "resumenCurricular": true,
+        "cartaExposicionMotivos": true,
+        "fotosCarnet": true,
+        "comprobanteAranceles": true,
+        "registroDefensaIntegral": true,
+        "partidaNacimientoDatosFiliatorios": true,
+        "cartasRecomendacion": false,
+        "apostillaYTraduccion": false,
+        "estadiaLegalOConvenio": false
+      },
+      "observaciones": "Suspendido en 2025-2 por causal académica (reprobó >50% de UC). Solicitud de único reingreso en evaluación."
+    },
+    "trayectoria": {
+      "unidadesCreditoAprobadas": 12,
+      "unidadesCreditoReconocidas": { "internas": 0, "externas": 0 },
+      "unidadesCreditoAcreditadas": 0,
+      "indiceAcademico": 14.55,
+      "prorrogaAprobadaAnios": 0,
+      "idiomaInstrumental": {
+        "idioma": "Inglés",
+        "estado": "Aprobado (Suficiencia)",
+        "nota": 15
+      },
+      "estudiosIndividualizados": {
+        "aprobados": 0,
+        "enCurso": false
+      },
+      "investigacion": {
+        "etapa": "Sin iniciar",
+        "tituloTrabajo": "",
+        "lineaInvestigacion": "Comportamiento Organizacional y Liderazgo",
+        "tutorNombre": ""
+      },
+      "asignaturasCursadas": [
+        {
+          "codigo": "MGRH-101",
+          "nombre": "Comportamiento Humano en las Organizaciones",
+          "uc": 3,
+          "periodo": "2024-1",
+          "calificacion": 16,
+          "estado": "Aprobada",
+          "intento": 1,
+          "inasistenciaPct": 5,
+          "pruebaSuficiencia": false
+        },
+        {
+          "codigo": "MGRH-204",
+          "nombre": "Derecho Laboral Venezolano",
+          "uc": 3,
+          "periodo": "2025-2",
+          "calificacion": 11,
+          "estado": "Reprobada",
+          "intento": 1,
+          "inasistenciaPct": 20,
+          "pruebaSuficiencia": false
+        }
+      ]
+    },
+    "movimientos": [
+      {
+        "id": "MOV-003",
+        "tipo": "Suspensión Académica",
+        "fechaSolicitud": "2026-01-15",
+        "periodo": "2025-2",
+        "motivo": "Motivos académicos: reprobación de más del 50% de unidades curriculares inscritas.",
+        "estado": "Aprobado",
+        "resolucion": "Suspensión por un (1) período académico (2026-1).",
+        "fechaResolucion": "2026-01-28"
+      },
+      {
+        "id": "MOV-004",
+        "tipo": "Reingreso",
+        "fechaSolicitud": "2026-10-20",
+        "periodo": "2026-2",
+        "motivo": "Cumplido el período de suspensión y dentro del tiempo máximo de permanencia (4 años), solicita reingreso único.",
+        "estado": "Pendiente",
+        "resolucion": "Remitido al Consejo de Núcleo para emisión de plan de nivelación.",
+        "fechaResolucion": null
+      }
+    ],
+    "cambiosProgramaRealizados": 0,
+    "reingresosAcademicosRealizados": 0,
+    "egreso": {
+      "elegibleGrado": false,
+      "modalidadGrado": null,
+      "fechaEgreso": null,
+      "requisitosGrado": {
+        "cargaAcademicaAprobada": false,
+        "trabajoOTesisAprobado": false,
+        "arancelesGraduacion": false,
+        "ejemplarBibliotecaCD": false,
+        "solvenciaPostgrado": false,
+        "actaGradoFirmada": false,
+        "sinProcesoDisciplinario": true
+      }
+    }
+  },
+  {
+    "id": "PART-009",
+    "expediente": "EXP-2023-011",
+    "cedula": "V-16.220.418",
+    "nombres": "Mayra Alejandra",
+    "apellidos": "Contreras Guerrero",
+    "telefono": "0416-7745120",
+    "correo": "mayra.contreras@fanb.mil.ve",
+    "origenTitulo": "UNEFA",
+    "tituloPregrado": "Licenciada en Administración de Desastres",
+    "universidadOrigen": "UNEFA — Núcleo Táchira",
+    "esExtranjeroResidente": false,
+    "programa": "Maestría en Gerencia Ambiental",
+    "cohorte": "2023-I",
+    "periodoIngreso": "2023-1",
+    "fechaPreinscripcion": "2023-02-01",
+    "fechaIngreso": "2023-03-13",
+    "condicionAcademica": "Activo",
+    "periodoActual": "2026-2",
+    "terminoActual": 4,
+    "inscritoPeriodoActual": true,
+    "admision": {
+      "estado": "Admitido",
+      "fechaEntrevista": "2023-02-17",
+      "puntajeBaremo": 88,
+      "propuestaInvestigacion": {
+        "tituloTentativo": "Evaluación ambiental estratégica en cuencas hidrográficas andinas",
+        "lineaInvestigacion": "Desarrollo Sustentable y Ordenamiento Territorial"
+      },
+      "recaudos": {
+        "cedulaIdentidad": true,
+        "recordONotas": true,
+        "tituloCertificado": false,
+        "resumenCurricular": true,
+        "cartaExposicionMotivos": true,
+        "fotosCarnet": true,
+        "comprobanteAranceles": true,
+        "registroDefensaIntegral": true,
+        "partidaNacimientoDatosFiliatorios": false,
+        "cartasRecomendacion": false,
+        "apostillaYTraduccion": false,
+        "estadiaLegalOConvenio": false
+      },
+      "observaciones": "Reincorporada bajo plan de nivelación tras comisión de servicio militar."
+    },
+    "trayectoria": {
+      "unidadesCreditoAprobadas": 18,
+      "unidadesCreditoReconocidas": { "internas": 0, "externas": 0 },
+      "unidadesCreditoAcreditadas": 0,
+      "indiceAcademico": 17.6,
+      "prorrogaAprobadaAnios": 0,
+      "idiomaInstrumental": {
+        "idioma": "Inglés",
+        "estado": "Aprobado (Suficiencia)",
+        "nota": 16
+      },
+      "estudiosIndividualizados": {
+        "aprobados": 1,
+        "enCurso": false
+      },
+      "investigacion": {
+        "etapa": "En Desarrollo",
+        "tituloTrabajo": "Ordenamiento ambiental preventivo para la subcuenca del río Torbes",
+        "lineaInvestigacion": "Desarrollo Sustentable y Ordenamiento Territorial",
+        "tutorNombre": "Dra. Beatriz Elena Contreras"
+      },
+      "asignaturasCursadas": [
+        {
+          "codigo": "MGA-101",
+          "nombre": "Ecología y Desarrollo Sustentable",
+          "uc": 3,
+          "periodo": "2023-1",
+          "calificacion": 18,
+          "estado": "Aprobada",
+          "intento": 1,
+          "inasistenciaPct": 0,
+          "pruebaSuficiencia": false
+        },
+        {
+          "codigo": "MGA-301",
+          "nombre": "Evaluación de Impacto Ambiental",
+          "uc": 3,
+          "periodo": "2026-1",
+          "calificacion": 17,
+          "estado": "Aprobada",
+          "intento": 1,
+          "inasistenciaPct": 5,
+          "pruebaSuficiencia": false
+        }
+      ]
+    },
+    "movimientos": [
+      {
+        "id": "MOV-005",
+        "tipo": "Retiro",
+        "causal": "Motivos de servicio",
+        "fechaSolicitud": "2024-04-08",
+        "periodo": "2024-1",
+        "motivo": "Comisión de servicio oficial asignada por la FANB fuera del estado Táchira.",
+        "estado": "Aprobado",
+        "resolucion": "Retiro temporal por motivos de servicio con soporte institucional.",
+        "fechaResolucion": "2024-04-19"
+      },
+      {
+        "id": "MOV-006",
+        "tipo": "Reingreso",
+        "fechaSolicitud": "2025-11-04",
+        "periodo": "2026-1",
+        "motivo": "Culminación de comisión de servicio y reincorporación.",
+        "estado": "Aprobado",
+        "resolucion": "Reingreso aprobado por Consejo de Núcleo con plan de nivelación.",
+        "fechaResolucion": "2025-11-26"
+      }
+    ],
+    "cambiosProgramaRealizados": 0,
+    "reingresosAcademicosRealizados": 0,
+    "egreso": {
+      "elegibleGrado": false,
+      "modalidadGrado": null,
+      "fechaEgreso": null,
+      "requisitosGrado": {
+        "cargaAcademicaAprobada": false,
+        "trabajoOTesisAprobado": false,
+        "arancelesGraduacion": false,
+        "ejemplarBibliotecaCD": false,
+        "solvenciaPostgrado": false,
+        "actaGradoFirmada": false,
+        "sinProcesoDisciplinario": true
+      }
+    }
+  },
+  {
+    "id": "PART-010",
+    "expediente": "EXP-2025-032",
+    "cedula": "V-22.741.805",
+    "nombres": "Diego Andrés",
+    "apellidos": "Ramírez Colmenares",
+    "telefono": "0414-7603981",
+    "correo": "diego.ramirez@gerencia.ve",
+    "origenTitulo": "Nacional",
+    "tituloPregrado": "Licenciado en Contaduría Pública",
+    "universidadOrigen": "ULA — Núcleo Táchira",
+    "esExtranjeroResidente": false,
+    "programa": "Maestría en Gerencia de Recursos Humanos",
+    "cohorte": "2025-II",
+    "periodoIngreso": "2025-2",
+    "fechaPreinscripcion": "2025-09-05",
+    "fechaIngreso": "2025-10-06",
+    "condicionAcademica": "Activo",
+    "periodoActual": "2026-2",
+    "terminoActual": 3,
+    "inscritoPeriodoActual": true,
+    "admision": {
+      "estado": "Admitido",
+      "fechaEntrevista": "2025-09-19",
+      "puntajeBaremo": 85,
+      "propuestaInvestigacion": {
+        "tituloTentativo": "Liderazgo transformacional en pymes comerciales del Táchira",
+        "lineaInvestigacion": "Comportamiento Organizacional y Liderazgo"
+      },
+      "recaudos": {
+        "cedulaIdentidad": true,
+        "recordONotas": true,
+        "tituloCertificado": true,
+        "resumenCurricular": true,
+        "cartaExposicionMotivos": true,
+        "fotosCarnet": true,
+        "comprobanteAranceles": true,
+        "registroDefensaIntegral": true,
+        "partidaNacimientoDatosFiliatorios": true,
+        "cartasRecomendacion": false,
+        "apostillaYTraduccion": false,
+        "estadiaLegalOConvenio": false
+      },
+      "observaciones": "Solicita cambio de programa hacia Maestría afín; cumple índice >= 15,00."
+    },
+    "trayectoria": {
+      "unidadesCreditoAprobadas": 12,
+      "unidadesCreditoReconocidas": { "internas": 0, "externas": 0 },
+      "unidadesCreditoAcreditadas": 0,
+      "indiceAcademico": 16.25,
+      "prorrogaAprobadaAnios": 0,
+      "idiomaInstrumental": {
+        "idioma": "Inglés",
+        "estado": "Aprobado (Certificado 80h)",
+        "nota": null
+      },
+      "estudiosIndividualizados": {
+        "aprobados": 1,
+        "enCurso": false
+      },
+      "investigacion": {
+        "etapa": "Proyecto en Elaboración",
+        "tituloTrabajo": "Gestión estratégica del cambio en empresas familiares regionales",
+        "lineaInvestigacion": "Comportamiento Organizacional y Liderazgo",
+        "tutorNombre": "Dr. Julio César Méndez"
+      },
+      "asignaturasCursadas": [
+        {
+          "codigo": "MGRH-101",
+          "nombre": "Comportamiento Humano en las Organizaciones",
+          "uc": 3,
+          "periodo": "2025-2",
+          "calificacion": 17,
+          "estado": "Aprobada",
+          "intento": 1,
+          "inasistenciaPct": 0,
+          "pruebaSuficiencia": false
+        },
+        {
+          "codigo": "MGRH-201",
+          "nombre": "Metodología de la Investigación Gerencial",
+          "uc": 3,
+          "periodo": "2026-1",
+          "calificacion": 16,
+          "estado": "Aprobada",
+          "intento": 1,
+          "inasistenciaPct": 5,
+          "pruebaSuficiencia": false
+        }
+      ]
+    },
+    "movimientos": [
+      {
+        "id": "MOV-007",
+        "tipo": "Cambio de Programa",
+        "programaDestino": "Maestría en Gerencia Ambiental",
+        "fechaSolicitud": "2026-11-10",
+        "periodo": "2026-2",
+        "motivo": "Alineación con proyecto gerencial-ambiental en la empresa donde labora; cumple índice >= 15,00 y cero asignaturas reprobadas.",
+        "estado": "Pendiente",
+        "resolucion": "En opinión de coordinadores de ambos programas previa decisión del Consejo de Núcleo.",
+        "fechaResolucion": null
+      }
+    ],
+    "cambiosProgramaRealizados": 0,
+    "reingresosAcademicosRealizados": 0,
+    "egreso": {
+      "elegibleGrado": false,
+      "modalidadGrado": null,
+      "fechaEgreso": null,
+      "requisitosGrado": {
+        "cargaAcademicaAprobada": false,
+        "trabajoOTesisAprobado": false,
+        "arancelesGraduacion": false,
+        "ejemplarBibliotecaCD": false,
+        "solvenciaPostgrado": false,
+        "actaGradoFirmada": false,
+        "sinProcesoDisciplinario": true
+      }
+    }
+  },
+  {
+    "id": "PART-011",
+    "expediente": "EXP-2023-002",
+    "cedula": "V-14.512.093",
+    "nombres": "Patricia Carolina",
+    "apellidos": "Becerra Monsalve",
+    "telefono": "0414-7239804",
+    "correo": "patricia.becerra@unefa.edu.ve",
+    "origenTitulo": "UNEFA",
+    "tituloPregrado": "Abogada",
+    "universidadOrigen": "UNEFA — Núcleo Táchira",
+    "esExtranjeroResidente": false,
+    "programa": "Maestría en Ciencias Jurídicas",
+    "cohorte": "2023-I",
+    "periodoIngreso": "2023-1",
+    "fechaPreinscripcion": "2023-01-25",
+    "fechaIngreso": "2023-03-13",
+    "condicionAcademica": "Egresado",
+    "periodoActual": null,
+    "terminoActual": 4,
+    "inscritoPeriodoActual": false,
+    "admision": {
+      "estado": "Admitido",
+      "fechaEntrevista": "2023-02-15",
+      "puntajeBaremo": 93,
+      "propuestaInvestigacion": {
+        "tituloTentativo": "Garantías del debido proceso en procedimientos administrativos universitarios",
+        "lineaInvestigacion": "Derecho Administrativo y Militar"
+      },
+      "recaudos": {
+        "cedulaIdentidad": true,
+        "recordONotas": true,
+        "tituloCertificado": false,
+        "resumenCurricular": true,
+        "cartaExposicionMotivos": true,
+        "fotosCarnet": true,
+        "comprobanteAranceles": true,
+        "registroDefensaIntegral": true,
+        "partidaNacimientoDatosFiliatorios": false,
+        "cartasRecomendacion": false,
+        "apostillaYTraduccion": false,
+        "estadiaLegalOConvenio": false
+      },
+      "observaciones": "Expediente de egreso completo y verificado."
+    },
+    "trayectoria": {
+      "unidadesCreditoAprobadas": 24,
+      "unidadesCreditoReconocidas": { "internas": 0, "externas": 0 },
+      "unidadesCreditoAcreditadas": 0,
+      "indiceAcademico": 18.75,
+      "prorrogaAprobadaAnios": 0,
+      "idiomaInstrumental": {
+        "idioma": "Inglés",
+        "estado": "Aprobado (Suficiencia)",
+        "nota": 18
+      },
+      "estudiosIndividualizados": {
+        "aprobados": 1,
+        "enCurso": false
+      },
+      "investigacion": {
+        "etapa": "Defendido / Aprobado",
+        "tituloTrabajo": "Debido proceso y motivación de los actos académicos en la educación universitaria venezolana",
+        "lineaInvestigacion": "Derecho Administrativo y Militar",
+        "tutorNombre": "Dra. Aída Morales"
+      },
+      "asignaturasCursadas": [
+        {
+          "codigo": "MCJ-101",
+          "nombre": "Teoría General del Derecho Público",
+          "uc": 3,
+          "periodo": "2023-1",
+          "calificacion": 19,
+          "estado": "Aprobada",
+          "intento": 1,
+          "inasistenciaPct": 0,
+          "pruebaSuficiencia": false
+        },
+        {
+          "codigo": "MCJ-401",
+          "nombre": "Seminario de Trabajo de Grado",
+          "uc": 3,
+          "periodo": "2024-2",
+          "calificacion": 19,
+          "estado": "Aprobada",
+          "intento": 1,
+          "inasistenciaPct": 0,
+          "pruebaSuficiencia": false
+        }
+      ]
+    },
+    "movimientos": [],
+    "cambiosProgramaRealizados": 0,
+    "reingresosAcademicosRealizados": 0,
+    "egreso": {
+      "elegibleGrado": true,
+      "modalidadGrado": "Acto Solemne",
+      "fechaEgreso": "2026-07-24",
+      "requisitosGrado": {
+        "cargaAcademicaAprobada": true,
+        "trabajoOTesisAprobado": true,
+        "arancelesGraduacion": true,
+        "ejemplarBibliotecaCD": true,
+        "solvenciaPostgrado": true,
+        "actaGradoFirmada": true,
+        "sinProcesoDisciplinario": true
+      }
+    }
+  },
+  {
+    "id": "PART-012",
+    "expediente": "EXP-2022-019",
+    "cedula": "V-13.778.294",
+    "nombres": "Roberto José",
+    "apellidos": "Sánchez Pernía",
+    "telefono": "0424-7889140",
+    "correo": "roberto.sanchez@gerencia.unefa.edu.ve",
+    "origenTitulo": "Nacional",
+    "tituloPregrado": "Economista",
+    "universidadOrigen": "UCV",
+    "esExtranjeroResidente": false,
+    "programa": "Doctorado en Ciencias Gerenciales",
+    "cohorte": "2022-I",
+    "periodoIngreso": "2022-1",
+    "fechaPreinscripcion": "2022-01-22",
+    "fechaIngreso": "2022-03-07",
+    "condicionAcademica": "Solo Trabajo/Tesis",
+    "periodoActual": "2026-2",
+    "terminoActual": 9,
+    "inscritoPeriodoActual": true,
+    "admision": {
+      "estado": "Admitido",
+      "fechaEntrevista": "2022-02-15",
+      "puntajeBaremo": 90,
+      "propuestaInvestigacion": {
+        "tituloTentativo": "Cadenas de suministro resilientes en agroindustrias fronterizas",
+        "lineaInvestigacion": "Gerencia Estratégica y Desarrollo Organizacional"
+      },
+      "recaudos": {
+        "cedulaIdentidad": true,
+        "recordONotas": true,
+        "tituloCertificado": true,
+        "resumenCurricular": true,
+        "cartaExposicionMotivos": true,
+        "fotosCarnet": true,
+        "comprobanteAranceles": true,
+        "registroDefensaIntegral": true,
+        "partidaNacimientoDatosFiliatorios": true,
+        "cartasRecomendacion": false,
+        "apostillaYTraduccion": false,
+        "estadiaLegalOConvenio": false
+      },
+      "observaciones": "Tesis defendida y aprobada (18 pts). Falta consignar CD en biblioteca y solvencia final (opta a Grado por Secretaría)."
+    },
+    "trayectoria": {
+      "unidadesCreditoAprobadas": 45,
+      "unidadesCreditoReconocidas": { "internas": 0, "externas": 6 },
+      "unidadesCreditoAcreditadas": 9,
+      "indiceAcademico": 18.05,
+      "prorrogaAprobadaAnios": 0,
+      "idiomaInstrumental": {
+        "idioma": "Inglés",
+        "estado": "Aprobado (Certificado 80h)",
+        "nota": null
+      },
+      "estudiosIndividualizados": {
+        "aprobados": 3,
+        "enCurso": false
+      },
+      "investigacion": {
+        "etapa": "Defendido / Aprobado",
+        "tituloTrabajo": "Resiliencia logística y competitividad agroindustrial en la frontera colombo-venezolana",
+        "lineaInvestigacion": "Gerencia Estratégica y Desarrollo Organizacional",
+        "tutorNombre": "Dr. Julio César Méndez"
+      },
+      "asignaturasCursadas": [
+        {
+          "codigo": "DCG-101",
+          "nombre": "Epistemología de las Ciencias Gerenciales",
+          "uc": 4,
+          "periodo": "2022-1",
+          "calificacion": 18,
+          "estado": "Reconocida",
+          "intento": 1,
+          "inasistenciaPct": 0,
+          "pruebaSuficiencia": false
+        },
+        {
+          "codigo": "DCG-401",
+          "nombre": "Seminario de Tesis Doctoral",
+          "uc": 5,
+          "periodo": "2025-2",
+          "calificacion": 18,
+          "estado": "Aprobada",
+          "intento": 1,
+          "inasistenciaPct": 0,
+          "pruebaSuficiencia": false
+        }
+      ]
+    },
+    "movimientos": [
+      {
+        "id": "MOV-008",
+        "tipo": "Reconocimiento de UC",
+        "fechaSolicitud": "2022-04-04",
+        "periodo": "2022-1",
+        "motivo": "Reconocimiento externo de 6 UC aprobadas en UCV con calificación 18/20 (dentro del límite 40%).",
+        "estado": "Aprobado",
+        "resolucion": "Aprobado por Consejo Universitario.",
+        "fechaResolucion": "2022-05-18"
+      }
+    ],
+    "cambiosProgramaRealizados": 0,
+    "reingresosAcademicosRealizados": 0,
+    "egreso": {
+      "elegibleGrado": true,
+      "modalidadGrado": "Grado por Secretaría",
+      "fechaEgreso": null,
+      "requisitosGrado": {
+        "cargaAcademicaAprobada": true,
+        "trabajoOTesisAprobado": true,
+        "arancelesGraduacion": true,
+        "ejemplarBibliotecaCD": false,
+        "solvenciaPostgrado": false,
+        "actaGradoFirmada": false,
+        "sinProcesoDisciplinario": true
+      }
+    }
+  }
+]
