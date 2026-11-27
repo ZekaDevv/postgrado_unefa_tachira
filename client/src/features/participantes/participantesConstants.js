@@ -154,7 +154,7 @@ export const MODALIDADES_GRADO = ['Acto Solemne', 'Grado por Secretaría']
 
 /**
  * Recaudos de preinscripción e ingreso según procedencia del título previo
- * (Reglamento 2022, artículos 50, 51 y 52).
+ *
  */
 export const RECAUDOS_ADMISION = [
   {
@@ -251,7 +251,7 @@ export const REQUISITOS_GRADO = [
 ]
 
 /**
- * Umbrales cuantitativos y reglas numéricas vigentes del Reglamento 2022 y Normativa 2015.
+ * Umbrales cuantitativos y reglas numéricas vigentes
  */
 export const REGLAS_NORMATIVAS = {
   INDICE_MINIMO_PERMANENCIA: 14.5,

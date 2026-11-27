@@ -199,8 +199,6 @@ export function TrayectoriaAcademicaPage() {
             Trayectoria Académica
           </h1>
           <p className="mt-0.5 text-sm text-ink-secondary">
-            Seguimiento de prosecución, unidades crédito, índice de permanencia
-            (mín. 14,50), idioma instrumental y alertas académicas.
           </p>
         </div>
 
