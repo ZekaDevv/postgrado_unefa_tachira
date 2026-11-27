@@ -220,10 +220,6 @@ export function AdmisionIngresoPage() {
           <h1 className="font-serif text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
             Admisión e Ingreso
           </h1>
-          <p className="mt-0.5 text-sm text-ink-secondary">
-            Registro de aspirantes, verificación de recaudos según procedencia,
-            evaluación de baremo y formalización de ingreso.
-          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">

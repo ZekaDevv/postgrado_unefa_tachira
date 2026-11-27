@@ -277,10 +277,6 @@ export function MovimientosEgresoPage() {
           <h1 className="font-serif text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
             Movimientos y Egreso
           </h1>
-          <p className="mt-0.5 text-sm text-ink-secondary">
-            Gestión de retiros, reingresos, cambios de programa, reconocimientos
-            de créditos y verificación de requisitos para grado.
-          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
