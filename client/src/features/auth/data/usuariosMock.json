@@ -1,0 +1,15 @@
+[
+  {
+    "id": "USR-001",
+    "usuario": "sistema",
+    "password": "Unefa2026*",
+    "cedula": "V-00000000",
+    "nombres": "Administrador",
+    "apellidos": "del Sistema",
+    "cargo": "Administrador Técnico de Postgrado",
+    "correo": "postgrado.tachira@unefa.edu.ve",
+    "rol": "ADMINISTRADOR",
+    "nucleo": "Núcleo Táchira",
+    "activo": true
+  }
+]

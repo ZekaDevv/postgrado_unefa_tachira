@@ -1,24 +1,71 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
-import { AppLayout } from './components/layout/AppLayout'
-import { ALL_NAV_ROUTES, DEFAULT_ROUTE_PATH } from './config/navigation'
-import { PageInProgress } from './pages/PageInProgress'
+import { ProtectedRoute } from './features/auth/components/ProtectedRoute'
+import { AuthProvider } from './features/auth/context/AuthProvider'
+import { LoginPage } from './features/auth/pages/LoginPage'
+import { AppLayout } from './features/layout/components/AppLayout'
+import {
+  ALL_NAV_ROUTES,
+  DEFAULT_ROUTE_PATH,
+  PARTICIPANTES_PATHS,
+  PERSONAL_ACADEMICO_PATHS,
+} from './features/layout/constants/navigation'
+import { PageInProgress } from './features/layout/pages/PageInProgress'
+import { AdmisionIngresoPage } from './features/participantes/pages/AdmisionIngresoPage'
+import { MovimientosEgresoPage } from './features/participantes/pages/MovimientosEgresoPage'
+import { TrayectoriaAcademicaPage } from './features/participantes/pages/TrayectoriaAcademicaPage'
+import { AsignacionesCargaPage } from './features/personal-academico/pages/AsignacionesCargaPage'
+import { ComitesAcademicosPage } from './features/personal-academico/pages/ComitesAcademicosPage'
+import { DirectorioPage } from './features/personal-academico/pages/DirectorioPage'
+
+const ROUTE_ELEMENTS = {
+  [PARTICIPANTES_PATHS.admisionIngreso]: <AdmisionIngresoPage />,
+  [PARTICIPANTES_PATHS.trayectoriaAcademica]: <TrayectoriaAcademicaPage />,
+  [PARTICIPANTES_PATHS.movimientosEgreso]: <MovimientosEgresoPage />,
+  [PERSONAL_ACADEMICO_PATHS.directorio]: <DirectorioPage />,
+  [PERSONAL_ACADEMICO_PATHS.asignacionesCarga]: <AsignacionesCargaPage />,
+  [PERSONAL_ACADEMICO_PATHS.comitesAcademicos]: <ComitesAcademicosPage />,
+}
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route element={<AppLayout />}>
-          <Route index element={<Navigate to={DEFAULT_ROUTE_PATH} replace />} />
-          {ALL_NAV_ROUTES.map((route) => (
-            <Route
-              key={route.id}
-              path={route.path}
-              element={<PageInProgress />}
-            />
-          ))}
-          <Route path="*" element={<PageInProgress />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+
+          <Route element={<ProtectedRoute />}>
+            <Route element={<AppLayout />}>
+              <Route
+                index
+                element={<Navigate to={DEFAULT_ROUTE_PATH} replace />}
+              />
+              <Route
+                path={PARTICIPANTES_PATHS.base}
+                element={
+                  <Navigate to={PARTICIPANTES_PATHS.admisionIngreso} replace />
+                }
+              />
+              <Route
+                path={PERSONAL_ACADEMICO_PATHS.base}
+                element={
+                  <Navigate
+                    to={PERSONAL_ACADEMICO_PATHS.directorio}
+                    replace
+                  />
+                }
+              />
+              {ALL_NAV_ROUTES.map((route) => (
+                <Route
+                  key={route.id}
+                  path={route.path}
+                  element={ROUTE_ELEMENTS[route.path] ?? <PageInProgress />}
+                />
+              ))}
+              <Route path="*" element={<PageInProgress />} />
+            </Route>
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   )
 }
