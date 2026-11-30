@@ -361,4 +361,57 @@
       transition-duration: 0.01ms !important;
     }
   }
+
+  /* ==========================================================================
+     PRINT STYLES FOR INSTITUTIONAL REPORTS
+     ========================================================================== */
+  @media print {
+    @page {
+      size: letter portrait;
+      margin: 12mm;
+    }
+
+    html,
+    body {
+      background: #ffffff !important;
+      color: #000000 !important;
+      font-size: 10pt !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100% !important;
+      height: auto !important;
+      overflow: visible !important;
+    }
+
+    /* Ocultar toda la interfaz de la aplicación web */
+    #root,
+    body > :not(#unefa-print-portal) {
+      display: none !important;
+      visibility: hidden !important;
+      height: 0 !important;
+      overflow: hidden !important;
+    }
+
+    /* El portal es lo único visible en la impresión */
+    #unefa-print-portal {
+      display: block !important;
+      visibility: visible !important;
+      position: static !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #ffffff !important;
+      color: #000000 !important;
+    }
+
+    #unefa-print-portal * {
+      visibility: visible !important;
+    }
+  }
+
+  @media screen {
+    #unefa-print-portal {
+      display: none !important;
+    }
+  }
 }
