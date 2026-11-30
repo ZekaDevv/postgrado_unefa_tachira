@@ -1,21 +1,21 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
-import { AppLayout } from './components/layout/AppLayout'
+import { ProtectedRoute } from './features/auth/components/ProtectedRoute'
+import { AuthProvider } from './features/auth/context/AuthProvider'
+import { LoginPage } from './features/auth/pages/LoginPage'
+import { AppLayout } from './features/layout/components/AppLayout'
 import {
   ALL_NAV_ROUTES,
   DEFAULT_ROUTE_PATH,
   PARTICIPANTES_PATHS,
   PERSONAL_ACADEMICO_PATHS,
-} from './config/navigation'
-import { AuthProvider } from './features/auth/AuthProvider'
-import { LoginPage } from './features/auth/LoginPage'
-import { ProtectedRoute } from './features/auth/ProtectedRoute'
-import { AdmisionIngresoPage } from './features/participantes/AdmisionIngresoPage'
-import { MovimientosEgresoPage } from './features/participantes/MovimientosEgresoPage'
-import { TrayectoriaAcademicaPage } from './features/participantes/TrayectoriaAcademicaPage'
-import { AsignacionesCargaPage } from './features/personal-academico/AsignacionesCargaPage'
-import { ComitesAcademicosPage } from './features/personal-academico/ComitesAcademicosPage'
-import { DirectorioPage } from './features/personal-academico/DirectorioPage'
-import { PageInProgress } from './pages/PageInProgress'
+} from './features/layout/constants/navigation'
+import { PageInProgress } from './features/layout/pages/PageInProgress'
+import { AdmisionIngresoPage } from './features/participantes/pages/AdmisionIngresoPage'
+import { MovimientosEgresoPage } from './features/participantes/pages/MovimientosEgresoPage'
+import { TrayectoriaAcademicaPage } from './features/participantes/pages/TrayectoriaAcademicaPage'
+import { AsignacionesCargaPage } from './features/personal-academico/pages/AsignacionesCargaPage'
+import { ComitesAcademicosPage } from './features/personal-academico/pages/ComitesAcademicosPage'
+import { DirectorioPage } from './features/personal-academico/pages/DirectorioPage'
 
 const ROUTE_ELEMENTS = {
   [PARTICIPANTES_PATHS.admisionIngreso]: <AdmisionIngresoPage />,
