@@ -26,6 +26,12 @@ export const PERSONAL_ACADEMICO_PATHS = {
   comitesAcademicos: '/personal-academico/comites-academicos',
 }
 
+export const PLANIFICACION_PATHS = {
+  base: '/planificacion',
+  calendarioMaestro: '/planificacion/calendario-maestro',
+  compromisosAcuerdos: '/planificacion/compromisos-acuerdos',
+}
+
 export const NAVIGATION_ITEMS = [
   {
     id: 'inicio',
@@ -163,12 +169,12 @@ export const NAVIGATION_ITEMS = [
       {
         id: 'planificacion-calendario-maestro',
         label: 'Calendario Maestro',
-        path: '/planificacion/calendario-maestro',
+        path: PLANIFICACION_PATHS.calendarioMaestro,
       },
       {
         id: 'planificacion-compromisos-acuerdos',
         label: 'Compromisos y Acuerdos',
-        path: '/planificacion/compromisos-acuerdos',
+        path: PLANIFICACION_PATHS.compromisosAcuerdos,
       },
     ],
   },
