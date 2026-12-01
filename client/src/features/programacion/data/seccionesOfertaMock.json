@@ -1,0 +1,431 @@
+[
+  {
+    "id": "OFE-001",
+    "periodoId": "PER-2026-2",
+    "cohorteId": "COH-001",
+    "codigoCohorte": "2026-I",
+    "programaId": "DIE",
+    "programaNombre": "Doctorado en Innovaciones Educativas",
+    "nivelPrograma": "Doctorado",
+    "termino": 1,
+    "codigoAsignatura": "DIE-101",
+    "nombreAsignatura": "Epistemología de las Innovaciones Educativas",
+    "seccion": "01",
+    "unidadesCredito": 3,
+    "cupoMaximo": 25,
+    "horarios": [
+      {
+        "dia": "Sábado",
+        "horaInicio": "08:00",
+        "horaFin": "12:00",
+        "aulaNumero": 3
+      }
+    ],
+    "docente": {
+      "docenteId": "PA-001",
+      "nombreCompleto": "Beatriz Elena Contreras",
+      "gradoAcademico": "Doctorado",
+      "propuestoPorComite": true
+    },
+    "estado": "En Curso",
+    "observaciones": "",
+    "createdAt": "2026-08-25T10:00:00.000Z",
+    "updatedAt": "2026-09-14T09:00:00.000Z"
+  },
+  {
+    "id": "OFE-002",
+    "periodoId": "PER-2026-2",
+    "cohorteId": "COH-001",
+    "codigoCohorte": "2026-I",
+    "programaId": "DIE",
+    "programaNombre": "Doctorado en Innovaciones Educativas",
+    "nivelPrograma": "Doctorado",
+    "termino": 1,
+    "codigoAsignatura": "DIE-102",
+    "nombreAsignatura": "Tecnologías Emergentes y Gestión Curricular",
+    "seccion": "01",
+    "unidadesCredito": 3,
+    "cupoMaximo": 25,
+    "horarios": [
+      {
+        "dia": "Sábado",
+        "horaInicio": "13:00",
+        "horaFin": "16:00",
+        "aulaNumero": 5
+      }
+    ],
+    "docente": {
+      "docenteId": "PA-007",
+      "nombreCompleto": "Beatriz Eugenia Parra Sánchez",
+      "gradoAcademico": "Maestría",
+      "propuestoPorComite": true
+    },
+    "estado": "Ofertada",
+    "observaciones": "Revisar asignación docente según nivel doctoral del programa.",
+    "createdAt": "2026-08-25T10:15:00.000Z",
+    "updatedAt": "2026-09-10T11:00:00.000Z"
+  },
+  {
+    "id": "OFE-003",
+    "periodoId": "PER-2026-2",
+    "cohorteId": "COH-002",
+    "codigoCohorte": "2025-II",
+    "programaId": "DCG",
+    "programaNombre": "Doctorado en Ciencias Gerenciales",
+    "nivelPrograma": "Doctorado",
+    "termino": 3,
+    "codigoAsignatura": "DCG-301",
+    "nombreAsignatura": "Seminario de Investigación Doctoral III",
+    "seccion": "01",
+    "unidadesCredito": 4,
+    "cupoMaximo": 20,
+    "horarios": [
+      {
+        "dia": "Sábado",
+        "horaInicio": "13:00",
+        "horaFin": "17:00",
+        "aulaNumero": 1
+      }
+    ],
+    "docente": {
+      "docenteId": "PA-002",
+      "nombreCompleto": "Julio César Méndez",
+      "gradoAcademico": "Postdoctorado",
+      "propuestoPorComite": true
+    },
+    "estado": "En Curso",
+    "observaciones": "",
+    "createdAt": "2026-08-25T10:30:00.000Z",
+    "updatedAt": "2026-09-14T09:00:00.000Z"
+  },
+  {
+    "id": "OFE-004",
+    "periodoId": "PER-2026-2",
+    "cohorteId": "COH-002",
+    "codigoCohorte": "2025-II",
+    "programaId": "DCG",
+    "programaNombre": "Doctorado en Ciencias Gerenciales",
+    "nivelPrograma": "Doctorado",
+    "termino": 3,
+    "codigoAsignatura": "DCG-302",
+    "nombreAsignatura": "Prospectiva y Pensamiento Estratégico Organizacional",
+    "seccion": "01",
+    "unidadesCredito": 3,
+    "cupoMaximo": 20,
+    "horarios": [
+      {
+        "dia": "Sábado",
+        "horaInicio": "08:00",
+        "horaFin": "12:00",
+        "aulaNumero": 2
+      }
+    ],
+    "docente": {
+      "docenteId": "PA-004",
+      "nombreCompleto": "Rafael Antonio Zambrano Vivas",
+      "gradoAcademico": "Doctorado",
+      "propuestoPorComite": true
+    },
+    "estado": "En Curso",
+    "observaciones": "",
+    "createdAt": "2026-08-25T10:45:00.000Z",
+    "updatedAt": "2026-09-14T09:00:00.000Z"
+  },
+  {
+    "id": "OFE-005",
+    "periodoId": "PER-2026-2",
+    "cohorteId": "COH-003",
+    "codigoCohorte": "2026-I",
+    "programaId": "MCJ",
+    "programaNombre": "Maestría en Ciencias Jurídicas",
+    "nivelPrograma": "Maestría",
+    "termino": 1,
+    "codigoAsignatura": "MCJ-101",
+    "nombreAsignatura": "Teoría General del Derecho y Constitucionalismo",
+    "seccion": "01",
+    "unidadesCredito": 3,
+    "cupoMaximo": 30,
+    "horarios": [
+      {
+        "dia": "Sábado",
+        "horaInicio": "08:00",
+        "horaFin": "11:00",
+        "aulaNumero": 4
+      }
+    ],
+    "docente": {
+      "docenteId": "PA-003",
+      "nombreCompleto": "Aída Morales",
+      "gradoAcademico": "Doctorado",
+      "propuestoPorComite": true
+    },
+    "estado": "En Curso",
+    "observaciones": "",
+    "createdAt": "2026-08-26T09:00:00.000Z",
+    "updatedAt": "2026-09-14T09:00:00.000Z"
+  },
+  {
+    "id": "OFE-006",
+    "periodoId": "PER-2026-2",
+    "cohorteId": "COH-003",
+    "codigoCohorte": "2026-I",
+    "programaId": "MCJ",
+    "programaNombre": "Maestría en Ciencias Jurídicas",
+    "nivelPrograma": "Maestría",
+    "termino": 1,
+    "codigoAsignatura": "MCJ-102",
+    "nombreAsignatura": "Derecho Procesal Administrativo Avanzado",
+    "seccion": "01",
+    "unidadesCredito": 3,
+    "cupoMaximo": 30,
+    "horarios": [
+      {
+        "dia": "Sábado",
+        "horaInicio": "13:00",
+        "horaFin": "16:00",
+        "aulaNumero": 4
+      }
+    ],
+    "docente": {
+      "docenteId": "PA-008",
+      "nombreCompleto": "Carlos Eduardo Ramírez Osorio",
+      "gradoAcademico": "Especialización",
+      "propuestoPorComite": true
+    },
+    "estado": "Ofertada",
+    "observaciones": "Verificar disponibilidad del docente invitado antes del inicio de bloque.",
+    "createdAt": "2026-08-26T09:20:00.000Z",
+    "updatedAt": "2026-09-11T15:00:00.000Z"
+  },
+  {
+    "id": "OFE-007",
+    "periodoId": "PER-2026-2",
+    "cohorteId": "COH-004",
+    "codigoCohorte": "2025-II",
+    "programaId": "MGRH",
+    "programaNombre": "Maestría en Gerencia de Recursos Humanos",
+    "nivelPrograma": "Maestría",
+    "termino": 2,
+    "codigoAsignatura": "MGRH-201",
+    "nombreAsignatura": "Comportamiento y Cultura Organizacional",
+    "seccion": "01",
+    "unidadesCredito": 3,
+    "cupoMaximo": 28,
+    "horarios": [
+      {
+        "dia": "Sábado",
+        "horaInicio": "10:00",
+        "horaFin": "13:00",
+        "aulaNumero": 2
+      }
+    ],
+    "docente": {
+      "docenteId": "PA-004",
+      "nombreCompleto": "Rafael Antonio Zambrano Vivas",
+      "gradoAcademico": "Doctorado",
+      "propuestoPorComite": true
+    },
+    "estado": "Ofertada",
+    "observaciones": "Reprogramar bloque sabatino para evitar solapamiento con DCG-302.",
+    "createdAt": "2026-08-26T09:40:00.000Z",
+    "updatedAt": "2026-09-12T10:00:00.000Z"
+  },
+  {
+    "id": "OFE-008",
+    "periodoId": "PER-2026-2",
+    "cohorteId": "COH-005",
+    "codigoCohorte": "2026-I",
+    "programaId": "MGA",
+    "programaNombre": "Maestría en Gerencia Ambiental",
+    "nivelPrograma": "Maestría",
+    "termino": 1,
+    "codigoAsignatura": "MGA-101",
+    "nombreAsignatura": "Evaluación de Impacto y Auditoría Ambiental",
+    "seccion": "01",
+    "unidadesCredito": 3,
+    "cupoMaximo": 25,
+    "horarios": [
+      {
+        "dia": "Sábado",
+        "horaInicio": "08:00",
+        "horaFin": "12:00",
+        "aulaNumero": null
+      }
+    ],
+    "docente": {
+      "docenteId": "PA-005",
+      "nombreCompleto": "Carmen Elena Vivas Chacón",
+      "gradoAcademico": "Maestría",
+      "propuestoPorComite": true
+    },
+    "estado": "Ofertada",
+    "observaciones": "Pendiente confirmación de número de aula disponible.",
+    "createdAt": "2026-08-27T08:30:00.000Z",
+    "updatedAt": "2026-09-12T14:00:00.000Z"
+  },
+  {
+    "id": "OFE-009",
+    "periodoId": "PER-2026-2",
+    "cohorteId": "COH-005",
+    "codigoCohorte": "2026-I",
+    "programaId": "MGA",
+    "programaNombre": "Maestría en Gerencia Ambiental",
+    "nivelPrograma": "Maestría",
+    "termino": 1,
+    "codigoAsignatura": "MGA-102",
+    "nombreAsignatura": "Legislación y Política Ambiental Venezolana",
+    "seccion": "01",
+    "unidadesCredito": 3,
+    "cupoMaximo": 25,
+    "horarios": [
+      {
+        "dia": "Sábado",
+        "horaInicio": "13:00",
+        "horaFin": "16:00",
+        "aulaNumero": 3
+      }
+    ],
+    "docente": {
+      "docenteId": "PA-005",
+      "nombreCompleto": "Carmen Elena Vivas Chacón",
+      "gradoAcademico": "Maestría",
+      "propuestoPorComite": true
+    },
+    "estado": "En Curso",
+    "observaciones": "",
+    "createdAt": "2026-08-27T09:00:00.000Z",
+    "updatedAt": "2026-09-14T09:00:00.000Z"
+  },
+  {
+    "id": "OFE-010",
+    "periodoId": "PER-2026-2",
+    "cohorteId": "COH-004",
+    "codigoCohorte": "2025-II",
+    "programaId": "MGRH",
+    "programaNombre": "Maestría en Gerencia de Recursos Humanos",
+    "nivelPrograma": "Maestría",
+    "termino": 2,
+    "codigoAsignatura": "MGRH-202",
+    "nombreAsignatura": "Compensación y Sistemas de Remuneración",
+    "seccion": "01",
+    "unidadesCredito": 2,
+    "cupoMaximo": 28,
+    "horarios": [
+      {
+        "dia": "Sábado",
+        "horaInicio": "14:00",
+        "horaFin": "17:00",
+        "aulaNumero": 5
+      }
+    ],
+    "docente": {
+      "docenteId": "PA-010",
+      "nombreCompleto": "Luis Alberto Guerrero Márquez",
+      "gradoAcademico": "Maestría",
+      "propuestoPorComite": true
+    },
+    "estado": "Suspendida",
+    "observaciones": "Suspendida temporalmente por insuficiencia de quórum mínimo.",
+    "createdAt": "2026-08-27T09:30:00.000Z",
+    "updatedAt": "2026-09-15T16:20:00.000Z"
+  },
+  {
+    "id": "OFE-011",
+    "periodoId": "PER-2026-1",
+    "cohorteId": "COH-007",
+    "codigoCohorte": "2025-I",
+    "programaId": "DIE",
+    "programaNombre": "Doctorado en Innovaciones Educativas",
+    "nivelPrograma": "Doctorado",
+    "termino": 2,
+    "codigoAsignatura": "DIE-201",
+    "nombreAsignatura": "Metodología de la Investigación Cualitativa",
+    "seccion": "01",
+    "unidadesCredito": 3,
+    "cupoMaximo": 22,
+    "horarios": [
+      {
+        "dia": "Sábado",
+        "horaInicio": "08:00",
+        "horaFin": "12:00",
+        "aulaNumero": 3
+      }
+    ],
+    "docente": {
+      "docenteId": "PA-001",
+      "nombreCompleto": "Beatriz Elena Contreras",
+      "gradoAcademico": "Doctorado",
+      "propuestoPorComite": true
+    },
+    "estado": "Cerrada",
+    "observaciones": "",
+    "createdAt": "2026-01-20T09:00:00.000Z",
+    "updatedAt": "2026-05-22T15:00:00.000Z"
+  },
+  {
+    "id": "OFE-012",
+    "periodoId": "PER-2026-1",
+    "cohorteId": "COH-008",
+    "codigoCohorte": "2025-II",
+    "programaId": "MCJ",
+    "programaNombre": "Maestría en Ciencias Jurídicas",
+    "nivelPrograma": "Maestría",
+    "termino": 1,
+    "codigoAsignatura": "MCJ-101",
+    "nombreAsignatura": "Teoría General del Derecho y Constitucionalismo",
+    "seccion": "01",
+    "unidadesCredito": 3,
+    "cupoMaximo": 28,
+    "horarios": [
+      {
+        "dia": "Sábado",
+        "horaInicio": "08:00",
+        "horaFin": "11:00",
+        "aulaNumero": 4
+      }
+    ],
+    "docente": {
+      "docenteId": "PA-003",
+      "nombreCompleto": "Aída Morales",
+      "gradoAcademico": "Doctorado",
+      "propuestoPorComite": true
+    },
+    "estado": "Cerrada",
+    "observaciones": "",
+    "createdAt": "2026-01-20T09:30:00.000Z",
+    "updatedAt": "2026-05-22T15:00:00.000Z"
+  },
+  {
+    "id": "OFE-013",
+    "periodoId": "PER-2027-1",
+    "cohorteId": "COH-009",
+    "codigoCohorte": "2027-I",
+    "programaId": "DCG",
+    "programaNombre": "Doctorado en Ciencias Gerenciales",
+    "nivelPrograma": "Doctorado",
+    "termino": 1,
+    "codigoAsignatura": "DCG-101",
+    "nombreAsignatura": "Epistemología de las Ciencias Gerenciales",
+    "seccion": "01",
+    "unidadesCredito": 3,
+    "cupoMaximo": 25,
+    "horarios": [
+      {
+        "dia": "Sábado",
+        "horaInicio": "08:00",
+        "horaFin": "12:00",
+        "aulaNumero": 1
+      }
+    ],
+    "docente": {
+      "docenteId": "PA-002",
+      "nombreCompleto": "Julio César Méndez",
+      "gradoAcademico": "Postdoctorado",
+      "propuestoPorComite": true
+    },
+    "estado": "Ofertada",
+    "observaciones": "",
+    "createdAt": "2026-11-15T10:00:00.000Z",
+    "updatedAt": "2026-11-20T11:45:00.000Z"
+  }
+]

@@ -26,6 +26,10 @@ export const PERSONAL_ACADEMICO_PATHS = {
   comitesAcademicos: '/personal-academico/comites-academicos',
 }
 
+export const PROGRAMACION_PATHS = {
+  base: '/programacion',
+  periodosOferta: '/programacion/periodos-oferta',
+  ejecucionActas: '/programacion/ejecucion-actas',
 export const ADMINISTRACION_PATHS = {
   base: '/administracion',
   programasCatalogos: '/administracion/programas-catalogos',
@@ -93,12 +97,12 @@ export const NAVIGATION_ITEMS = [
       {
         id: 'programacion-periodos-oferta',
         label: 'Períodos y Oferta',
-        path: '/programacion/periodos-oferta',
+        path: PROGRAMACION_PATHS.periodosOferta,
       },
       {
         id: 'programacion-ejecucion-actas',
         label: 'Ejecución y Actas',
-        path: '/programacion/ejecucion-actas',
+        path: PROGRAMACION_PATHS.ejecucionActas,
       },
     ],
   },
