@@ -8,6 +8,7 @@ import {
   DEFAULT_ROUTE_PATH,
   PARTICIPANTES_PATHS,
   PERSONAL_ACADEMICO_PATHS,
+  PLANIFICACION_PATHS,
 } from './features/layout/constants/navigation'
 import { PageInProgress } from './features/layout/pages/PageInProgress'
 import { AdmisionIngresoPage } from './features/participantes/pages/AdmisionIngresoPage'
@@ -16,6 +17,8 @@ import { TrayectoriaAcademicaPage } from './features/participantes/pages/Trayect
 import { AsignacionesCargaPage } from './features/personal-academico/pages/AsignacionesCargaPage'
 import { ComitesAcademicosPage } from './features/personal-academico/pages/ComitesAcademicosPage'
 import { DirectorioPage } from './features/personal-academico/pages/DirectorioPage'
+import { CalendarioMaestroPage } from './features/planificacion/pages/CalendarioMaestroPage'
+import { CompromisosAcuerdosPage } from './features/planificacion/pages/CompromisosAcuerdosPage'
 
 const ROUTE_ELEMENTS = {
   [PARTICIPANTES_PATHS.admisionIngreso]: <AdmisionIngresoPage />,
@@ -24,6 +27,8 @@ const ROUTE_ELEMENTS = {
   [PERSONAL_ACADEMICO_PATHS.directorio]: <DirectorioPage />,
   [PERSONAL_ACADEMICO_PATHS.asignacionesCarga]: <AsignacionesCargaPage />,
   [PERSONAL_ACADEMICO_PATHS.comitesAcademicos]: <ComitesAcademicosPage />,
+  [PLANIFICACION_PATHS.calendarioMaestro]: <CalendarioMaestroPage />,
+  [PLANIFICACION_PATHS.compromisosAcuerdos]: <CompromisosAcuerdosPage />,
 }
 
 export default function App() {
@@ -50,6 +55,15 @@ export default function App() {
                 element={
                   <Navigate
                     to={PERSONAL_ACADEMICO_PATHS.directorio}
+                    replace
+                  />
+                }
+              />
+              <Route
+                path={PLANIFICACION_PATHS.base}
+                element={
+                  <Navigate
+                    to={PLANIFICACION_PATHS.calendarioMaestro}
                     replace
                   />
                 }
