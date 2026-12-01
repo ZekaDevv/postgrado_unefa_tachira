@@ -33,6 +33,12 @@ export const INVESTIGACION_PATHS = {
   defensasVeredictos: '/investigacion/defensas-veredictos',
 }
 
+export const PANEL_CONTROL_PATHS = {
+  base: '/panel-control',
+  resumenEjecutivo: '/panel-control/resumen-ejecutivo',
+  alertasConsultas: '/panel-control/alertas-consultas',
+}
+
 export const PROGRAMACION_PATHS = {
   base: '/programacion',
   periodosOferta: '/programacion/periodos-oferta',
@@ -67,12 +73,12 @@ export const NAVIGATION_ITEMS = [
       {
         id: 'panel-resumen-ejecutivo',
         label: 'Resumen Ejecutivo',
-        path: '/panel-control/resumen-ejecutivo',
+        path: PANEL_CONTROL_PATHS.resumenEjecutivo,
       },
       {
         id: 'panel-alertas-consultas',
         label: 'Alertas y Consultas',
-        path: '/panel-control/alertas-consultas',
+        path: PANEL_CONTROL_PATHS.alertasConsultas,
       },
     ],
   },
