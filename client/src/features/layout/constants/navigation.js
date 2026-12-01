@@ -31,6 +31,8 @@ export const ADMINISTRACION_PATHS = {
   programasCatalogos: '/administracion/programas-catalogos',
   usuariosPermisos: '/administracion/usuarios-permisos',
   auditoriaRespaldos: '/administracion/auditoria-respaldos',
+}
+
 export const PLANIFICACION_PATHS = {
   base: '/planificacion',
   calendarioMaestro: '/planificacion/calendario-maestro',

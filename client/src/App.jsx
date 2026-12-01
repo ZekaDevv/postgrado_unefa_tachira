@@ -71,6 +71,11 @@ export default function App() {
                 element={
                   <Navigate
                     to={ADMINISTRACION_PATHS.programasCatalogos}
+                    replace
+                  />
+                }
+              />
+              <Route
                 path={PLANIFICACION_PATHS.base}
                 element={
                   <Navigate
