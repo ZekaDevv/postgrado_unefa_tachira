@@ -33,6 +33,25 @@ export const INVESTIGACION_PATHS = {
   defensasVeredictos: '/investigacion/defensas-veredictos',
 }
 
+export const PROGRAMACION_PATHS = {
+  base: '/programacion',
+  periodosOferta: '/programacion/periodos-oferta',
+  ejecucionActas: '/programacion/ejecucion-actas',
+}
+
+export const ADMINISTRACION_PATHS = {
+  base: '/administracion',
+  programasCatalogos: '/administracion/programas-catalogos',
+  usuariosPermisos: '/administracion/usuarios-permisos',
+  auditoriaRespaldos: '/administracion/auditoria-respaldos',
+}
+
+export const PLANIFICACION_PATHS = {
+  base: '/planificacion',
+  calendarioMaestro: '/planificacion/calendario-maestro',
+  compromisosAcuerdos: '/planificacion/compromisos-acuerdos',
+}
+
 export const NAVIGATION_ITEMS = [
   {
     id: 'inicio',
@@ -87,12 +106,12 @@ export const NAVIGATION_ITEMS = [
       {
         id: 'programacion-periodos-oferta',
         label: 'Períodos y Oferta',
-        path: '/programacion/periodos-oferta',
+        path: PROGRAMACION_PATHS.periodosOferta,
       },
       {
         id: 'programacion-ejecucion-actas',
         label: 'Ejecución y Actas',
-        path: '/programacion/ejecucion-actas',
+        path: PROGRAMACION_PATHS.ejecucionActas,
       },
     ],
   },
@@ -170,12 +189,12 @@ export const NAVIGATION_ITEMS = [
       {
         id: 'planificacion-calendario-maestro',
         label: 'Calendario Maestro',
-        path: '/planificacion/calendario-maestro',
+        path: PLANIFICACION_PATHS.calendarioMaestro,
       },
       {
         id: 'planificacion-compromisos-acuerdos',
         label: 'Compromisos y Acuerdos',
-        path: '/planificacion/compromisos-acuerdos',
+        path: PLANIFICACION_PATHS.compromisosAcuerdos,
       },
     ],
   },
@@ -187,17 +206,17 @@ export const NAVIGATION_ITEMS = [
       {
         id: 'administracion-programas-catalogos',
         label: 'Programas y Catálogos',
-        path: '/administracion/programas-catalogos',
+        path: ADMINISTRACION_PATHS.programasCatalogos,
       },
       {
         id: 'administracion-usuarios-permisos',
         label: 'Usuarios y Permisos',
-        path: '/administracion/usuarios-permisos',
+        path: ADMINISTRACION_PATHS.usuariosPermisos,
       },
       {
         id: 'administracion-auditoria-respaldos',
         label: 'Auditoría y Respaldos',
-        path: '/administracion/auditoria-respaldos',
+        path: ADMINISTRACION_PATHS.auditoriaRespaldos,
       },
     ],
   },

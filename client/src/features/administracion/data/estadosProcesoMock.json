@@ -1,0 +1,94 @@
+[
+  {
+    "id": "EST-001",
+    "proceso": "Admisión e Ingreso",
+    "descripcion": "Etapas permitidas desde el registro del aspirante hasta la formalización de su ingreso.",
+    "estados": [
+      "Aspirante Registrado",
+      "En Revisión de Recaudos",
+      "Entrevista Programada",
+      "Admitido",
+      "No Admitido"
+    ],
+    "rolesAutorizados": [
+      "ADMINISTRADOR",
+      "JEFE_POSTGRADO",
+      "JEFE_GESTION_EDUCATIVA",
+      "COORDINADOR_PROGRAMA"
+    ]
+  },
+  {
+    "id": "EST-002",
+    "proceso": "Trayectoria y Permanencia",
+    "descripcion": "Condición académica vigente del participante durante su cursado y prórrogas.",
+    "estados": [
+      "Activo Regular",
+      "En Prórroga",
+      "Retiro Temporal",
+      "Reincorporado",
+      "Egresado"
+    ],
+    "rolesAutorizados": [
+      "ADMINISTRADOR",
+      "JEFE_POSTGRADO",
+      "JEFE_ACADEMICO",
+      "JEFE_GESTION_EDUCATIVA"
+    ]
+  },
+  {
+    "id": "EST-003",
+    "proceso": "Investigación y Defensas",
+    "descripcion": "Estados del trabajo de grado o tesis doctoral desde la propuesta hasta el veredicto.",
+    "estados": [
+      "Propuesta Registrada",
+      "Proyecto Aprobado",
+      "En Desarrollo",
+      "En Revisión de Jurado",
+      "Aprobado en Defensa"
+    ],
+    "rolesAutorizados": [
+      "ADMINISTRADOR",
+      "JEFE_POSTGRADO",
+      "JEFE_ACADEMICO",
+      "COORDINADOR_PROGRAMA"
+    ]
+  },
+  {
+    "id": "EST-004",
+    "proceso": "Trámites y Solicitudes",
+    "descripcion": "Ciclo de atención administrativa para constancias, traslados, prórrogas y grados.",
+    "estados": [
+      "Recibido",
+      "En Revisión",
+      "Pendiente de Recaudos",
+      "Aprobado",
+      "Rechazado",
+      "Entregado"
+    ],
+    "rolesAutorizados": [
+      "ADMINISTRADOR",
+      "JEFE_POSTGRADO",
+      "JEFE_GESTION_EDUCATIVA"
+    ]
+  },
+  {
+    "id": "EST-005",
+    "proceso": "Compromisos y Acuerdos",
+    "descripcion": "Seguimiento operativo a instrucciones y acuerdos de reuniones institucionales.",
+    "estados": [
+      "Pendiente",
+      "En Proceso",
+      "Cumplido",
+      "Vencido",
+      "Reprogramado"
+    ],
+    "rolesAutorizados": [
+      "ADMINISTRADOR",
+      "DECANO",
+      "JEFE_POSTGRADO",
+      "JEFE_ACADEMICO",
+      "JEFE_GESTION_EDUCATIVA",
+      "COORDINADOR_PROGRAMA"
+    ]
+  }
+]

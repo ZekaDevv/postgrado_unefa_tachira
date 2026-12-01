@@ -1,0 +1,46 @@
+[
+  {
+    "id": "RSP-004",
+    "fechaHora": "2026-11-30 16:50",
+    "usuario": "sistema",
+    "alcance": "Respaldo Integral del Sistema",
+    "clavesIncluidas": 11,
+    "tamanoKb": 84.6,
+    "estado": "Completado",
+    "archivo": "respaldo-postgrado-unefa-2026-11-30.json",
+    "observaciones": "Copia preventiva previa al cierre de noviembre."
+  },
+  {
+    "id": "RSP-003",
+    "fechaHora": "2026-11-15 17:02",
+    "usuario": "sistema",
+    "alcance": "Respaldo Integral del Sistema",
+    "clavesIncluidas": 10,
+    "tamanoKb": 79.2,
+    "estado": "Completado",
+    "archivo": "respaldo-postgrado-unefa-2026-11-15.json",
+    "observaciones": "Respaldo programado quincenal verificado."
+  },
+  {
+    "id": "RSP-002",
+    "fechaHora": "2026-11-01 12:15",
+    "usuario": "m.castellanos",
+    "alcance": "Catálogos y Configuración",
+    "clavesIncluidas": 4,
+    "tamanoKb": 24.8,
+    "estado": "Completado",
+    "archivo": "respaldo-catalogos-unefa-2026-11-01.json",
+    "observaciones": "Exportación de programas, períodos y estados configurables."
+  },
+  {
+    "id": "RSP-001",
+    "fechaHora": "2026-10-15 16:30",
+    "usuario": "sistema",
+    "alcance": "Usuarios, Permisos y Auditoría",
+    "clavesIncluidas": 3,
+    "tamanoKb": 31.4,
+    "estado": "Completado",
+    "archivo": "respaldo-seguridad-unefa-2026-10-15.json",
+    "observaciones": "Respaldo de cuentas autorizadas y matriz de roles."
+  }
+]
