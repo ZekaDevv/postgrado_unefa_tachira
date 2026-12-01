@@ -26,6 +26,13 @@ export const PERSONAL_ACADEMICO_PATHS = {
   comitesAcademicos: '/personal-academico/comites-academicos',
 }
 
+export const INVESTIGACION_PATHS = {
+  base: '/investigacion',
+  proyectosLineas: '/investigacion/proyectos-lineas',
+  entrevistasRevisiones: '/investigacion/entrevistas-revisiones',
+  defensasVeredictos: '/investigacion/defensas-veredictos',
+}
+
 export const NAVIGATION_ITEMS = [
   {
     id: 'inicio',
@@ -97,17 +104,17 @@ export const NAVIGATION_ITEMS = [
       {
         id: 'investigacion-proyectos-lineas',
         label: 'Proyectos y Líneas',
-        path: '/investigacion/proyectos-lineas',
+        path: INVESTIGACION_PATHS.proyectosLineas,
       },
       {
         id: 'investigacion-entrevistas-revisiones',
         label: 'Entrevistas y Revisiones',
-        path: '/investigacion/entrevistas-revisiones',
+        path: INVESTIGACION_PATHS.entrevistasRevisiones,
       },
       {
         id: 'investigacion-defensas-veredictos',
         label: 'Defensas y Veredictos',
-        path: '/investigacion/defensas-veredictos',
+        path: INVESTIGACION_PATHS.defensasVeredictos,
       },
     ],
   },

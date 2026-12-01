@@ -6,9 +6,13 @@ import { AppLayout } from './features/layout/components/AppLayout'
 import {
   ALL_NAV_ROUTES,
   DEFAULT_ROUTE_PATH,
+  INVESTIGACION_PATHS,
   PARTICIPANTES_PATHS,
   PERSONAL_ACADEMICO_PATHS,
 } from './features/layout/constants/navigation'
+import { DefensasVeredictosPage } from './features/investigacion/pages/DefensasVeredictosPage'
+import { EntrevistasRevisionesPage } from './features/investigacion/pages/EntrevistasRevisionesPage'
+import { ProyectosLineasPage } from './features/investigacion/pages/ProyectosLineasPage'
 import { PageInProgress } from './features/layout/pages/PageInProgress'
 import { AdmisionIngresoPage } from './features/participantes/pages/AdmisionIngresoPage'
 import { MovimientosEgresoPage } from './features/participantes/pages/MovimientosEgresoPage'
@@ -18,6 +22,9 @@ import { ComitesAcademicosPage } from './features/personal-academico/pages/Comit
 import { DirectorioPage } from './features/personal-academico/pages/DirectorioPage'
 
 const ROUTE_ELEMENTS = {
+  [INVESTIGACION_PATHS.proyectosLineas]: <ProyectosLineasPage />,
+  [INVESTIGACION_PATHS.entrevistasRevisiones]: <EntrevistasRevisionesPage />,
+  [INVESTIGACION_PATHS.defensasVeredictos]: <DefensasVeredictosPage />,
   [PARTICIPANTES_PATHS.admisionIngreso]: <AdmisionIngresoPage />,
   [PARTICIPANTES_PATHS.trayectoriaAcademica]: <TrayectoriaAcademicaPage />,
   [PARTICIPANTES_PATHS.movimientosEgreso]: <MovimientosEgresoPage />,
@@ -50,6 +57,15 @@ export default function App() {
                 element={
                   <Navigate
                     to={PERSONAL_ACADEMICO_PATHS.directorio}
+                    replace
+                  />
+                }
+              />
+              <Route
+                path={INVESTIGACION_PATHS.base}
+                element={
+                  <Navigate
+                    to={INVESTIGACION_PATHS.proyectosLineas}
                     replace
                   />
                 }
