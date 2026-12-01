@@ -1,0 +1,72 @@
+[
+  {
+    "id": "PRG-001",
+    "codigo": "DIE",
+    "nombre": "Doctorado en Innovaciones Educativas",
+    "nivel": "Doctorado",
+    "coordinador": "Dra. Carmen Elena Rivas",
+    "vigenciaInicio": "2025-09-01",
+    "vigenciaFin": "2027-08-31",
+    "versionPlan": "Plan 2024-A",
+    "ucMinimas": 45,
+    "permanenciaMaxAnios": 5,
+    "estado": "Activo",
+    "observaciones": "Programa doctoral con líneas activas en tecnología educativa y currículo universitario."
+  },
+  {
+    "id": "PRG-002",
+    "codigo": "DCG",
+    "nombre": "Doctorado en Ciencias Gerenciales",
+    "nivel": "Doctorado",
+    "coordinador": "Dr. Luis Alberto Mendoza",
+    "vigenciaInicio": "2025-09-01",
+    "vigenciaFin": "2027-08-31",
+    "versionPlan": "Plan 2024-A",
+    "ucMinimas": 45,
+    "permanenciaMaxAnios": 5,
+    "estado": "Activo",
+    "observaciones": "Orientado a gestión organizacional, estrategia pública y desarrollo regional."
+  },
+  {
+    "id": "PRG-003",
+    "codigo": "MCJ",
+    "nombre": "Maestría en Ciencias Jurídicas",
+    "nivel": "Maestría",
+    "coordinador": "MSc. Rafael Antonio Duarte",
+    "vigenciaInicio": "2026-01-15",
+    "vigenciaFin": "2028-01-14",
+    "versionPlan": "Plan 2023-B",
+    "ucMinimas": 24,
+    "permanenciaMaxAnios": 4,
+    "estado": "Activo",
+    "observaciones": "Menciones en derecho procesal y gestión jurídica institucional."
+  },
+  {
+    "id": "PRG-004",
+    "codigo": "MGRH",
+    "nombre": "Maestría en Gerencia de Recursos Humanos",
+    "nivel": "Maestría",
+    "coordinador": "Dra. Beatriz Helena Zambrano",
+    "vigenciaInicio": "2025-03-01",
+    "vigenciaFin": "2027-02-28",
+    "versionPlan": "Plan 2023-A",
+    "ucMinimas": 24,
+    "permanenciaMaxAnios": 4,
+    "estado": "Activo",
+    "observaciones": "Enfoque en talento humano, liderazgo organizacional y desarrollo laboral."
+  },
+  {
+    "id": "PRG-005",
+    "codigo": "MGA",
+    "nombre": "Maestría en Gerencia Ambiental",
+    "nivel": "Maestría",
+    "coordinador": "MSc. Carlos Eduardo Chacón",
+    "vigenciaInicio": "2026-02-01",
+    "vigenciaFin": "2028-01-31",
+    "versionPlan": "Plan 2024-A",
+    "ucMinimas": 24,
+    "permanenciaMaxAnios": 4,
+    "estado": "Activo",
+    "observaciones": "Gestión sustentable de cuencas, evaluación de impacto y ordenamiento territorial."
+  }
+]

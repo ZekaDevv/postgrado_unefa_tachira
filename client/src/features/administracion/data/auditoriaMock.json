@@ -1,0 +1,112 @@
+[
+  {
+    "id": "AUD-010",
+    "fechaHora": "2026-12-01 08:40",
+    "usuario": "m.castellanos",
+    "rol": "JEFE_POSTGRADO",
+    "modulo": "Programas y Catálogos",
+    "accion": "Actualización",
+    "entidad": "Período 2026-2",
+    "detalle": "Confirmación de fechas de cierre académico para el período 2026-2.",
+    "resultado": "Exitoso"
+  },
+  {
+    "id": "AUD-009",
+    "fechaHora": "2026-11-30 16:50",
+    "usuario": "sistema",
+    "rol": "ADMINISTRADOR",
+    "modulo": "Respaldos",
+    "accion": "Respaldo",
+    "entidad": "RSP-004",
+    "detalle": "Generación de respaldo integral preventivo previo al cierre mensual.",
+    "resultado": "Exitoso"
+  },
+  {
+    "id": "AUD-008",
+    "fechaHora": "2026-11-29 11:25",
+    "usuario": "sistema",
+    "rol": "ADMINISTRADOR",
+    "modulo": "Usuarios y Permisos",
+    "accion": "Cambio de Estado",
+    "entidad": "USR-007 (r.duarte)",
+    "detalle": "Suspensión temporal de acceso por permiso administrativo del coordinador.",
+    "resultado": "Exitoso"
+  },
+  {
+    "id": "AUD-007",
+    "fechaHora": "2026-11-28 14:12",
+    "usuario": "j.rodriguez",
+    "rol": "JEFE_ACADEMICO",
+    "modulo": "Personal Académico",
+    "accion": "Actualización",
+    "entidad": "Comité DIE-2026",
+    "detalle": "Actualización de integrantes del comité académico de Innovaciones Educativas.",
+    "resultado": "Exitoso"
+  },
+  {
+    "id": "AUD-006",
+    "fechaHora": "2026-11-27 10:05",
+    "usuario": "p.guerrero",
+    "rol": "JEFE_GESTION_EDUCATIVA",
+    "modulo": "Participantes",
+    "accion": "Cambio de Estado",
+    "entidad": "Expediente PAR-014",
+    "detalle": "Formalización de admisión tras verificación completa de recaudos físicos.",
+    "resultado": "Exitoso"
+  },
+  {
+    "id": "AUD-005",
+    "fechaHora": "2026-11-26 09:30",
+    "usuario": "m.castellanos",
+    "rol": "JEFE_POSTGRADO",
+    "modulo": "Usuarios y Permisos",
+    "accion": "Permisos",
+    "entidad": "Rol COORDINADOR_PROGRAMA",
+    "detalle": "Habilitación de exportación de listados operativos para coordinadores de programa.",
+    "resultado": "Exitoso"
+  },
+  {
+    "id": "AUD-004",
+    "fechaHora": "2026-11-24 15:18",
+    "usuario": "c.rivas",
+    "rol": "COORDINADOR_PROGRAMA",
+    "modulo": "Programas y Catálogos",
+    "accion": "Actualización",
+    "entidad": "Programa DIE",
+    "detalle": "Intento de modificación de plan de estudios sin privilegio de edición de catálogo.",
+    "resultado": "Denegado"
+  },
+  {
+    "id": "AUD-003",
+    "fechaHora": "2026-11-20 13:45",
+    "usuario": "m.castellanos",
+    "rol": "JEFE_POSTGRADO",
+    "modulo": "Programas y Catálogos",
+    "accion": "Creación",
+    "entidad": "Período 2027-1",
+    "detalle": "Registro del período planificado 2027-1 y cohorte 2027-I en el catálogo institucional.",
+    "resultado": "Exitoso"
+  },
+  {
+    "id": "AUD-002",
+    "fechaHora": "2026-11-15 17:02",
+    "usuario": "sistema",
+    "rol": "ADMINISTRADOR",
+    "modulo": "Respaldos",
+    "accion": "Respaldo",
+    "entidad": "RSP-003",
+    "detalle": "Copia de seguridad quincenal de catálogos, usuarios y registros operativos.",
+    "resultado": "Exitoso"
+  },
+  {
+    "id": "AUD-001",
+    "fechaHora": "2026-11-10 09:10",
+    "usuario": "sistema",
+    "rol": "ADMINISTRADOR",
+    "modulo": "Usuarios y Permisos",
+    "accion": "Creación",
+    "entidad": "USR-006 (c.rivas)",
+    "detalle": "Alta de cuenta institucional para coordinación del programa DIE.",
+    "resultado": "Exitoso"
+  }
+]
