@@ -33,13 +33,11 @@ const SEGMENTOS_RESUMEN = [
 export function ProyectosLineasPage() {
   const {
     expedientes,
-    bancoTemas,
     addExpediente,
     updateExpediente,
     aprobarTema,
     consignarProyecto,
     cambiarTutor,
-    addTemaBanco,
   } = useInvestigacion()
 
   const {
@@ -63,9 +61,8 @@ export function ProyectosLineasPage() {
   const [viewingId, setViewingId] = useState(null)
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [editingId, setEditingId] = useState(null)
-  const [selectedTemaBanco, setSelectedTemaBanco] = useState(null)
   const [cambioTutorId, setCambioTutorId] = useState(null)
-  const [isBancoOpen, setIsBancoOpen] = useState(false)
+  const [isLineasOpen, setIsLineasOpen] = useState(false)
   const [isExportOpen, setIsExportOpen] = useState(false)
 
   const segmentCounts = {
@@ -93,20 +90,17 @@ export function ProyectosLineasPage() {
 
   const handleOpenCreate = () => {
     setEditingId(null)
-    setSelectedTemaBanco(null)
     setIsFormOpen(true)
   }
 
   const handleOpenEdit = (item) => {
     setEditingId(item.id)
-    setSelectedTemaBanco(null)
     setIsFormOpen(true)
   }
 
   const handleCloseForm = () => {
     setIsFormOpen(false)
     setEditingId(null)
-    setSelectedTemaBanco(null)
   }
 
   const handleSaveForm = (payload) => {
@@ -118,13 +112,6 @@ export function ProyectosLineasPage() {
     handleCloseForm()
   }
 
-  const handleSelectTemaParaProyecto = (tema) => {
-    setIsBancoOpen(false)
-    setEditingId(null)
-    setSelectedTemaBanco(tema)
-    setIsFormOpen(true)
-  }
-
   const handleResetAll = () => {
     setActiveSegment('todos')
     resetFilters()
@@ -134,17 +121,17 @@ export function ProyectosLineasPage() {
     <div className="mx-auto w-full max-w-[1440px] space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <h1 className="font-serif text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-          Proyectos y Líneas
+          Proyectos y Líneas de investigacion
         </h1>
 
         <div className="flex flex-wrap items-center gap-2">
           <Button
             variant="secondary"
             size="md"
-            onClick={() => setIsBancoOpen(true)}
+            onClick={() => setIsLineasOpen(true)}
             className="shrink-0"
           >
-            Líneas y Banco de Temas
+            Líneas Oficiales
           </Button>
 
           <Button
@@ -251,9 +238,8 @@ export function ProyectosLineasPage() {
 
       {isFormOpen && (
         <ProyectoFormModal
-          key={editingId ?? selectedTemaBanco?.id ?? 'nuevo-proyecto'}
+          key={editingId ?? 'nuevo-proyecto'}
           expediente={editingExpediente}
-          temaBanco={selectedTemaBanco}
           onClose={handleCloseForm}
           onSave={handleSaveForm}
         />
@@ -272,11 +258,8 @@ export function ProyectosLineasPage() {
       )}
 
       <LineasBancoModal
-        isOpen={isBancoOpen}
-        onClose={() => setIsBancoOpen(false)}
-        bancoTemas={bancoTemas}
-        onAddTema={addTemaBanco}
-        onSelectTemaParaProyecto={handleSelectTemaParaProyecto}
+        isOpen={isLineasOpen}
+        onClose={() => setIsLineasOpen(false)}
       />
 
       <ExportarInvestigacionModal

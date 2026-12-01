@@ -1,104 +1,93 @@
 import { useCallback, useMemo, useState } from 'react'
 import {
-  buildAlertasNormativas,
-  buscarTransversal360,
-} from '../utils/panelControlSelectors'
+  computeConteosAlertas,
+  generarAlertasNormativas,
+} from '../utils/alertasEngine'
+import {
+  buildPerfilesParticipantes360,
+  computeConteosConsulta360,
+  filtrarPerfiles360,
+} from '../utils/consulta360Builders'
 import { usePanelControlData } from './usePanelControlData'
 
 export function useAlertasConsultasView() {
-  const { participantes, personalAcademico, investigaciones } =
-    usePanelControlData()
+  const {
+    participantes,
+    personalAcademico,
+    investigaciones,
+    atendidasMap,
+    toggleAlertaAtendida,
+  } = usePanelControlData()
 
-  const [categoriaFilter, setCategoriaFilter] = useState('Todas')
+  const [severidadFilter, setSeveridadFilter] = useState('todas')
   const [searchQuery, setSearchQuery] = useState('')
-  const [selectedKey, setSelectedKey] = useState(null)
+  const [quickFilter, setQuickFilter] = useState('todos')
+  const [mostrarTodosPerfiles, setMostrarTodosPerfiles] = useState(false)
 
-  const alertasNormativas = useMemo(
+  const alertas = useMemo(
     () =>
-      buildAlertasNormativas({
+      generarAlertasNormativas({
         participantes,
         personalAcademico,
         investigaciones,
+        atendidasMap,
       }),
-    [participantes, personalAcademico, investigaciones],
+    [participantes, personalAcademico, investigaciones, atendidasMap],
   )
 
-  const conteoPorCategoria = useMemo(() => {
-    const counts = {
-      Todas: alertasNormativas.length,
-      'Plazos de Investigación': 0,
-      'Permanencia e Índice': 0,
-      'Asignación Académica': 0,
-    }
-    for (const alerta of alertasNormativas) {
-      if (Object.hasOwn(counts, alerta.categoria)) {
-        counts[alerta.categoria] += 1
-      }
-    }
-    return counts
-  }, [alertasNormativas])
+  const conteosAlertas = useMemo(() => computeConteosAlertas(alertas), [alertas])
 
   const alertasFiltradas = useMemo(() => {
-    if (categoriaFilter === 'Todas') return alertasNormativas
-    return alertasNormativas.filter(
-      (alerta) => alerta.categoria === categoriaFilter,
-    )
-  }, [alertasNormativas, categoriaFilter])
+    if (severidadFilter === 'todas') return alertas
+    return alertas.filter((item) => item.severidad === severidadFilter)
+  }, [alertas, severidadFilter])
 
-  const resultadosBusqueda = useMemo(
+  const perfiles360 = useMemo(
     () =>
-      buscarTransversal360(
-        searchQuery,
-        { participantes, personalAcademico, investigaciones },
-        alertasNormativas,
-      ),
-    [
-      searchQuery,
-      participantes,
-      personalAcademico,
-      investigaciones,
-      alertasNormativas,
-    ],
+      buildPerfilesParticipantes360({
+        participantes,
+        personalAcademico,
+        investigaciones,
+        alertas,
+      }),
+    [participantes, personalAcademico, investigaciones, alertas],
   )
 
-  const selectedFicha = useMemo(() => {
-    if (resultadosBusqueda.length === 0) return null
-    if (selectedKey) {
-      const match = resultadosBusqueda.find((item) => item.key === selectedKey)
-      if (match) return match
-    }
-    return resultadosBusqueda[0]
-  }, [resultadosBusqueda, selectedKey])
+  const conteosConsulta360 = useMemo(
+    () => computeConteosConsulta360(perfiles360),
+    [perfiles360],
+  )
 
-  const handleSearchChange = useCallback((nextQuery) => {
-    setSearchQuery(nextQuery)
-    if (!nextQuery.trim()) {
-      setSelectedKey(null)
-    }
-  }, [])
+  const perfilesFiltrados = useMemo(
+    () => filtrarPerfiles360(perfiles360, { searchQuery, quickFilter }),
+    [perfiles360, searchQuery, quickFilter],
+  )
 
-  const handleClearSearch = useCallback(() => {
+  const clearSearch = useCallback(() => {
     setSearchQuery('')
-    setSelectedKey(null)
   }, [])
 
-  const handleConsultarCedula = useCallback((cedula) => {
+  const consultarPorCedula = useCallback((cedula) => {
     if (!cedula || cedula === '—') return
+    setQuickFilter('todos')
     setSearchQuery(cedula)
-    setSelectedKey(null)
   }, [])
 
   return {
-    categoriaFilter,
-    setCategoriaFilter,
-    conteoPorCategoria,
+    severidadFilter,
+    setSeveridadFilter,
+    conteosAlertas,
     alertasFiltradas,
+    toggleAlertaAtendida,
     searchQuery,
-    handleSearchChange,
-    handleClearSearch,
-    resultadosBusqueda,
-    selectedFicha,
-    setSelectedKey,
-    handleConsultarCedula,
+    setSearchQuery,
+    clearSearch,
+    quickFilter,
+    setQuickFilter,
+    conteosConsulta360,
+    perfilesFiltrados,
+    mostrarTodosPerfiles,
+    setMostrarTodosPerfiles,
+    consultarPorCedula,
   }
 }

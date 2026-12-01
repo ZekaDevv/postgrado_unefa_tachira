@@ -1,9 +1,3 @@
-export const NIVEL_FILTROS = [
-  { id: 'Todos', label: 'Todos' },
-  { id: 'Doctorado', label: 'Doctorados' },
-  { id: 'Maestría', label: 'Maestrías' },
-]
-
 export const PROGRAMAS_POSTGRADO_CATALOGO = [
   {
     id: 'DIE',
@@ -32,58 +26,114 @@ export const PROGRAMAS_POSTGRADO_CATALOGO = [
   },
 ]
 
+export const NIVEL_FILTROS = [
+  { id: 'Todos', label: 'Todos' },
+  { id: 'Doctorado', label: 'Doctorados' },
+  { id: 'Maestría', label: 'Maestrías' },
+]
+
+export const UMBRALES_NORMATIVOS = {
+  DIAS_HABILES_REVISION_MAESTRIA: 15,
+  DIAS_HABILES_REVISION_ESPECIALIZACION: 15,
+  DIAS_HABILES_REVISION_DOCTORADO: 20,
+  DIAS_HABILES_CORRECCION_PROYECTO: 15,
+  DIAS_ENTREGA_TOMO_CORREGIDO: 10,
+  DIAS_AVISO_PROXIMO_VENCIMIENTO: 7,
+  INDICE_MINIMO_PERMANENCIA: 14.5,
+  NOTA_MINIMA_APROBATORIA: 16,
+  MESES_AVISO_PERMANENCIA: 9,
+  PERMANENCIA_MAXIMA_ANIOS: {
+    Especialización: 3,
+    Maestría: 4,
+    Doctorado: 5,
+  },
+}
+
 export const CONDICIONES_PARTICIPANTE_ACTIVO = new Set([
   'Activo',
   'Solo Trabajo/Tesis',
   'En Riesgo',
 ])
 
-export const CONDICIONES_ESCOLARIDAD_ACTIVA = new Set(['Activo', 'En Riesgo'])
-
 export const ESTADOS_INVESTIGACION_CERRADOS = new Set([
   'Cerrado / Consignado',
   'No Aprobado',
 ])
 
-export const PROGRESO_POR_ESTADO_INVESTIGACION = {
-  'Propuesta en Comité': 15,
-  'Tema Aprobado': 25,
-  'Proyecto en Desarrollo': 35,
-  'Proyecto Consignado': 45,
-  'Jurado por Designar': 55,
-  'Proyecto en Revisión': 62,
-  'Correcciones de Proyecto': 60,
-  'Rústico en Revisión': 72,
-  'Entrevista Privada': 80,
-  'Apto para Defensa': 85,
-  'Defensa Programada': 90,
-  'Suspendida / Reprogramada': 82,
-  'Aprobado (Pend. Tomo)': 95,
-  'Cerrado / Consignado': 100,
-  'No Aprobado': 50,
+export const ALERTA_SEVERIDADES = {
+  critica: {
+    id: 'critica',
+    label: 'Crítica',
+    filterLabel: 'Críticas / Vencidas',
+    borderLeftClass: 'border-l-danger',
+    cardSurfaceClass: 'bg-danger-bg/45 border-danger-border',
+    badgeClass: 'bg-danger-bg text-danger border-danger-border',
+    dotClass: 'bg-danger',
+    accentTextClass: 'text-danger',
+    activeFilterClass: 'border-danger bg-danger-bg text-danger',
+  },
+  preventiva: {
+    id: 'preventiva',
+    label: 'Preventiva',
+    filterLabel: 'Preventivas / Por Vencer',
+    borderLeftClass: 'border-l-warning',
+    cardSurfaceClass: 'bg-warning-bg/45 border-warning-border',
+    badgeClass: 'bg-warning-bg text-warning border-warning-border',
+    dotClass: 'bg-warning',
+    accentTextClass: 'text-warning',
+    activeFilterClass: 'border-warning bg-warning-bg text-warning',
+  },
+  tramite: {
+    id: 'tramite',
+    label: 'Trámite',
+    filterLabel: 'Trámites Pendientes',
+    borderLeftClass: 'border-l-info',
+    cardSurfaceClass: 'bg-info-bg/45 border-info-border',
+    badgeClass: 'bg-info-bg text-info border-info-border',
+    dotClass: 'bg-info',
+    accentTextClass: 'text-info',
+    activeFilterClass: 'border-info bg-info-bg text-info',
+  },
+  atendida: {
+    id: 'atendida',
+    label: 'Atendida',
+    filterLabel: 'Atendidas',
+    borderLeftClass: 'border-l-success',
+    cardSurfaceClass: 'bg-success-bg/40 border-success-border',
+    badgeClass: 'bg-success-bg text-success border-success-border',
+    dotClass: 'bg-success',
+    accentTextClass: 'text-success',
+    activeFilterClass: 'border-success bg-success-bg text-success',
+  },
 }
 
-export const ALERTA_CATEGORIAS = [
-  { id: 'Todas', label: 'Todas' },
-  { id: 'Plazos de Investigación', label: 'Plazos de Investigación' },
-  { id: 'Permanencia e Índice', label: 'Permanencia e Índice' },
-  { id: 'Asignación Académica', label: 'Asignación Académica' },
+export const ALERTAS_FILTER_BLOCKS = [
+  { id: 'todas', label: 'Todas', severidad: null },
+  {
+    id: 'critica',
+    label: ALERTA_SEVERIDADES.critica.filterLabel,
+    severidad: 'critica',
+  },
+  {
+    id: 'preventiva',
+    label: ALERTA_SEVERIDADES.preventiva.filterLabel,
+    severidad: 'preventiva',
+  },
+  {
+    id: 'tramite',
+    label: ALERTA_SEVERIDADES.tramite.filterLabel,
+    severidad: 'tramite',
+  },
+  {
+    id: 'atendida',
+    label: ALERTA_SEVERIDADES.atendida.filterLabel,
+    severidad: 'atendida',
+  },
 ]
 
-export const REGLAS_ALERTAS_NORMATIVAS = {
-  INDICE_MINIMO_PERMANENCIA: 14.5,
-  DIAS_ALERTA_PLAZO_INVESTIGACION: 5,
-  MESES_ALERTA_PERMANENCIA: 9,
-  PERMANENCIA_ANIOS_POR_NIVEL: {
-    Especialización: 4,
-    Maestría: 4,
-    Doctorado: 5,
-  },
-  PLAZO_REVISION_TEXTO_POR_NIVEL: {
-    Especialización: '15 días hábiles',
-    Maestría: '15 días hábiles',
-    Doctorado: '20 días hábiles',
-  },
-  PLAZO_CORRECCION_TEXTO: '15 días hábiles',
-  PLAZO_TOMO_CORREGIDO_TEXTO: '10 días',
-}
+export const CONSULTA_360_FILTROS = [
+  { id: 'todos', label: 'Todos' },
+  { id: 'con_alertas', label: 'Con Alertas' },
+  { id: 'en_defensa', label: 'En Fase de Defensa' },
+  { id: 'sin_tutor', label: 'Sin Tutor' },
+]

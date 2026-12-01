@@ -1,58 +1,69 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
+import { generarAlertasNormativas } from '../utils/alertasEngine'
+import { computeProximasDefensas } from '../utils/resumenAgendaSelectors'
 import {
-  buildProgramasComparativa,
-  buildRutaInvestigacionSteps,
-  computeResumenEjecutivoMetrics,
-} from '../utils/panelControlSelectors'
+  computeDistribucionProgramas,
+  computeKpisResumen,
+  computePipelineInvestigacion,
+} from '../utils/resumenSelectors'
 import { usePanelControlData } from './usePanelControlData'
 
 export function useResumenEjecutivoView() {
-  const { participantes, personalAcademico, investigaciones } =
+  const { participantes, personalAcademico, investigaciones, atendidasMap } =
     usePanelControlData()
   const [nivelFilter, setNivelFilter] = useState('Todos')
-  const [isReady, setIsReady] = useState(false)
+  const [isExportModalOpen, setIsExportModalOpen] = useState(false)
 
-  useEffect(() => {
-    const frameId = requestAnimationFrame(() => {
-      setIsReady(true)
-    })
-    return () => cancelAnimationFrame(frameId)
-  }, [])
-
-  const resumen = useMemo(
+  const kpis = useMemo(
     () =>
-      computeResumenEjecutivoMetrics(
+      computeKpisResumen({
         participantes,
         personalAcademico,
         investigaciones,
         nivelFilter,
-      ),
+      }),
     [participantes, personalAcademico, investigaciones, nivelFilter],
   )
 
-  const rutaInvestigacion = useMemo(
+  const pipelineEtapas = useMemo(
+    () => computePipelineInvestigacion(investigaciones, nivelFilter),
+    [investigaciones, nivelFilter],
+  )
+
+  const programasDistribucion = useMemo(
     () =>
-      buildRutaInvestigacionSteps(participantes, investigaciones, nivelFilter),
+      computeDistribucionProgramas(
+        participantes,
+        investigaciones,
+        nivelFilter,
+      ),
     [participantes, investigaciones, nivelFilter],
   )
 
-  const programasComparativa = useMemo(
-    () =>
-      buildProgramasComparativa(
-        participantes,
-        personalAcademico,
-        investigaciones,
-        nivelFilter,
-      ),
-    [participantes, personalAcademico, investigaciones, nivelFilter],
+  const proximasDefensas = useMemo(
+    () => computeProximasDefensas(investigaciones, nivelFilter),
+    [investigaciones, nivelFilter],
   )
+
+  const alertasPendientesCount = useMemo(() => {
+    const alertas = generarAlertasNormativas({
+      participantes,
+      personalAcademico,
+      investigaciones,
+      atendidasMap,
+    })
+    return alertas.filter((a) => !a.atendida).length
+  }, [participantes, personalAcademico, investigaciones, atendidasMap])
 
   return {
     nivelFilter,
     setNivelFilter,
-    isReady,
-    resumen,
-    rutaInvestigacion,
-    programasComparativa,
+    isExportModalOpen,
+    setIsExportModalOpen,
+    kpis,
+    pipelineEtapas,
+    programasDistribucion,
+    proximasDefensas,
+    alertasPendientesCount,
   }
 }
