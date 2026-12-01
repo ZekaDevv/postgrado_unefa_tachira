@@ -101,14 +101,43 @@ src/
 
 ---
 
-## 6. Flujo de Trabajo Colaborativo y Checklist Pre-Entrega (Definition of Done)
+## 6. Protocolo Obligatorio de Git, Ramas y Pull Requests (Equipo de 4 Desarrolladores)
+
+Para evitar errores de sintaxis al combinar cambios en archivos compartidos (especialmente `src/App.jsx` y `src/features/layout/constants/navigation.js`), todo desarrollador y agente **debe seguir este protocolo sin excepciones**:
+
+### 6.1 Ramas y Sincronización Antes del Pull Request
+1. **Rama base obligatoria:** Crea siempre tu rama de trabajo actualizada desde `develop` (`git checkout develop && git pull origin develop && git checkout -b feat/<modulo>`). Nunca trabajes ni hagas push directo sobre `main` o `develop`.
+2. **Actualiza localmente antes de abrir o fusionar un PR:** Antes de subir tu PR (y cada vez que otro compañero haya fusionado cambios en `develop`), sincroniza tu rama en local:
+   ```bash
+   git fetch origin
+   git merge origin/develop
+   ```
+3. **Prohibido resolver conflictos a ciegas en la web de GitHub:** Los archivos compartidos (`src/App.jsx`, `src/features/layout/constants/navigation.js`, `src/index.css`) suelen generar conflictos en llaves de cierre (`}`) o etiquetas `<Route />`. Resuelve siempre los conflictos en local en tu editor, revisando que cada bloque (`export const *_PATHS = { ... }`, `ROUTE_ELEMENTS` y `<Route ... />`) conserve intactas sus llaves y etiquetas de apertura y cierre.
+4. **Orden alfabético en archivos compartidos:** Al agregar imports, constantes `*_PATHS`, entradas en `ROUTE_ELEMENTS` o rutas `<Route>`, respeta el orden alfabético por nombre de módulo para minimizar colisiones en la última línea entre PRs paralelos.
+5. **Un PR = un alcance claro:** Mantén cada Pull Request enfocado en un único feature o corrección. No mezcles cambios de diseño no relacionados ni toques módulos de otros compañeros salvo que sea estrictamente necesario.
+
+### 6.2 Verificación Obligatoria Post-Merge y Pre-PR (Regla de Bloqueo)
+Después de terminar tus cambios **y obligatoriamente después de resolver cualquier conflicto de merge**, ejecuta en `client/` antes de hacer `git push`:
+1. `pnpm run lint` — debe finalizar con **0 errores y 0 advertencias**.
+2. `pnpm run build` — debe compilar a producción sin errores de sintaxis ni de imports rotos.
+3. Revisa `git diff --check` y `git status` para confirmar que no quedaron marcadores de conflicto (`<<<<<<<`, `=======`, `>>>>>>>`) ni archivos temporales sin intención.
+
+### 6.3 Estándar del Pull Request hacia `develop`
+- **Título claro:** usa prefijo semántico (`feat(auth): ...`, `fix(layout): ...`, `refactor(participantes): ...`).
+- **Descripción breve:** indica qué módulo/vista se modificó, si se agregaron rutas en `navigation.js` / `App.jsx` y confirma que `pnpm run lint` y `pnpm run build` pasaron tras sincronizar con `develop`.
+- **Revisión obligatoria:** ningún PR con conflictos sin resolver localmente ni con `lint`/`build` fallidos debe fusionarse a `develop`.
+
+---
+
+## 7. Checklist Pre-Entrega (Definition of Done)
 
 Antes de dar por finalizada cualquier tarea o abrir un Pull Request hacia `develop`, el agente **debe verificar**:
 
 - [ ] Se leyeron explícitamente `MASTER.md` y las skills aplicables de `.agents/skills/`.
 - [ ] Se reutilizaron las primitivas de `src/components/ui/`, `src/hooks/` y `src/utils/` sin duplicar lógica existente.
 - [ ] Todo archivo nuevo o editado respeta la estructura `src/features/<modulo>/` y se mantiene bajo el límite de modularidad (≤ 300 líneas).
-- [ ] Las rutas nuevas fueron registradas limpiamente en `src/features/layout/constants/navigation.js` y `src/App.jsx`.
+- [ ] Las rutas nuevas fueron registradas limpiamente en `src/features/layout/constants/navigation.js` y `src/App.jsx` (con llaves y etiquetas completas, sin marcadores de conflicto).
+- [ ] La rama fue sincronizada localmente con `origin/develop` antes de abrir o actualizar el Pull Request.
 - [ ] Cero colores hardcodeados en JSX, `tabular-nums` en datos numéricos, accesibilidad por teclado verificada y contraste correcto en claro/oscuro.
-- [ ] `pnpm run lint` ejecutado con **0 errores y 0 advertencias**.
+- [ ] `pnpm run lint` ejecutado con **0 errores y 0 advertencias** (incluyendo después de cualquier merge).
 - [ ] `pnpm run build` ejecutado con compilación exitosa de producción.

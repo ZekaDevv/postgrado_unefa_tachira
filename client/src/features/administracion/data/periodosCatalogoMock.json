@@ -1,0 +1,46 @@
+[
+  {
+    "id": "PER-001",
+    "codigo": "2027-1",
+    "nombre": "Primer Período Académico 2027",
+    "cohorte": "Cohorte 2027-I",
+    "fechaInicio": "2027-02-08",
+    "fechaFin": "2027-06-25",
+    "calendarioAprobado": false,
+    "estado": "Planificado",
+    "observaciones": "Preinscripciones pautadas para enero de 2027 en los cinco programas activos."
+  },
+  {
+    "id": "PER-002",
+    "codigo": "2026-2",
+    "nombre": "Segundo Período Académico 2026",
+    "cohorte": "Cohorte 2026-II",
+    "fechaInicio": "2026-09-14",
+    "fechaFin": "2027-01-29",
+    "calendarioAprobado": true,
+    "estado": "Activo",
+    "observaciones": "Período en curso con oferta habilitada para doctorados y maestrías."
+  },
+  {
+    "id": "PER-003",
+    "codigo": "2026-1",
+    "nombre": "Primer Período Académico 2026",
+    "cohorte": "Cohorte 2026-I",
+    "fechaInicio": "2026-02-09",
+    "fechaFin": "2026-06-26",
+    "calendarioAprobado": true,
+    "estado": "Cerrado",
+    "observaciones": "Actas de calificaciones consolidadas y cerradas en archivo académico."
+  },
+  {
+    "id": "PER-004",
+    "codigo": "2025-2",
+    "nombre": "Segundo Período Académico 2025",
+    "cohorte": "Cohorte 2025-II",
+    "fechaInicio": "2025-09-15",
+    "fechaFin": "2026-01-30",
+    "calendarioAprobado": true,
+    "estado": "Cerrado",
+    "observaciones": "Período finalizado con cierres de cohorte verificados."
+  }
+]

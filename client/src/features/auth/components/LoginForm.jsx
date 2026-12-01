@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { AlertCircle, Eye, EyeOff } from 'lucide-react'
+import { AlertCircle, Eye, EyeOff, Lock, LogIn, User } from 'lucide-react'
 import { Button } from '../../../components/ui/Button'
 import { FieldError } from '../../../components/ui/FieldError'
 import { Input } from '../../../components/ui/Input'
@@ -65,7 +65,7 @@ export function LoginForm({ onLoginSuccess, login }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-4">
+    <form onSubmit={handleSubmit} noValidate className="space-y-5">
       {authError && (
         <div
           role="alert"
@@ -82,24 +82,37 @@ export function LoginForm({ onLoginSuccess, login }) {
       )}
 
       <div>
-        <Label htmlFor="login-identifier" required className="mb-1.5">
+        <Label
+          htmlFor="login-identifier"
+          required
+          className="mb-1.5 text-xs font-semibold tracking-wider text-ink-secondary uppercase"
+        >
           Usuario o correo institucional
         </Label>
-        <Input
-          ref={identifierRef}
-          id="login-identifier"
-          name="identifier"
-          type="text"
-          autoComplete="username"
-          autoFocus
-          value={identifier}
-          onChange={handleIdentifierChange}
-          error={Boolean(fieldErrors.identifier)}
-          aria-describedby={
-            fieldErrors.identifier ? 'login-identifier-error' : undefined
-          }
-          placeholder="Ej. usuario o correo@unefa.edu.ve"
-        />
+        <div className="group relative">
+          <User
+            size={16}
+            strokeWidth={1.75}
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-ink-muted transition-colors duration-150 group-focus-within:text-accent"
+          />
+          <Input
+            ref={identifierRef}
+            id="login-identifier"
+            name="identifier"
+            type="text"
+            autoComplete="username"
+            autoFocus
+            value={identifier}
+            onChange={handleIdentifierChange}
+            error={Boolean(fieldErrors.identifier)}
+            aria-describedby={
+              fieldErrors.identifier ? 'login-identifier-error' : undefined
+            }
+            placeholder="Ej. usuario o correo@unefa.edu.ve"
+            className="h-11 bg-surface-subtle/40 pl-10 focus:bg-surface"
+          />
+        </div>
         <FieldError
           id="login-identifier-error"
           message={fieldErrors.identifier}
@@ -108,10 +121,20 @@ export function LoginForm({ onLoginSuccess, login }) {
       </div>
 
       <div>
-        <Label htmlFor="login-password" required className="mb-1.5">
+        <Label
+          htmlFor="login-password"
+          required
+          className="mb-1.5 text-xs font-semibold tracking-wider text-ink-secondary uppercase"
+        >
           Contraseña
         </Label>
-        <div className="relative">
+        <div className="group relative">
+          <Lock
+            size={16}
+            strokeWidth={1.75}
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-ink-muted transition-colors duration-150 group-focus-within:text-accent"
+          />
           <Input
             ref={passwordRef}
             id="login-password"
@@ -125,7 +148,7 @@ export function LoginForm({ onLoginSuccess, login }) {
               fieldErrors.password ? 'login-password-error' : undefined
             }
             placeholder="Ingrese su contraseña"
-            className="pr-10"
+            className="h-11 bg-surface-subtle/40 pr-10 pl-10 focus:bg-surface"
           />
           <button
             type="button"
@@ -155,10 +178,15 @@ export function LoginForm({ onLoginSuccess, login }) {
         type="submit"
         variant="primary"
         size="lg"
-        className="mt-2 w-full active:bg-sidebar-active"
+        className="mt-2 h-11 w-full bg-navy-900 font-semibold tracking-wider text-on-brand uppercase shadow-sm hover:bg-navy-800 active:bg-navy-950"
       >
-        Iniciar sesión
+        <span>Continuar</span>
+        <LogIn size={16} strokeWidth={1.75} aria-hidden="true" />
       </Button>
+
+      <p className="pt-1 text-center text-xs text-ink-muted">
+        Acceso exclusivo para coordinación y personal autorizado
+      </p>
     </form>
   )
 }

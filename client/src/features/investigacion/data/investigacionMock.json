@@ -1,0 +1,1417 @@
+[
+  {
+    "id": "INV-001",
+    "codigo": "INV-2026-001",
+    "participante": {
+      "id": "PART-010",
+      "expediente": "EXP-2025-032",
+      "cedula": "V-22.741.805",
+      "nombres": "Diego Andrés",
+      "apellidos": "Ramírez Colmenares",
+      "cohorte": "2025-II"
+    },
+    "programa": "Maestría en Gerencia de Recursos Humanos",
+    "nivel": "Maestría",
+    "tipoProducto": "Trabajo de Grado",
+    "lineaInvestigacion": "Comportamiento Organizacional y Liderazgo",
+    "modalidadMetodologica": "Investigación de Campo",
+    "titulo": "Gestión estratégica del cambio y liderazgo transformacional en empresas familiares del Táchira",
+    "temaBancoId": "TEMA-010",
+    "estado": "Propuesta en Comité",
+    "fase": "proyectos",
+    "fechaRegistro": "2026-11-12",
+    "fechaAprobacionTema": null,
+    "actaComiteTema": "",
+    "tutor": {
+      "personalId": "PA-002",
+      "cedula": "V-09.834.120",
+      "nombres": "Julio César",
+      "apellidos": "Méndez",
+      "gradoAcademico": "Postdoctorado",
+      "procedencia": "Interno",
+      "institucionOrigen": "",
+      "fechaDesignacion": "2026-11-12"
+    },
+    "historialTutores": [],
+    "informesSemestrales": [],
+    "proyecto": {
+      "paginas": 18,
+      "ejemplaresConsignados": 0,
+      "prerrequisitosVerificados": true,
+      "autorizacionEscritaTutor": false,
+      "fechaConsignacionProyecto": null,
+      "rusticosConsignados": 0,
+      "fechaConsignacionRusticos": null,
+      "tomoFinalConsignado": false,
+      "cdBibliotecaConsignado": false,
+      "fechaConsignacionTomo": null
+    },
+    "jurado": {
+      "fechaDesignacion": null,
+      "actaDesignacion": "",
+      "principales": [],
+      "suplentes": []
+    },
+    "revisiones": [],
+    "entrevistaPrivada": null,
+    "defensa": null,
+    "veredicto": null,
+    "plazos": {
+      "fechaLimiteRevisionProyecto": null,
+      "fechaLimiteCorreccionProyecto": null,
+      "fechaLimiteEntregaRusticos": null,
+      "fechaLimiteDefensa": null,
+      "fechaLimiteTomoCorregido": null
+    },
+    "observaciones": "Propuesta de tema en agenda ordinaria del Comité Académico de Maestría en Gerencia de Recursos Humanos."
+  },
+  {
+    "id": "INV-002",
+    "codigo": "INV-2026-002",
+    "participante": {
+      "id": "PART-006",
+      "expediente": "EXP-2025-019",
+      "cedula": "V-20.114.875",
+      "nombres": "Jhonatan Javier",
+      "apellidos": "Mora Quintero",
+      "cohorte": "2025-I"
+    },
+    "programa": "Maestría en Ciencias Jurídicas",
+    "nivel": "Maestría",
+    "tipoProducto": "Trabajo de Grado",
+    "lineaInvestigacion": "Derecho Público y Constitucional",
+    "modalidadMetodologica": "Investigación Documental",
+    "titulo": "Régimen de responsabilidad patrimonial municipal por fallas en servicios públicos locales",
+    "temaBancoId": null,
+    "estado": "Tema Aprobado",
+    "fase": "proyectos",
+    "fechaRegistro": "2026-09-18",
+    "fechaAprobacionTema": "2026-10-06",
+    "actaComiteTema": "CA-MCJ-2026-014",
+    "tutor": {
+      "personalId": "PA-003",
+      "cedula": "V-12.678.345",
+      "nombres": "Aída",
+      "apellidos": "Morales",
+      "gradoAcademico": "Doctorado",
+      "procedencia": "Interno",
+      "institucionOrigen": "",
+      "fechaDesignacion": "2026-10-06"
+    },
+    "historialTutores": [],
+    "informesSemestrales": [],
+    "proyecto": {
+      "paginas": 24,
+      "ejemplaresConsignados": 0,
+      "prerrequisitosVerificados": true,
+      "autorizacionEscritaTutor": false,
+      "fechaConsignacionProyecto": null,
+      "rusticosConsignados": 0,
+      "fechaConsignacionRusticos": null,
+      "tomoFinalConsignado": false,
+      "cdBibliotecaConsignado": false,
+      "fechaConsignacionTomo": null
+    },
+    "jurado": {
+      "fechaDesignacion": null,
+      "actaDesignacion": "",
+      "principales": [],
+      "suplentes": []
+    },
+    "revisiones": [],
+    "entrevistaPrivada": null,
+    "defensa": null,
+    "veredicto": null,
+    "plazos": {
+      "fechaLimiteRevisionProyecto": null,
+      "fechaLimiteCorreccionProyecto": null,
+      "fechaLimiteEntregaRusticos": null,
+      "fechaLimiteDefensa": null,
+      "fechaLimiteTomoCorregido": null
+    },
+    "observaciones": "Tema aprobado por el Comité Académico. Participante iniciando capítulo II del proyecto."
+  },
+  {
+    "id": "INV-003",
+    "codigo": "INV-2026-003",
+    "participante": {
+      "id": "PART-005",
+      "expediente": "EXP-2025-008",
+      "cedula": "V-17.892.340",
+      "nombres": "Yoselyn del Carmen",
+      "apellidos": "Salazar Nieto",
+      "cohorte": "2025-II"
+    },
+    "programa": "Maestría en Gerencia de Recursos Humanos",
+    "nivel": "Maestría",
+    "tipoProducto": "Trabajo de Grado",
+    "lineaInvestigacion": "Gestión del Talento Humano",
+    "modalidadMetodologica": "Proyecto Factible",
+    "titulo": "Estrategias de retención del talento docente en instituciones universitarias del estado Táchira",
+    "temaBancoId": "TEMA-009",
+    "estado": "Proyecto en Desarrollo",
+    "fase": "proyectos",
+    "fechaRegistro": "2026-06-15",
+    "fechaAprobacionTema": "2026-07-02",
+    "actaComiteTema": "CA-MGRH-2026-009",
+    "tutor": {
+      "personalId": "PA-004",
+      "cedula": "V-13.219.408",
+      "nombres": "Rafael Antonio",
+      "apellidos": "Zambrano Vivas",
+      "gradoAcademico": "Doctorado",
+      "procedencia": "Interno",
+      "institucionOrigen": "",
+      "fechaDesignacion": "2026-09-10"
+    },
+    "historialTutores": [
+      {
+        "personalId": "PA-010",
+        "nombreCompleto": "Luis Alberto Guerrero Márquez",
+        "gradoAcademico": "Maestría",
+        "fechaInicio": "2026-07-02",
+        "fechaFin": "2026-09-10",
+        "fechaSolicitud": "2026-09-02",
+        "motivoCambio": "Indisponibilidad temporal del tutor inicial por traslado laboral.",
+        "actaComite": "CA-MGRH-2026-018",
+        "avalComite": "CA-MGRH-2026-018",
+        "aprobacionConsejoNucleo": "CN-TAC-2026-081"
+      }
+    ],
+    "informesSemestrales": [
+      {
+        "id": "INF-001",
+        "periodo": "2026-2",
+        "fecha": "2026-10-30",
+        "observaciones": "Avance de capítulos I y II validado; instrumento de diagnóstico en revisión metodológica.",
+        "avalTutor": true
+      }
+    ],
+    "proyecto": {
+      "paginas": 35,
+      "ejemplaresConsignados": 0,
+      "prerrequisitosVerificados": true,
+      "autorizacionEscritaTutor": false,
+      "fechaConsignacionProyecto": null,
+      "rusticosConsignados": 0,
+      "fechaConsignacionRusticos": null,
+      "tomoFinalConsignado": false,
+      "cdBibliotecaConsignado": false,
+      "fechaConsignacionTomo": null
+    },
+    "jurado": {
+      "fechaDesignacion": null,
+      "actaDesignacion": "",
+      "principales": [],
+      "suplentes": []
+    },
+    "revisiones": [],
+    "entrevistaPrivada": null,
+    "defensa": null,
+    "veredicto": null,
+    "plazos": {
+      "fechaLimiteRevisionProyecto": null,
+      "fechaLimiteCorreccionProyecto": null,
+      "fechaLimiteEntregaRusticos": null,
+      "fechaLimiteDefensa": null,
+      "fechaLimiteTomoCorregido": null
+    },
+    "observaciones": "Aval metodológico en progreso con el nuevo tutor asignado."
+  },
+  {
+    "id": "INV-004",
+    "codigo": "INV-2026-004",
+    "participante": {
+      "id": "PART-009",
+      "expediente": "EXP-2023-011",
+      "cedula": "V-16.220.418",
+      "nombres": "Mayra Alejandra",
+      "apellidos": "Contreras Guerrero",
+      "cohorte": "2023-I"
+    },
+    "programa": "Maestría en Gerencia Ambiental",
+    "nivel": "Maestría",
+    "tipoProducto": "Trabajo de Grado",
+    "lineaInvestigacion": "Desarrollo Sustentable y Ordenamiento Territorial",
+    "modalidadMetodologica": "Estudio de Caso",
+    "titulo": "Ordenamiento ambiental preventivo para la gestión integrada de la subcuenca del río Torbes",
+    "temaBancoId": "TEMA-008",
+    "estado": "Proyecto Consignado",
+    "fase": "proyectos",
+    "fechaRegistro": "2026-05-10",
+    "fechaAprobacionTema": "2026-05-29",
+    "actaComiteTema": "CA-MGA-2026-006",
+    "tutor": {
+      "personalId": "PA-001",
+      "cedula": "V-11.452.890",
+      "nombres": "Beatriz Elena",
+      "apellidos": "Contreras",
+      "gradoAcademico": "Doctorado",
+      "procedencia": "Interno",
+      "institucionOrigen": "",
+      "fechaDesignacion": "2026-05-29"
+    },
+    "historialTutores": [],
+    "informesSemestrales": [
+      {
+        "id": "INF-002",
+        "periodo": "2026-1",
+        "fecha": "2026-07-15",
+        "observaciones": "Culminado marco teórico y cartografía base.",
+        "avalTutor": true
+      },
+      {
+        "id": "INF-003",
+        "periodo": "2026-2",
+        "fecha": "2026-11-18",
+        "observaciones": "Proyecto completo revisado y autorizado para consignación de ejemplares.",
+        "avalTutor": true
+      }
+    ],
+    "proyecto": {
+      "paginas": 38,
+      "ejemplaresConsignados": 4,
+      "prerrequisitosVerificados": true,
+      "autorizacionEscritaTutor": true,
+      "fechaConsignacionProyecto": "2026-11-24",
+      "rusticosConsignados": 0,
+      "fechaConsignacionRusticos": null,
+      "tomoFinalConsignado": false,
+      "cdBibliotecaConsignado": false,
+      "fechaConsignacionTomo": null
+    },
+    "jurado": {
+      "fechaDesignacion": null,
+      "actaDesignacion": "",
+      "principales": [],
+      "suplentes": []
+    },
+    "revisiones": [],
+    "entrevistaPrivada": null,
+    "defensa": null,
+    "veredicto": null,
+    "plazos": {
+      "fechaLimiteRevisionProyecto": null,
+      "fechaLimiteCorreccionProyecto": null,
+      "fechaLimiteEntregaRusticos": null,
+      "fechaLimiteDefensa": null,
+      "fechaLimiteTomoCorregido": null
+    },
+    "observaciones": "Consignados 4 ejemplares anillados del proyecto y carta de aceptación del tutor."
+  },
+  {
+    "id": "INV-005",
+    "codigo": "INV-2025-019",
+    "participante": {
+      "id": "PART-004",
+      "expediente": "EXP-2024-014",
+      "cedula": "V-15.308.771",
+      "nombres": "Carlos Alberto",
+      "apellidos": "Peña Useche",
+      "cohorte": "2024-I"
+    },
+    "programa": "Doctorado en Ciencias Gerenciales",
+    "nivel": "Doctorado",
+    "tipoProducto": "Tesis Doctoral",
+    "lineaInvestigacion": "Gerencia Estratégica y Desarrollo Organizacional",
+    "titulo": "Arquitectura de gobernanza y sostenibilidad financiera en entes públicos descentralizados",
+    "temaBancoId": null,
+    "estado": "Jurado por Designar",
+    "fase": "revisiones",
+    "fechaRegistro": "2025-07-11",
+    "fechaAprobacionTema": "2025-08-04",
+    "actaComiteTema": "CA-DCG-2025-011",
+    "tutor": {
+      "personalId": "PA-002",
+      "cedula": "V-09.834.120",
+      "nombres": "Julio César",
+      "apellidos": "Méndez",
+      "gradoAcademico": "Postdoctorado",
+      "procedencia": "Interno",
+      "institucionOrigen": "",
+      "fechaDesignacion": "2025-08-04"
+    },
+    "historialTutores": [],
+    "proyecto": {
+      "paginas": 56,
+      "ejemplaresConsignados": 6,
+      "fechaConsignacionProyecto": "2026-11-20",
+      "rusticosConsignados": 0,
+      "fechaConsignacionRusticos": null,
+      "tomoFinalConsignado": false,
+      "cdBibliotecaConsignado": false,
+      "fechaConsignacionTomo": null
+    },
+    "jurado": {
+      "fechaDesignacion": null,
+      "actaDesignacion": "",
+      "principales": [],
+      "suplentes": []
+    },
+    "revisiones": [],
+    "entrevistaPrivada": null,
+    "defensa": null,
+    "veredicto": null,
+    "plazos": {
+      "fechaLimiteRevisionProyecto": null,
+      "fechaLimiteCorreccionProyecto": null,
+      "fechaLimiteEntregaRusticos": null,
+      "fechaLimiteDefensa": null,
+      "fechaLimiteTomoCorregido": null
+    },
+    "observaciones": "Pendiente designación de 4 principales (al menos 1 externo) y 2 suplentes por Consejo de Núcleo."
+  },
+  {
+    "id": "INV-006",
+    "codigo": "INV-2025-007",
+    "participante": {
+      "id": "PART-007",
+      "expediente": "EXP-2022-004",
+      "cedula": "V-12.904.611",
+      "nombres": "Elena Beatriz",
+      "apellidos": "Vivas Moncada",
+      "cohorte": "2022-I"
+    },
+    "programa": "Doctorado en Innovaciones Educativas",
+    "nivel": "Doctorado",
+    "tipoProducto": "Tesis Doctoral",
+    "lineaInvestigacion": "Innovación y Tecnología Educativa",
+    "titulo": "Modelo pedagógico de innovación tecnológica para la formación investigativa en postgrado",
+    "temaBancoId": "TEMA-001",
+    "estado": "Proyecto en Revisión",
+    "fase": "revisiones",
+    "fechaRegistro": "2025-03-14",
+    "fechaAprobacionTema": "2025-04-08",
+    "actaComiteTema": "CA-DIE-2025-005",
+    "tutor": {
+      "personalId": "PA-001",
+      "cedula": "V-11.452.890",
+      "nombres": "Beatriz Elena",
+      "apellidos": "Contreras",
+      "gradoAcademico": "Doctorado",
+      "procedencia": "Interno",
+      "institucionOrigen": "",
+      "fechaDesignacion": "2025-04-08"
+    },
+    "historialTutores": [],
+    "proyecto": {
+      "paginas": 58,
+      "ejemplaresConsignados": 6,
+      "fechaConsignacionProyecto": "2026-11-04",
+      "rusticosConsignados": 0,
+      "fechaConsignacionRusticos": null,
+      "tomoFinalConsignado": false,
+      "cdBibliotecaConsignado": false,
+      "fechaConsignacionTomo": null
+    },
+    "jurado": {
+      "fechaDesignacion": "2026-11-06",
+      "actaDesignacion": "CN-TAC-2026-112",
+      "principales": [
+        {
+          "personalId": "PA-002",
+          "cedula": "V-09.834.120",
+          "nombres": "Julio César",
+          "apellidos": "Méndez",
+          "gradoAcademico": "Postdoctorado",
+          "procedencia": "Interno",
+          "institucionOrigen": "",
+          "rolJurado": "Principal",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        },
+        {
+          "personalId": "PA-004",
+          "cedula": "V-13.219.408",
+          "nombres": "Rafael Antonio",
+          "apellidos": "Zambrano Vivas",
+          "gradoAcademico": "Doctorado",
+          "procedencia": "Interno",
+          "institucionOrigen": "",
+          "rolJurado": "Principal",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        },
+        {
+          "personalId": "PA-006",
+          "cedula": "V-10.184.593",
+          "nombres": "Héctor Luis",
+          "apellidos": "Chacón Contreras",
+          "gradoAcademico": "Postdoctorado",
+          "procedencia": "Externo",
+          "institucionOrigen": "Universidad Nacional Experimental del Táchira (UNET)",
+          "rolJurado": "Principal",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        },
+        {
+          "personalId": "PA-009",
+          "cedula": "V-12.904.663",
+          "nombres": "Marisol",
+          "apellidos": "Quintero Pernía",
+          "gradoAcademico": "Doctorado",
+          "procedencia": "Externo",
+          "institucionOrigen": "Universidad de Los Andes (ULA) — Núcleo Táchira",
+          "rolJurado": "Principal",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        }
+      ],
+      "suplentes": [
+        {
+          "personalId": "PA-003",
+          "cedula": "V-12.678.345",
+          "nombres": "Aída",
+          "apellidos": "Morales",
+          "gradoAcademico": "Doctorado",
+          "procedencia": "Interno",
+          "institucionOrigen": "",
+          "rolJurado": "Suplente",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        },
+        {
+          "personalId": "PA-011",
+          "cedula": "V-10.742.518",
+          "nombres": "Armando José",
+          "apellidos": "Barrios Useche",
+          "gradoAcademico": "Doctorado",
+          "procedencia": "Externo",
+          "institucionOrigen": "UPEL — Instituto Pedagógico Rural Gervasio Rubio",
+          "rolJurado": "Suplente",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        }
+      ]
+    },
+    "revisiones": [],
+    "entrevistaPrivada": null,
+    "defensa": null,
+    "veredicto": null,
+    "plazos": {
+      "fechaLimiteRevisionProyecto": "2026-12-03",
+      "fechaLimiteCorreccionProyecto": null,
+      "fechaLimiteEntregaRusticos": null,
+      "fechaLimiteDefensa": null,
+      "fechaLimiteTomoCorregido": null
+    },
+    "observaciones": "Jurado doctoral designado con dos evaluadores externos (UNET y ULA). Plazo de 20 días hábiles próximo a vencer."
+  },
+  {
+    "id": "INV-007",
+    "codigo": "INV-2025-024",
+    "participante": {
+      "id": "PART-013",
+      "expediente": "EXP-2024-039",
+      "cedula": "V-18.920.314",
+      "nombres": "Gabriel Enrique",
+      "apellidos": "Rondón Pineda",
+      "cohorte": "2024-I"
+    },
+    "programa": "Maestría en Gerencia Ambiental",
+    "nivel": "Maestría",
+    "tipoProducto": "Trabajo de Grado",
+    "lineaInvestigacion": "Gestión y Saneamiento Ambiental",
+    "titulo": "Indicadores de ecoeficiencia para el tratamiento de aguas residuales en agroindustrias lácteas",
+    "temaBancoId": "TEMA-007",
+    "estado": "Correcciones de Proyecto",
+    "fase": "revisiones",
+    "fechaRegistro": "2025-10-20",
+    "fechaAprobacionTema": "2025-11-11",
+    "actaComiteTema": "CA-MGA-2025-019",
+    "tutor": {
+      "personalId": "PA-005",
+      "cedula": "V-15.402.771",
+      "nombres": "Carmen Elena",
+      "apellidos": "Vivas Chacón",
+      "gradoAcademico": "Maestría",
+      "procedencia": "Interno",
+      "institucionOrigen": "",
+      "fechaDesignacion": "2025-11-11"
+    },
+    "historialTutores": [],
+    "proyecto": {
+      "paginas": 39,
+      "ejemplaresConsignados": 4,
+      "fechaConsignacionProyecto": "2026-10-14",
+      "rusticosConsignados": 0,
+      "fechaConsignacionRusticos": null,
+      "tomoFinalConsignado": false,
+      "cdBibliotecaConsignado": false,
+      "fechaConsignacionTomo": null
+    },
+    "jurado": {
+      "fechaDesignacion": "2026-10-16",
+      "actaDesignacion": "CN-TAC-2026-098",
+      "principales": [
+        {
+          "personalId": "PA-009",
+          "cedula": "V-12.904.663",
+          "nombres": "Marisol",
+          "apellidos": "Quintero Pernía",
+          "gradoAcademico": "Doctorado",
+          "procedencia": "Externo",
+          "institucionOrigen": "Universidad de Los Andes (ULA) — Núcleo Táchira",
+          "rolJurado": "Principal",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        },
+        {
+          "personalId": "PA-004",
+          "cedula": "V-13.219.408",
+          "nombres": "Rafael Antonio",
+          "apellidos": "Zambrano Vivas",
+          "gradoAcademico": "Doctorado",
+          "procedencia": "Interno",
+          "institucionOrigen": "",
+          "rolJurado": "Principal",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        }
+      ],
+      "suplentes": [
+        {
+          "personalId": "PA-001",
+          "cedula": "V-11.452.890",
+          "nombres": "Beatriz Elena",
+          "apellidos": "Contreras",
+          "gradoAcademico": "Doctorado",
+          "procedencia": "Interno",
+          "institucionOrigen": "",
+          "rolJurado": "Suplente",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        },
+        {
+          "personalId": "PA-010",
+          "cedula": "V-17.512.084",
+          "nombres": "Luis Alberto",
+          "apellidos": "Guerrero Márquez",
+          "gradoAcademico": "Maestría",
+          "procedencia": "Interno",
+          "institucionOrigen": "",
+          "rolJurado": "Suplente",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        }
+      ]
+    },
+    "revisiones": [
+      {
+        "id": "REV-001",
+        "tipoRevision": "Proyecto",
+        "dictamen": "Requiere correcciones",
+        "fechaDictamen": "2026-11-05",
+        "observaciones": "Ajustar delimitación muestral del capítulo III y precisar matriz de operacionalización de variables.",
+        "fechaLimiteCorreccion": "2026-11-26"
+      }
+    ],
+    "entrevistaPrivada": null,
+    "defensa": null,
+    "veredicto": null,
+    "plazos": {
+      "fechaLimiteRevisionProyecto": "2026-11-06",
+      "fechaLimiteCorreccionProyecto": "2026-11-26",
+      "fechaLimiteEntregaRusticos": null,
+      "fechaLimiteDefensa": null,
+      "fechaLimiteTomoCorregido": null
+    },
+    "observaciones": "Plazo reglamentario de 15 días hábiles para consignar versión corregida vencido; pendiente prórroga o entrega inmediata."
+  },
+  {
+    "id": "INV-008",
+    "codigo": "INV-2024-031",
+    "participante": {
+      "id": "PART-014",
+      "expediente": "EXP-2023-028",
+      "cedula": "V-21.094.612",
+      "nombres": "Nathaly Sofía",
+      "apellidos": "Escalante Díaz",
+      "cohorte": "2023-I"
+    },
+    "programa": "Maestría en Ciencias Jurídicas",
+    "nivel": "Maestría",
+    "tipoProducto": "Trabajo de Grado",
+    "lineaInvestigacion": "Derecho Administrativo y Militar",
+    "titulo": "Alcance del principio de proporcionalidad en sanciones disciplinarias de la función pública",
+    "temaBancoId": "TEMA-006",
+    "estado": "Entrevista Privada",
+    "fase": "revisiones",
+    "fechaRegistro": "2024-11-04",
+    "fechaAprobacionTema": "2024-11-26",
+    "actaComiteTema": "CA-MCJ-2024-022",
+    "tutor": {
+      "personalId": "PA-003",
+      "cedula": "V-12.678.345",
+      "nombres": "Aída",
+      "apellidos": "Morales",
+      "gradoAcademico": "Doctorado",
+      "procedencia": "Interno",
+      "institucionOrigen": "",
+      "fechaDesignacion": "2024-11-26"
+    },
+    "historialTutores": [],
+    "proyecto": {
+      "paginas": 37,
+      "ejemplaresConsignados": 4,
+      "fechaConsignacionProyecto": "2026-06-10",
+      "rusticosConsignados": 5,
+      "fechaConsignacionRusticos": "2026-11-09",
+      "tomoFinalConsignado": false,
+      "cdBibliotecaConsignado": false,
+      "fechaConsignacionTomo": null
+    },
+    "jurado": {
+      "fechaDesignacion": "2026-06-15",
+      "actaDesignacion": "CN-TAC-2026-064",
+      "principales": [
+        {
+          "personalId": "PA-008",
+          "cedula": "V-14.375.920",
+          "nombres": "Carlos Eduardo",
+          "apellidos": "Ramírez Osorio",
+          "gradoAcademico": "Especialización",
+          "procedencia": "Externo",
+          "institucionOrigen": "Universidad Católica del Táchira (UCAT)",
+          "rolJurado": "Principal",
+          "inhibido": true,
+          "motivoInhibicion": "Conflicto de interés académico o coautoría previa"
+        },
+        {
+          "personalId": "PA-004",
+          "cedula": "V-13.219.408",
+          "nombres": "Rafael Antonio",
+          "apellidos": "Zambrano Vivas",
+          "gradoAcademico": "Doctorado",
+          "procedencia": "Interno",
+          "institucionOrigen": "",
+          "rolJurado": "Principal",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        },
+        {
+          "personalId": "PA-010",
+          "cedula": "V-17.512.084",
+          "nombres": "Luis Alberto",
+          "apellidos": "Guerrero Márquez",
+          "gradoAcademico": "Maestría",
+          "procedencia": "Interno",
+          "institucionOrigen": "",
+          "rolJurado": "Principal",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        }
+      ],
+      "suplentes": [
+        {
+          "personalId": "PA-002",
+          "cedula": "V-09.834.120",
+          "nombres": "Julio César",
+          "apellidos": "Méndez",
+          "gradoAcademico": "Postdoctorado",
+          "procedencia": "Interno",
+          "institucionOrigen": "",
+          "rolJurado": "Suplente",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        },
+        {
+          "personalId": "PA-007",
+          "cedula": "V-16.890.214",
+          "nombres": "Beatriz Eugenia",
+          "apellidos": "Parra Sánchez",
+          "gradoAcademico": "Maestría",
+          "procedencia": "Interno",
+          "institucionOrigen": "",
+          "rolJurado": "Suplente",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        }
+      ]
+    },
+    "revisiones": [
+      {
+        "id": "REV-002",
+        "tipoRevision": "Proyecto",
+        "dictamen": "Aprobado sin observaciones",
+        "fechaDictamen": "2026-07-03",
+        "observaciones": "Proyecto viable metodológica y normativamente.",
+        "fechaLimiteCorreccion": null
+      },
+      {
+        "id": "REV-003",
+        "tipoRevision": "Rústico",
+        "dictamen": "Aprobado con observaciones menores",
+        "fechaDictamen": "2026-11-23",
+        "observaciones": "Actualizar referencias a gacetas oficiales recientes en la versión final.",
+        "fechaLimiteCorreccion": null
+      }
+    ],
+    "entrevistaPrivada": {
+      "fecha": "2026-11-27",
+      "modalidad": "Presencial",
+      "numeroActa": "EP-MCJ-2026-019",
+      "asistentes": [
+        "Aída Morales",
+        "Rafael Antonio Zambrano Vivas",
+        "Luis Alberto Guerrero Márquez"
+      ],
+      "resultado": "Correcciones Previas a Defensa",
+      "observaciones": "Se incorporó suplente por inhibición de PA-008. Debe consignar ajustes de formato APA antes de fijar fecha de defensa."
+    },
+    "defensa": null,
+    "veredicto": null,
+    "plazos": {
+      "fechaLimiteRevisionProyecto": "2026-07-06",
+      "fechaLimiteCorreccionProyecto": null,
+      "fechaLimiteEntregaRusticos": "2026-11-10",
+      "fechaLimiteDefensa": "2026-12-23",
+      "fechaLimiteTomoCorregido": null
+    },
+    "observaciones": "Inhibición formalizada y cubierta con miembro suplente habilitado."
+  },
+  {
+    "id": "INV-009",
+    "codigo": "INV-2024-012",
+    "participante": {
+      "id": "PART-015",
+      "expediente": "EXP-2022-015",
+      "cedula": "V-14.129.870",
+      "nombres": "Oswaldo José",
+      "apellidos": "Chacón Velasco",
+      "cohorte": "2022-I"
+    },
+    "programa": "Doctorado en Innovaciones Educativas",
+    "nivel": "Doctorado",
+    "tipoProducto": "Tesis Doctoral",
+    "lineaInvestigacion": "Currículo, Didáctica y Gestión del Conocimiento",
+    "titulo": "Transdisciplinariedad curricular y gestión del conocimiento científico en programas doctorales",
+    "temaBancoId": "TEMA-002",
+    "estado": "Defensa Programada",
+    "fase": "defensas",
+    "fechaRegistro": "2024-03-19",
+    "fechaAprobacionTema": "2024-04-12",
+    "actaComiteTema": "CA-DIE-2024-008",
+    "tutor": {
+      "personalId": "PA-001",
+      "cedula": "V-11.452.890",
+      "nombres": "Beatriz Elena",
+      "apellidos": "Contreras",
+      "gradoAcademico": "Doctorado",
+      "procedencia": "Interno",
+      "institucionOrigen": "",
+      "fechaDesignacion": "2024-04-12"
+    },
+    "historialTutores": [],
+    "proyecto": {
+      "paginas": 54,
+      "ejemplaresConsignados": 6,
+      "fechaConsignacionProyecto": "2025-11-10",
+      "rusticosConsignados": 6,
+      "fechaConsignacionRusticos": "2026-10-19",
+      "tomoFinalConsignado": false,
+      "cdBibliotecaConsignado": false,
+      "fechaConsignacionTomo": null
+    },
+    "jurado": {
+      "fechaDesignacion": "2025-11-14",
+      "actaDesignacion": "CN-TAC-2025-141",
+      "principales": [
+        {
+          "personalId": "PA-002",
+          "cedula": "V-09.834.120",
+          "nombres": "Julio César",
+          "apellidos": "Méndez",
+          "gradoAcademico": "Postdoctorado",
+          "procedencia": "Interno",
+          "institucionOrigen": "",
+          "rolJurado": "Principal",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        },
+        {
+          "personalId": "PA-004",
+          "cedula": "V-13.219.408",
+          "nombres": "Rafael Antonio",
+          "apellidos": "Zambrano Vivas",
+          "gradoAcademico": "Doctorado",
+          "procedencia": "Interno",
+          "institucionOrigen": "",
+          "rolJurado": "Principal",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        },
+        {
+          "personalId": "PA-006",
+          "cedula": "V-10.184.593",
+          "nombres": "Héctor Luis",
+          "apellidos": "Chacón Contreras",
+          "gradoAcademico": "Postdoctorado",
+          "procedencia": "Externo",
+          "institucionOrigen": "Universidad Nacional Experimental del Táchira (UNET)",
+          "rolJurado": "Principal",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        },
+        {
+          "personalId": "PA-012",
+          "cedula": "V-11.209.644",
+          "nombres": "Yelitza Coromoto",
+          "apellidos": "Sánchez de Ramírez",
+          "gradoAcademico": "Doctorado",
+          "procedencia": "Externo",
+          "institucionOrigen": "Universidad de Los Andes (ULA)",
+          "rolJurado": "Principal",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        }
+      ],
+      "suplentes": [
+        {
+          "personalId": "PA-009",
+          "cedula": "V-12.904.663",
+          "nombres": "Marisol",
+          "apellidos": "Quintero Pernía",
+          "gradoAcademico": "Doctorado",
+          "procedencia": "Externo",
+          "institucionOrigen": "Universidad de Los Andes (ULA) — Núcleo Táchira",
+          "rolJurado": "Suplente",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        },
+        {
+          "personalId": "PA-003",
+          "cedula": "V-12.678.345",
+          "nombres": "Aída",
+          "apellidos": "Morales",
+          "gradoAcademico": "Doctorado",
+          "procedencia": "Interno",
+          "institucionOrigen": "",
+          "rolJurado": "Suplente",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        }
+      ]
+    },
+    "revisiones": [
+      {
+        "id": "REV-004",
+        "tipoRevision": "Rústico",
+        "dictamen": "Aprobado sin observaciones",
+        "fechaDictamen": "2026-11-12",
+        "observaciones": "Tesis doctoral apta para defensa pública.",
+        "fechaLimiteCorreccion": null
+      }
+    ],
+    "entrevistaPrivada": {
+      "fecha": "2026-11-18",
+      "modalidad": "Presencial",
+      "numeroActa": "EP-DIE-2026-011",
+      "asistentes": [
+        "Beatriz Elena Contreras",
+        "Julio César Méndez",
+        "Rafael Antonio Zambrano Vivas",
+        "Héctor Luis Chacón Contreras",
+        "Yelitza Coromoto Sánchez de Ramírez"
+      ],
+      "resultado": "Apto para Defensa",
+      "observaciones": "Solvencia de entrevista privada firmada por el jurado en pleno."
+    },
+    "defensa": {
+      "fecha": "2026-12-10",
+      "hora": "09:30",
+      "lugar": "Salón de Usos Múltiples — Postgrado UNEFA Táchira",
+      "modalidad": "Presencial",
+      "duracionEstimadaMin": 40,
+      "suspendida": false,
+      "motivoSuspension": "",
+      "nuevaFechaTentativa": null
+    },
+    "veredicto": null,
+    "plazos": {
+      "fechaLimiteRevisionProyecto": "2025-12-10",
+      "fechaLimiteCorreccionProyecto": null,
+      "fechaLimiteEntregaRusticos": "2026-10-20",
+      "fechaLimiteDefensa": "2026-12-12",
+      "fechaLimiteTomoCorregido": null
+    },
+    "observaciones": "Convocatoria pública emitida con 8 copias de acta preparadas para el acto."
+  },
+  {
+    "id": "INV-010",
+    "codigo": "INV-2025-011",
+    "participante": {
+      "id": "PART-016",
+      "expediente": "EXP-2024-022",
+      "cedula": "V-19.302.651",
+      "nombres": "Valeria Alejandra",
+      "apellidos": "Useche Briceño",
+      "cohorte": "2024-I"
+    },
+    "programa": "Maestría en Gerencia Ambiental",
+    "nivel": "Maestría",
+    "tipoProducto": "Trabajo de Grado",
+    "lineaInvestigacion": "Gestión y Saneamiento Ambiental",
+    "titulo": "Sistema de monitoreo participativo de calidad hídrica en acueductos rurales fronterizos",
+    "temaBancoId": null,
+    "estado": "Suspendida / Reprogramada",
+    "fase": "defensas",
+    "fechaRegistro": "2025-04-02",
+    "fechaAprobacionTema": "2025-04-25",
+    "actaComiteTema": "CA-MGA-2025-007",
+    "tutor": {
+      "personalId": "PA-009",
+      "cedula": "V-12.904.663",
+      "nombres": "Marisol",
+      "apellidos": "Quintero Pernía",
+      "gradoAcademico": "Doctorado",
+      "procedencia": "Externo",
+      "institucionOrigen": "Universidad de Los Andes (ULA) — Núcleo Táchira",
+      "fechaDesignacion": "2025-04-25"
+    },
+    "historialTutores": [],
+    "proyecto": {
+      "paginas": 36,
+      "ejemplaresConsignados": 4,
+      "fechaConsignacionProyecto": "2026-04-15",
+      "rusticosConsignados": 5,
+      "fechaConsignacionRusticos": "2026-10-26",
+      "tomoFinalConsignado": false,
+      "cdBibliotecaConsignado": false,
+      "fechaConsignacionTomo": null
+    },
+    "jurado": {
+      "fechaDesignacion": "2026-04-20",
+      "actaDesignacion": "CN-TAC-2026-041",
+      "principales": [
+        {
+          "personalId": "PA-005",
+          "cedula": "V-15.402.771",
+          "nombres": "Carmen Elena",
+          "apellidos": "Vivas Chacón",
+          "gradoAcademico": "Maestría",
+          "procedencia": "Interno",
+          "institucionOrigen": "",
+          "rolJurado": "Principal",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        },
+        {
+          "personalId": "PA-001",
+          "cedula": "V-11.452.890",
+          "nombres": "Beatriz Elena",
+          "apellidos": "Contreras",
+          "gradoAcademico": "Doctorado",
+          "procedencia": "Interno",
+          "institucionOrigen": "",
+          "rolJurado": "Principal",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        }
+      ],
+      "suplentes": [
+        {
+          "personalId": "PA-004",
+          "cedula": "V-13.219.408",
+          "nombres": "Rafael Antonio",
+          "apellidos": "Zambrano Vivas",
+          "gradoAcademico": "Doctorado",
+          "procedencia": "Interno",
+          "institucionOrigen": "",
+          "rolJurado": "Suplente",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        },
+        {
+          "personalId": "PA-006",
+          "cedula": "V-10.184.593",
+          "nombres": "Héctor Luis",
+          "apellidos": "Chacón Contreras",
+          "gradoAcademico": "Postdoctorado",
+          "procedencia": "Externo",
+          "institucionOrigen": "Universidad Nacional Experimental del Táchira (UNET)",
+          "rolJurado": "Suplente",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        }
+      ]
+    },
+    "revisiones": [
+      {
+        "id": "REV-005",
+        "tipoRevision": "Rústico",
+        "dictamen": "Aprobado sin observaciones",
+        "fechaDictamen": "2026-11-11",
+        "observaciones": "Aprobado por unanimidad para acto público.",
+        "fechaLimiteCorreccion": null
+      }
+    ],
+    "entrevistaPrivada": {
+      "fecha": "2026-11-14",
+      "modalidad": "Presencial",
+      "numeroActa": "EP-MGA-2026-015",
+      "asistentes": [
+        "Marisol Quintero Pernía",
+        "Carmen Elena Vivas Chacón",
+        "Beatriz Elena Contreras"
+      ],
+      "resultado": "Apto para Defensa",
+      "observaciones": "Cumple con los criterios de rigor científico y pertinencia regional."
+    },
+    "defensa": {
+      "fecha": "2026-11-26",
+      "hora": "14:00",
+      "lugar": "Aula Magna — Núcleo Táchira",
+      "modalidad": "Presencial",
+      "duracionEstimadaMin": 35,
+      "suspendida": true,
+      "motivoSuspension": "Reposo médico debidamente justificado de miembro principal del jurado.",
+      "nuevaFechaTentativa": "2026-12-15"
+    },
+    "veredicto": null,
+    "plazos": {
+      "fechaLimiteRevisionProyecto": "2026-05-12",
+      "fechaLimiteCorreccionProyecto": null,
+      "fechaLimiteEntregaRusticos": "2026-10-28",
+      "fechaLimiteDefensa": "2026-12-18",
+      "fechaLimiteTomoCorregido": null
+    },
+    "observaciones": "Reprogramada dentro de la ventana reglamentaria de 15 a 30 días continuos."
+  },
+  {
+    "id": "INV-011",
+    "codigo": "INV-2024-004",
+    "participante": {
+      "id": "PART-012",
+      "expediente": "EXP-2022-019",
+      "cedula": "V-13.778.294",
+      "nombres": "Roberto José",
+      "apellidos": "Sánchez Pernía",
+      "cohorte": "2022-I"
+    },
+    "programa": "Doctorado en Ciencias Gerenciales",
+    "nivel": "Doctorado",
+    "tipoProducto": "Tesis Doctoral",
+    "lineaInvestigacion": "Gerencia Estratégica y Desarrollo Organizacional",
+    "titulo": "Resiliencia logística y competitividad agroindustrial en la frontera colombo-venezolana",
+    "temaBancoId": "TEMA-003",
+    "estado": "Aprobado (Pend. Tomo)",
+    "fase": "defensas",
+    "fechaRegistro": "2024-02-09",
+    "fechaAprobacionTema": "2024-03-04",
+    "actaComiteTema": "CA-DCG-2024-003",
+    "tutor": {
+      "personalId": "PA-002",
+      "cedula": "V-09.834.120",
+      "nombres": "Julio César",
+      "apellidos": "Méndez",
+      "gradoAcademico": "Postdoctorado",
+      "procedencia": "Interno",
+      "institucionOrigen": "",
+      "fechaDesignacion": "2024-03-04"
+    },
+    "historialTutores": [],
+    "proyecto": {
+      "paginas": 57,
+      "ejemplaresConsignados": 6,
+      "fechaConsignacionProyecto": "2025-08-22",
+      "rusticosConsignados": 6,
+      "fechaConsignacionRusticos": "2026-10-08",
+      "tomoFinalConsignado": false,
+      "cdBibliotecaConsignado": false,
+      "fechaConsignacionTomo": null
+    },
+    "jurado": {
+      "fechaDesignacion": "2025-08-26",
+      "actaDesignacion": "CN-TAC-2025-093",
+      "principales": [
+        {
+          "personalId": "PA-004",
+          "cedula": "V-13.219.408",
+          "nombres": "Rafael Antonio",
+          "apellidos": "Zambrano Vivas",
+          "gradoAcademico": "Doctorado",
+          "procedencia": "Interno",
+          "institucionOrigen": "",
+          "rolJurado": "Principal",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        },
+        {
+          "personalId": "PA-001",
+          "cedula": "V-11.452.890",
+          "nombres": "Beatriz Elena",
+          "apellidos": "Contreras",
+          "gradoAcademico": "Doctorado",
+          "procedencia": "Interno",
+          "institucionOrigen": "",
+          "rolJurado": "Principal",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        },
+        {
+          "personalId": "PA-006",
+          "cedula": "V-10.184.593",
+          "nombres": "Héctor Luis",
+          "apellidos": "Chacón Contreras",
+          "gradoAcademico": "Postdoctorado",
+          "procedencia": "Externo",
+          "institucionOrigen": "Universidad Nacional Experimental del Táchira (UNET)",
+          "rolJurado": "Principal",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        },
+        {
+          "personalId": "PA-012",
+          "cedula": "V-11.209.644",
+          "nombres": "Yelitza Coromoto",
+          "apellidos": "Sánchez de Ramírez",
+          "gradoAcademico": "Doctorado",
+          "procedencia": "Externo",
+          "institucionOrigen": "Universidad de Los Andes (ULA)",
+          "rolJurado": "Principal",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        }
+      ],
+      "suplentes": [
+        {
+          "personalId": "PA-009",
+          "cedula": "V-12.904.663",
+          "nombres": "Marisol",
+          "apellidos": "Quintero Pernía",
+          "gradoAcademico": "Doctorado",
+          "procedencia": "Externo",
+          "institucionOrigen": "Universidad de Los Andes (ULA) — Núcleo Táchira",
+          "rolJurado": "Suplente",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        },
+        {
+          "personalId": "PA-003",
+          "cedula": "V-12.678.345",
+          "nombres": "Aída",
+          "apellidos": "Morales",
+          "gradoAcademico": "Doctorado",
+          "procedencia": "Interno",
+          "institucionOrigen": "",
+          "rolJurado": "Suplente",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        }
+      ]
+    },
+    "revisiones": [
+      {
+        "id": "REV-006",
+        "tipoRevision": "Rústico",
+        "dictamen": "Aprobado sin observaciones",
+        "fechaDictamen": "2026-11-02",
+        "observaciones": "Aprobado por unanimidad para defensa.",
+        "fechaLimiteCorreccion": null
+      }
+    ],
+    "entrevistaPrivada": {
+      "fecha": "2026-11-09",
+      "modalidad": "Presencial",
+      "numeroActa": "EP-DCG-2026-009",
+      "asistentes": [
+        "Julio César Méndez",
+        "Rafael Antonio Zambrano Vivas",
+        "Beatriz Elena Contreras",
+        "Héctor Luis Chacón Contreras",
+        "Yelitza Coromoto Sánchez de Ramírez"
+      ],
+      "resultado": "Apto para Defensa",
+      "observaciones": "Defensa autorizada sin objeciones."
+    },
+    "defensa": {
+      "fecha": "2026-11-24",
+      "hora": "10:00",
+      "lugar": "Salón de Usos Múltiples — Postgrado UNEFA Táchira",
+      "modalidad": "Presencial",
+      "duracionEstimadaMin": 45,
+      "suspendida": false,
+      "motivoSuspension": "",
+      "nuevaFechaTentativa": null
+    },
+    "veredicto": {
+      "resultado": "Aprobado con Mención",
+      "calificaciones": [
+        { "personalId": "PA-002", "nombre": "Julio César Méndez", "rol": "Tutor", "nota": 19 },
+        { "personalId": "PA-004", "nombre": "Rafael Antonio Zambrano Vivas", "rol": "Principal", "nota": 18 },
+        { "personalId": "PA-001", "nombre": "Beatriz Elena Contreras", "rol": "Principal", "nota": 19 },
+        { "personalId": "PA-006", "nombre": "Héctor Luis Chacón Contreras", "rol": "Principal", "nota": 18 },
+        { "personalId": "PA-012", "nombre": "Yelitza Coromoto Sánchez de Ramírez", "rol": "Principal", "nota": 19 }
+      ],
+      "notaFinal": 18.6,
+      "menciones": ["Publicación"],
+      "numeroActa": "ACTA-DEF-DCG-2026-014",
+      "copiasActaEmitidas": 8,
+      "fechaVeredicto": "2026-11-24",
+      "observaciones": "Aprobado por unanimidad con recomendación expresa de publicación. Pendiente consignación de tomo corregido y CD en biblioteca."
+    },
+    "plazos": {
+      "fechaLimiteRevisionProyecto": "2025-09-19",
+      "fechaLimiteCorreccionProyecto": null,
+      "fechaLimiteEntregaRusticos": "2026-10-09",
+      "fechaLimiteDefensa": "2026-11-25",
+      "fechaLimiteTomoCorregido": "2026-12-04"
+    },
+    "observaciones": "En lapso reglamentario de 10 días para entrega del tomo final y CD en biblioteca."
+  },
+  {
+    "id": "INV-012",
+    "codigo": "INV-2023-002",
+    "participante": {
+      "id": "PART-011",
+      "expediente": "EXP-2023-002",
+      "cedula": "V-14.512.093",
+      "nombres": "Patricia Carolina",
+      "apellidos": "Becerra Monsalve",
+      "cohorte": "2023-I"
+    },
+    "programa": "Maestría en Ciencias Jurídicas",
+    "nivel": "Maestría",
+    "tipoProducto": "Trabajo de Grado",
+    "lineaInvestigacion": "Derecho Administrativo y Militar",
+    "titulo": "Debido proceso y motivación de los actos académicos en la educación universitaria venezolana",
+    "temaBancoId": null,
+    "estado": "Cerrado / Consignado",
+    "fase": "defensas",
+    "fechaRegistro": "2024-03-18",
+    "fechaAprobacionTema": "2024-04-09",
+    "actaComiteTema": "CA-MCJ-2024-004",
+    "tutor": {
+      "personalId": "PA-003",
+      "cedula": "V-12.678.345",
+      "nombres": "Aída",
+      "apellidos": "Morales",
+      "gradoAcademico": "Doctorado",
+      "procedencia": "Interno",
+      "institucionOrigen": "",
+      "fechaDesignacion": "2024-04-09"
+    },
+    "historialTutores": [],
+    "proyecto": {
+      "paginas": 38,
+      "ejemplaresConsignados": 4,
+      "fechaConsignacionProyecto": "2025-05-12",
+      "rusticosConsignados": 5,
+      "fechaConsignacionRusticos": "2026-05-20",
+      "tomoFinalConsignado": true,
+      "cdBibliotecaConsignado": true,
+      "fechaConsignacionTomo": "2026-06-29"
+    },
+    "jurado": {
+      "fechaDesignacion": "2025-05-16",
+      "actaDesignacion": "CN-TAC-2025-051",
+      "principales": [
+        {
+          "personalId": "PA-004",
+          "cedula": "V-13.219.408",
+          "nombres": "Rafael Antonio",
+          "apellidos": "Zambrano Vivas",
+          "gradoAcademico": "Doctorado",
+          "procedencia": "Interno",
+          "institucionOrigen": "",
+          "rolJurado": "Principal",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        },
+        {
+          "personalId": "PA-010",
+          "cedula": "V-17.512.084",
+          "nombres": "Luis Alberto",
+          "apellidos": "Guerrero Márquez",
+          "gradoAcademico": "Maestría",
+          "procedencia": "Interno",
+          "institucionOrigen": "",
+          "rolJurado": "Principal",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        }
+      ],
+      "suplentes": [
+        {
+          "personalId": "PA-002",
+          "cedula": "V-09.834.120",
+          "nombres": "Julio César",
+          "apellidos": "Méndez",
+          "gradoAcademico": "Postdoctorado",
+          "procedencia": "Interno",
+          "institucionOrigen": "",
+          "rolJurado": "Suplente",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        },
+        {
+          "personalId": "PA-001",
+          "cedula": "V-11.452.890",
+          "nombres": "Beatriz Elena",
+          "apellidos": "Contreras",
+          "gradoAcademico": "Doctorado",
+          "procedencia": "Interno",
+          "institucionOrigen": "",
+          "rolJurado": "Suplente",
+          "inhibido": false,
+          "motivoInhibicion": ""
+        }
+      ]
+    },
+    "revisiones": [
+      {
+        "id": "REV-007",
+        "tipoRevision": "Rústico",
+        "dictamen": "Aprobado sin observaciones",
+        "fechaDictamen": "2026-06-08",
+        "observaciones": "Aprobado por unanimidad para defensa.",
+        "fechaLimiteCorreccion": null
+      }
+    ],
+    "entrevistaPrivada": {
+      "fecha": "2026-06-12",
+      "modalidad": "Presencial",
+      "numeroActa": "EP-MCJ-2026-005",
+      "asistentes": [
+        "Aída Morales",
+        "Rafael Antonio Zambrano Vivas",
+        "Luis Alberto Guerrero Márquez"
+      ],
+      "resultado": "Apto para Defensa",
+      "observaciones": "Listo para defensa pública."
+    },
+    "defensa": {
+      "fecha": "2026-06-22",
+      "hora": "09:00",
+      "lugar": "Aula Magna — Núcleo Táchira",
+      "modalidad": "Presencial",
+      "duracionEstimadaMin": 38,
+      "suspendida": false,
+      "motivoSuspension": "",
+      "nuevaFechaTentativa": null
+    },
+    "veredicto": {
+      "resultado": "Aprobado con Mención",
+      "calificaciones": [
+        { "personalId": "PA-003", "nombre": "Aída Morales", "rol": "Tutor", "nota": 19 },
+        { "personalId": "PA-004", "nombre": "Rafael Antonio Zambrano Vivas", "rol": "Principal", "nota": 20 },
+        { "personalId": "PA-010", "nombre": "Luis Alberto Guerrero Márquez", "rol": "Principal", "nota": 19 }
+      ],
+      "notaFinal": 19.33,
+      "menciones": ["Honor al Mérito"],
+      "numeroActa": "ACTA-DEF-MCJ-2026-008",
+      "copiasActaEmitidas": 6,
+      "fechaVeredicto": "2026-06-22",
+      "observaciones": "Tomo empastado y respaldo en CD consignados en biblioteca; expediente cerrado."
+    },
+    "plazos": {
+      "fechaLimiteRevisionProyecto": "2025-06-02",
+      "fechaLimiteCorreccionProyecto": null,
+      "fechaLimiteEntregaRusticos": "2026-05-22",
+      "fechaLimiteDefensa": "2026-06-25",
+      "fechaLimiteTomoCorregido": "2026-07-02"
+    },
+    "observaciones": "Expediente culminado con mención Honor al Mérito."
+  }
+]

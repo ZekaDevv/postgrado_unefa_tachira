@@ -26,6 +26,38 @@ export const PERSONAL_ACADEMICO_PATHS = {
   comitesAcademicos: '/personal-academico/comites-academicos',
 }
 
+export const INVESTIGACION_PATHS = {
+  base: '/investigacion',
+  proyectosLineas: '/investigacion/proyectos-lineas',
+  entrevistasRevisiones: '/investigacion/entrevistas-revisiones',
+  defensasVeredictos: '/investigacion/defensas-veredictos',
+}
+
+export const PANEL_CONTROL_PATHS = {
+  base: '/panel-control',
+  resumenEjecutivo: '/panel-control/resumen-ejecutivo',
+  alertasConsultas: '/panel-control/alertas-consultas',
+}
+
+export const PROGRAMACION_PATHS = {
+  base: '/programacion',
+  periodosOferta: '/programacion/periodos-oferta',
+  ejecucionActas: '/programacion/ejecucion-actas',
+}
+
+export const ADMINISTRACION_PATHS = {
+  base: '/administracion',
+  programasCatalogos: '/administracion/programas-catalogos',
+  usuariosPermisos: '/administracion/usuarios-permisos',
+  auditoriaRespaldos: '/administracion/auditoria-respaldos',
+}
+
+export const PLANIFICACION_PATHS = {
+  base: '/planificacion',
+  calendarioMaestro: '/planificacion/calendario-maestro',
+  compromisosAcuerdos: '/planificacion/compromisos-acuerdos',
+}
+
 export const NAVIGATION_ITEMS = [
   {
     id: 'inicio',
@@ -41,12 +73,12 @@ export const NAVIGATION_ITEMS = [
       {
         id: 'panel-resumen-ejecutivo',
         label: 'Resumen Ejecutivo',
-        path: '/panel-control/resumen-ejecutivo',
+        path: PANEL_CONTROL_PATHS.resumenEjecutivo,
       },
       {
         id: 'panel-alertas-consultas',
         label: 'Alertas y Consultas',
-        path: '/panel-control/alertas-consultas',
+        path: PANEL_CONTROL_PATHS.alertasConsultas,
       },
     ],
   },
@@ -80,12 +112,12 @@ export const NAVIGATION_ITEMS = [
       {
         id: 'programacion-periodos-oferta',
         label: 'Períodos y Oferta',
-        path: '/programacion/periodos-oferta',
+        path: PROGRAMACION_PATHS.periodosOferta,
       },
       {
         id: 'programacion-ejecucion-actas',
         label: 'Ejecución y Actas',
-        path: '/programacion/ejecucion-actas',
+        path: PROGRAMACION_PATHS.ejecucionActas,
       },
     ],
   },
@@ -97,17 +129,17 @@ export const NAVIGATION_ITEMS = [
       {
         id: 'investigacion-proyectos-lineas',
         label: 'Proyectos y Líneas',
-        path: '/investigacion/proyectos-lineas',
+        path: INVESTIGACION_PATHS.proyectosLineas,
       },
       {
         id: 'investigacion-entrevistas-revisiones',
         label: 'Entrevistas y Revisiones',
-        path: '/investigacion/entrevistas-revisiones',
+        path: INVESTIGACION_PATHS.entrevistasRevisiones,
       },
       {
         id: 'investigacion-defensas-veredictos',
         label: 'Defensas y Veredictos',
-        path: '/investigacion/defensas-veredictos',
+        path: INVESTIGACION_PATHS.defensasVeredictos,
       },
     ],
   },
@@ -163,12 +195,12 @@ export const NAVIGATION_ITEMS = [
       {
         id: 'planificacion-calendario-maestro',
         label: 'Calendario Maestro',
-        path: '/planificacion/calendario-maestro',
+        path: PLANIFICACION_PATHS.calendarioMaestro,
       },
       {
         id: 'planificacion-compromisos-acuerdos',
         label: 'Compromisos y Acuerdos',
-        path: '/planificacion/compromisos-acuerdos',
+        path: PLANIFICACION_PATHS.compromisosAcuerdos,
       },
     ],
   },
@@ -180,17 +212,17 @@ export const NAVIGATION_ITEMS = [
       {
         id: 'administracion-programas-catalogos',
         label: 'Programas y Catálogos',
-        path: '/administracion/programas-catalogos',
+        path: ADMINISTRACION_PATHS.programasCatalogos,
       },
       {
         id: 'administracion-usuarios-permisos',
         label: 'Usuarios y Permisos',
-        path: '/administracion/usuarios-permisos',
+        path: ADMINISTRACION_PATHS.usuariosPermisos,
       },
       {
         id: 'administracion-auditoria-respaldos',
         label: 'Auditoría y Respaldos',
-        path: '/administracion/auditoria-respaldos',
+        path: ADMINISTRACION_PATHS.auditoriaRespaldos,
       },
     ],
   },
