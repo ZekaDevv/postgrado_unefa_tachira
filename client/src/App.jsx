@@ -4,12 +4,16 @@ import { AuthProvider } from './features/auth/context/AuthProvider'
 import { LoginPage } from './features/auth/pages/LoginPage'
 import { AppLayout } from './features/layout/components/AppLayout'
 import {
+  ADMINISTRACION_PATHS,
   ALL_NAV_ROUTES,
   DEFAULT_ROUTE_PATH,
   PARTICIPANTES_PATHS,
   PERSONAL_ACADEMICO_PATHS,
 } from './features/layout/constants/navigation'
 import { PageInProgress } from './features/layout/pages/PageInProgress'
+import { AuditoriaRespaldosPage } from './features/administracion/pages/AuditoriaRespaldosPage'
+import { ProgramasCatalogosPage } from './features/administracion/pages/ProgramasCatalogosPage'
+import { UsuariosPermisosPage } from './features/administracion/pages/UsuariosPermisosPage'
 import { AdmisionIngresoPage } from './features/participantes/pages/AdmisionIngresoPage'
 import { MovimientosEgresoPage } from './features/participantes/pages/MovimientosEgresoPage'
 import { TrayectoriaAcademicaPage } from './features/participantes/pages/TrayectoriaAcademicaPage'
@@ -24,6 +28,9 @@ const ROUTE_ELEMENTS = {
   [PERSONAL_ACADEMICO_PATHS.directorio]: <DirectorioPage />,
   [PERSONAL_ACADEMICO_PATHS.asignacionesCarga]: <AsignacionesCargaPage />,
   [PERSONAL_ACADEMICO_PATHS.comitesAcademicos]: <ComitesAcademicosPage />,
+  [ADMINISTRACION_PATHS.programasCatalogos]: <ProgramasCatalogosPage />,
+  [ADMINISTRACION_PATHS.usuariosPermisos]: <UsuariosPermisosPage />,
+  [ADMINISTRACION_PATHS.auditoriaRespaldos]: <AuditoriaRespaldosPage />,
 }
 
 export default function App() {
@@ -50,6 +57,15 @@ export default function App() {
                 element={
                   <Navigate
                     to={PERSONAL_ACADEMICO_PATHS.directorio}
+                    replace
+                  />
+                }
+              />
+              <Route
+                path={ADMINISTRACION_PATHS.base}
+                element={
+                  <Navigate
+                    to={ADMINISTRACION_PATHS.programasCatalogos}
                     replace
                   />
                 }

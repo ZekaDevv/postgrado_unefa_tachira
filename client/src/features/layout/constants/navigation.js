@@ -26,6 +26,13 @@ export const PERSONAL_ACADEMICO_PATHS = {
   comitesAcademicos: '/personal-academico/comites-academicos',
 }
 
+export const ADMINISTRACION_PATHS = {
+  base: '/administracion',
+  programasCatalogos: '/administracion/programas-catalogos',
+  usuariosPermisos: '/administracion/usuarios-permisos',
+  auditoriaRespaldos: '/administracion/auditoria-respaldos',
+}
+
 export const NAVIGATION_ITEMS = [
   {
     id: 'inicio',
@@ -180,17 +187,17 @@ export const NAVIGATION_ITEMS = [
       {
         id: 'administracion-programas-catalogos',
         label: 'Programas y Catálogos',
-        path: '/administracion/programas-catalogos',
+        path: ADMINISTRACION_PATHS.programasCatalogos,
       },
       {
         id: 'administracion-usuarios-permisos',
         label: 'Usuarios y Permisos',
-        path: '/administracion/usuarios-permisos',
+        path: ADMINISTRACION_PATHS.usuariosPermisos,
       },
       {
         id: 'administracion-auditoria-respaldos',
         label: 'Auditoría y Respaldos',
-        path: '/administracion/auditoria-respaldos',
+        path: ADMINISTRACION_PATHS.auditoriaRespaldos,
       },
     ],
   },
