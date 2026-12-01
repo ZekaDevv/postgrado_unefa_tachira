@@ -7,6 +7,7 @@ import {
   ALL_NAV_ROUTES,
   DEFAULT_ROUTE_PATH,
   INVESTIGACION_PATHS,
+  PANEL_CONTROL_PATHS,
   PARTICIPANTES_PATHS,
   PERSONAL_ACADEMICO_PATHS,
 } from './features/layout/constants/navigation'
@@ -14,6 +15,8 @@ import { DefensasVeredictosPage } from './features/investigacion/pages/DefensasV
 import { EntrevistasRevisionesPage } from './features/investigacion/pages/EntrevistasRevisionesPage'
 import { ProyectosLineasPage } from './features/investigacion/pages/ProyectosLineasPage'
 import { PageInProgress } from './features/layout/pages/PageInProgress'
+import { AlertasConsultasPage } from './features/panel-control/pages/AlertasConsultasPage'
+import { ResumenEjecutivoPage } from './features/panel-control/pages/ResumenEjecutivoPage'
 import { AdmisionIngresoPage } from './features/participantes/pages/AdmisionIngresoPage'
 import { MovimientosEgresoPage } from './features/participantes/pages/MovimientosEgresoPage'
 import { TrayectoriaAcademicaPage } from './features/participantes/pages/TrayectoriaAcademicaPage'
@@ -22,6 +25,8 @@ import { ComitesAcademicosPage } from './features/personal-academico/pages/Comit
 import { DirectorioPage } from './features/personal-academico/pages/DirectorioPage'
 
 const ROUTE_ELEMENTS = {
+  [PANEL_CONTROL_PATHS.resumenEjecutivo]: <ResumenEjecutivoPage />,
+  [PANEL_CONTROL_PATHS.alertasConsultas]: <AlertasConsultasPage />,
   [INVESTIGACION_PATHS.proyectosLineas]: <ProyectosLineasPage />,
   [INVESTIGACION_PATHS.entrevistasRevisiones]: <EntrevistasRevisionesPage />,
   [INVESTIGACION_PATHS.defensasVeredictos]: <DefensasVeredictosPage />,
@@ -45,6 +50,15 @@ export default function App() {
               <Route
                 index
                 element={<Navigate to={DEFAULT_ROUTE_PATH} replace />}
+              />
+              <Route
+                path={PANEL_CONTROL_PATHS.base}
+                element={
+                  <Navigate
+                    to={PANEL_CONTROL_PATHS.resumenEjecutivo}
+                    replace
+                  />
+                }
               />
               <Route
                 path={PARTICIPANTES_PATHS.base}
