@@ -8,6 +8,7 @@ import {
   DEFAULT_ROUTE_PATH,
   PARTICIPANTES_PATHS,
   PERSONAL_ACADEMICO_PATHS,
+  PROGRAMACION_PATHS,
 } from './features/layout/constants/navigation'
 import { PageInProgress } from './features/layout/pages/PageInProgress'
 import { AdmisionIngresoPage } from './features/participantes/pages/AdmisionIngresoPage'
@@ -16,6 +17,7 @@ import { TrayectoriaAcademicaPage } from './features/participantes/pages/Trayect
 import { AsignacionesCargaPage } from './features/personal-academico/pages/AsignacionesCargaPage'
 import { ComitesAcademicosPage } from './features/personal-academico/pages/ComitesAcademicosPage'
 import { DirectorioPage } from './features/personal-academico/pages/DirectorioPage'
+import { PeriodosOfertaPage } from './features/programacion/pages/PeriodosOfertaPage'
 
 const ROUTE_ELEMENTS = {
   [PARTICIPANTES_PATHS.admisionIngreso]: <AdmisionIngresoPage />,
@@ -24,6 +26,7 @@ const ROUTE_ELEMENTS = {
   [PERSONAL_ACADEMICO_PATHS.directorio]: <DirectorioPage />,
   [PERSONAL_ACADEMICO_PATHS.asignacionesCarga]: <AsignacionesCargaPage />,
   [PERSONAL_ACADEMICO_PATHS.comitesAcademicos]: <ComitesAcademicosPage />,
+  [PROGRAMACION_PATHS.periodosOferta]: <PeriodosOfertaPage />,
 }
 
 export default function App() {
@@ -52,6 +55,12 @@ export default function App() {
                     to={PERSONAL_ACADEMICO_PATHS.directorio}
                     replace
                   />
+                }
+              />
+              <Route
+                path={PROGRAMACION_PATHS.base}
+                element={
+                  <Navigate to={PROGRAMACION_PATHS.periodosOferta} replace />
                 }
               />
               {ALL_NAV_ROUTES.map((route) => (

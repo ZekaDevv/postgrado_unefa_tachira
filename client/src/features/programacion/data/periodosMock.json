@@ -1,0 +1,44 @@
+[
+  {
+    "id": "PER-2026-2",
+    "codigo": "2026-2",
+    "nombre": "Período Académico 2026-II",
+    "estado": "En Curso",
+    "esActivo": true,
+    "fechas": {
+      "inicioClases": "2026-09-14",
+      "finClases": "2026-12-18"
+    },
+    "observaciones": "Período ordinario vigente.",
+    "createdAt": "2026-08-20T14:00:00.000Z",
+    "updatedAt": "2026-09-14T08:30:00.000Z"
+  },
+  {
+    "id": "PER-2026-1",
+    "codigo": "2026-1",
+    "nombre": "Período Académico 2026-I",
+    "estado": "Cerrado",
+    "esActivo": false,
+    "fechas": {
+      "inicioClases": "2026-02-02",
+      "finClases": "2026-05-15"
+    },
+    "observaciones": "Período culminado con actas consignadas ante Secretaría.",
+    "createdAt": "2026-01-12T09:00:00.000Z",
+    "updatedAt": "2026-05-25T16:00:00.000Z"
+  },
+  {
+    "id": "PER-2027-1",
+    "codigo": "2027-1",
+    "nombre": "Período Académico 2027-I",
+    "estado": "Planificado",
+    "esActivo": false,
+    "fechas": {
+      "inicioClases": "2027-02-01",
+      "finClases": "2027-05-14"
+    },
+    "observaciones": "En fase de proyección de oferta y preinscripción de cohortes.",
+    "createdAt": "2026-11-10T10:15:00.000Z",
+    "updatedAt": "2026-11-20T11:45:00.000Z"
+  }
+]
