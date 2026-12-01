@@ -25,10 +25,10 @@ export function SidebarNavItem({
           title={isCollapsed ? section.label : undefined}
           className={({ isActive }) =>
             cn(
-              'group flex w-full items-center rounded-[var(--radius-md)] text-left text-sm font-medium transition-colors duration-150',
+              'group relative flex w-full items-center rounded-[var(--radius-md)] text-left text-sm font-medium transition-colors duration-150',
               isCollapsed ? 'justify-center px-2 py-2.5' : 'gap-3 px-3 py-2.5',
               isActive
-                ? 'bg-sidebar-active text-ink-sidebar-active'
+                ? 'bg-sidebar-active text-ink-sidebar-active shadow-xs'
                 : 'text-ink-sidebar/85 hover:bg-sidebar-hover hover:text-ink-sidebar-active',
             )
           }
@@ -77,10 +77,10 @@ export function SidebarNavItem({
         aria-label={isCollapsed ? section.label : undefined}
         title={isCollapsed ? section.label : undefined}
         className={cn(
-          'group flex w-full items-center rounded-[var(--radius-md)] text-left text-sm font-medium transition-colors duration-150',
+          'group relative flex w-full items-center rounded-[var(--radius-md)] text-left text-sm font-medium transition-colors duration-150',
           isCollapsed ? 'justify-center px-2 py-2.5' : 'gap-3 px-3 py-2.5',
           isSectionActive || isFlyoutOpen
-            ? 'bg-sidebar-active text-ink-sidebar-active'
+            ? 'bg-sidebar-active text-ink-sidebar-active shadow-xs'
             : 'text-ink-sidebar/85 hover:bg-sidebar-hover hover:text-ink-sidebar-active',
         )}
       >

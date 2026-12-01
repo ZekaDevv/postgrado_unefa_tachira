@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 
 const STORAGE_KEY = 'unefa-postgrado-theme'
 const LIGHT_THEME_COLOR = '#F8FAFC'
-const DARK_THEME_COLOR = '#090F1D'
+const DARK_THEME_COLOR = '#0B0C0E'
 const DARK_MEDIA_QUERY = '(prefers-color-scheme: dark)'
 
 function readStoredTheme() {
