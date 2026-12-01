@@ -30,6 +30,8 @@ export const PROGRAMACION_PATHS = {
   base: '/programacion',
   periodosOferta: '/programacion/periodos-oferta',
   ejecucionActas: '/programacion/ejecucion-actas',
+}
+
 export const ADMINISTRACION_PATHS = {
   base: '/administracion',
   programasCatalogos: '/administracion/programas-catalogos',

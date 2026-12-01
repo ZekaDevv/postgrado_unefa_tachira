@@ -74,6 +74,9 @@ export default function App() {
                 path={PROGRAMACION_PATHS.base}
                 element={
                   <Navigate to={PROGRAMACION_PATHS.periodosOferta} replace />
+                }
+              />
+              <Route
                 path={ADMINISTRACION_PATHS.base}
                 element={
                   <Navigate
