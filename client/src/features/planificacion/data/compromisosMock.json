@@ -1,0 +1,110 @@
+[
+  {
+    "id": "COMP-001",
+    "titulo": "Remitir terna de jurados externos para Tesis Doctorales 2022-I",
+    "origen": "Comité Académico",
+    "programa": "Doctorado en Innovaciones Educativas",
+    "responsable": "Coordinación Doctorado en Innovaciones Educativas",
+    "fechaPrevista": "2026-12-05",
+    "fechaCumplimiento": null,
+    "estado": "En Progreso",
+    "descripcion": "Recopilar hojas de vida, títulos autenticados y cartas de aceptación de dos expertos externos para elevar al Consejo de Núcleo.",
+    "evidencia": ""
+  },
+  {
+    "id": "COMP-002",
+    "titulo": "Emitir opinión coordinada sobre solicitud de Cambio de Programa",
+    "origen": "Secretaría del Núcleo",
+    "programa": "Maestría en Gerencia de Recursos Humanos",
+    "responsable": "Coordinación Maestría en Gerencia de RRHH",
+    "fechaPrevista": "2026-11-28",
+    "fechaCumplimiento": null,
+    "estado": "Vencido",
+    "descripcion": "Consignar aval conjunto entre Coordinación de RRHH y Gerencia Ambiental para expediente EXP-2025-032.",
+    "evidencia": ""
+  },
+  {
+    "id": "COMP-003",
+    "titulo": "Consolidar banco actualizado de temas y líneas de investigación",
+    "origen": "Jefatura de Postgrado",
+    "programa": "Todos los programas (Postgrado)",
+    "responsable": "Comité Académico de Programa",
+    "fechaPrevista": "2026-12-14",
+    "fechaCumplimiento": null,
+    "estado": "Pendiente",
+    "descripcion": "Actualizar el catálogo de temas prioritarios y disponibilidad de tutores por línea de investigación para el período 2027-1.",
+    "evidencia": ""
+  },
+  {
+    "id": "COMP-004",
+    "titulo": "Entregar plan de nivelación para reingreso cohorte 2024-I",
+    "origen": "Consejo de Núcleo",
+    "programa": "Maestría en Gerencia de Recursos Humanos",
+    "responsable": "Secretaría del Núcleo",
+    "fechaPrevista": "2026-12-08",
+    "fechaCumplimiento": null,
+    "estado": "Pendiente",
+    "descripcion": "Validar materias aprobadas y proyectar carga de nivelación para el participante con solicitud MOV-004.",
+    "evidencia": ""
+  },
+  {
+    "id": "COMP-005",
+    "titulo": "Consignar actas firmadas de entrevistas privadas de Maestría",
+    "origen": "Reunión de Coordinación",
+    "programa": "Maestría en Ciencias Jurídicas",
+    "responsable": "Coordinación Maestría en Ciencias Jurídicas",
+    "fechaPrevista": "2026-11-22",
+    "fechaCumplimiento": "2026-11-21",
+    "estado": "Cumplido",
+    "descripcion": "Archivar en Secretaría las actas de observaciones estructurales y no estructurales de 4 proyectos de grado.",
+    "evidencia": "Oficio MCJ-2026-041 con acuse de recibido de Secretaría del Núcleo."
+  },
+  {
+    "id": "COMP-006",
+    "titulo": "Verificar solvencias de biblioteca y entrega de CDs de graduandos",
+    "origen": "Jefatura de Postgrado",
+    "programa": "Doctorado en Ciencias Gerenciales",
+    "responsable": "Coordinación Doctorado en Ciencias Gerenciales",
+    "fechaPrevista": "2026-12-16",
+    "fechaCumplimiento": null,
+    "estado": "En Progreso",
+    "descripcion": "Confirmar entrega de versión final digital en PDF con acta suscrita por el jurado para expedientes en trámite de grado.",
+    "evidencia": ""
+  },
+  {
+    "id": "COMP-007",
+    "titulo": "Elaborar informe trimestral de prosecución y alertas académicas",
+    "origen": "Jefatura de Postgrado",
+    "programa": "Todos los programas (Postgrado)",
+    "responsable": "Jefatura de Postgrado",
+    "fechaPrevista": "2026-12-19",
+    "fechaCumplimiento": null,
+    "estado": "Pendiente",
+    "descripcion": "Presentar balance consolidado de matrícula activa, casos en riesgo académico y vencimientos de permanencia para el Decanato.",
+    "evidencia": ""
+  },
+  {
+    "id": "COMP-008",
+    "titulo": "Reprogramar jornada de inducción de Trabajos de Grado",
+    "origen": "Reunión de Coordinación",
+    "programa": "Maestría en Gerencia Ambiental",
+    "responsable": "Coordinación Maestría en Gerencia Ambiental",
+    "fechaPrevista": "2026-12-12",
+    "fechaCumplimiento": null,
+    "estado": "Reprogramado",
+    "descripcion": "Ajuste de fecha del taller obligatorio de normas y procedimientos para participantes del penúltimo término.",
+    "evidencia": "Minuta de coordinación MC-2026-11-25 (nueva fecha: 12/12/2026)."
+  },
+  {
+    "id": "COMP-009",
+    "titulo": "Actualizar calendario de exámenes de suficiencia de inglés",
+    "origen": "Consejo de Núcleo",
+    "programa": "Todos los programas (Postgrado)",
+    "responsable": "Unidad de Gestión Educativa",
+    "fechaPrevista": "2026-11-15",
+    "fechaCumplimiento": "2026-11-14",
+    "estado": "Cumplido",
+    "descripcion": "Publicar cronograma oficial de pruebas de idioma instrumental y designación de jurado examinador.",
+    "evidencia": "Circular UGE-POST-019 publicada en cartelera y enviada por correo."
+  }
+]

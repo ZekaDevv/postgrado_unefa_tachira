@@ -31,6 +31,10 @@ export const ADMINISTRACION_PATHS = {
   programasCatalogos: '/administracion/programas-catalogos',
   usuariosPermisos: '/administracion/usuarios-permisos',
   auditoriaRespaldos: '/administracion/auditoria-respaldos',
+export const PLANIFICACION_PATHS = {
+  base: '/planificacion',
+  calendarioMaestro: '/planificacion/calendario-maestro',
+  compromisosAcuerdos: '/planificacion/compromisos-acuerdos',
 }
 
 export const NAVIGATION_ITEMS = [
@@ -170,12 +174,12 @@ export const NAVIGATION_ITEMS = [
       {
         id: 'planificacion-calendario-maestro',
         label: 'Calendario Maestro',
-        path: '/planificacion/calendario-maestro',
+        path: PLANIFICACION_PATHS.calendarioMaestro,
       },
       {
         id: 'planificacion-compromisos-acuerdos',
         label: 'Compromisos y Acuerdos',
-        path: '/planificacion/compromisos-acuerdos',
+        path: PLANIFICACION_PATHS.compromisosAcuerdos,
       },
     ],
   },
