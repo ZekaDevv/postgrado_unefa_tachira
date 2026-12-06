@@ -5,8 +5,8 @@ import {
   getApellidosYNombres,
   getNombreCompleto,
 } from '../../../../utils/personFormatters'
+import { PersonaAvatar } from '../../../personal-academico/components/shared/PersonaAvatar'
 import { getReglasNivel } from '../../utils/investigacionSelectors'
-import { ExpedienteFotoSlot } from './ExpedienteFotoSlot'
 import { ExpedienteHistorialSection } from './ExpedienteHistorialSection'
 
 const ETAPA_FORMAL_MAP = {
@@ -88,14 +88,14 @@ export function ExpedienteDetalleModal({ expediente, onClose, onEdit }) {
 
       <Modal.Body className="space-y-5">
         <section className="flex flex-col gap-5 sm:flex-row sm:items-start">
-          <ExpedienteFotoSlot
+          <PersonaAvatar
             foto={
               expediente.participante?.fotoUrl ?? expediente.participante?.foto
             }
             nombres={expediente.participante?.nombres}
             apellidos={expediente.participante?.apellidos}
+            cedula={expediente.participante?.cedula}
             size="lg"
-            showEmptyLabel
           />
 
           <div className="grid flex-1 grid-cols-1 gap-4 sm:grid-cols-2">
@@ -162,10 +162,11 @@ export function ExpedienteDetalleModal({ expediente, onClose, onEdit }) {
           </h3>
 
           <div className="flex flex-col gap-3 rounded-[var(--radius-md)] border border-edge bg-surface p-3.5 sm:flex-row sm:items-center">
-            <ExpedienteFotoSlot
+            <PersonaAvatar
               foto={tutor?.fotoUrl ?? tutor?.foto}
               nombres={tutor?.nombres}
               apellidos={tutor?.apellidos}
+              cedula={tutor?.cedula}
               size="md"
             />
             <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-4">

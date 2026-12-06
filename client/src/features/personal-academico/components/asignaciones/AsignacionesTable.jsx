@@ -1,49 +1,47 @@
-import { CheckCircle2, Eye, UserX } from 'lucide-react'
+import { ClipboardList, Eye } from 'lucide-react'
 import { Button } from '../../../../components/ui/Button'
-import { cn } from '../../../../utils/cn'
-import {
-  formatRolesList,
-  getApellidosYNombres,
-} from '../../utils/personalAcademicoSelectors'
-import { DisponibilidadStatus } from '../shared/DisponibilidadStatus'
+import { getApellidosYNombres } from '../../utils/personalAcademicoSelectors'
 
 export function AsignacionesTable({
   rows,
   hasFilters,
   onClearAll,
-  onView,
-  onToggleDisponibilidad,
+  onViewCartilla,
+  onAssignCarga,
 }) {
   return (
-    <section aria-label="Tabla de carga de tutorías y estado">
-      <div className="overflow-x-auto rounded-[var(--radius-lg)] border border-edge bg-surface shadow-xs">
-        <table className="w-full min-w-[960px] border-collapse text-left text-sm">
+    <section aria-label="Tabla de carga académica docente">
+      <div className="w-full overflow-x-auto rounded-[var(--radius-lg)] border border-edge bg-surface shadow-xs">
+        <table className="w-full table-auto border-collapse text-left text-sm">
           <thead>
-            <tr className="border-b border-edge bg-surface-subtle text-xs font-semibold tracking-wider text-ink-secondary uppercase">
-              <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
+            <tr className="border-b border-edge bg-surface-subtle text-xs font-medium tracking-wide text-ink-muted uppercase">
+              <th scope="col" className="px-3 py-2.5 whitespace-nowrap">
                 Cédula
               </th>
-              <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
-                Apellidos y Nombres
+              <th scope="col" className="px-3 py-2.5 whitespace-nowrap">
+                Grado Académico
               </th>
-              <th scope="col" className="px-3.5 py-2.5">
-                Programas Adscritos
+              <th scope="col" className="px-3 py-2.5 whitespace-nowrap">
+                Docente
               </th>
-              <th scope="col" className="px-3.5 py-2.5">
-                Roles Habilitados
+              <th scope="col" className="min-w-[260px] px-3 py-2.5">
+                Unidades Curriculares y Seminarios
               </th>
               <th
                 scope="col"
-                className="px-3 py-2.5 text-center whitespace-nowrap"
+                className="px-2.5 py-2.5 text-center whitespace-nowrap"
               >
-                Tutorías
-              </th>
-              <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
-                Estado
+                Tutorías Activas
               </th>
               <th
                 scope="col"
-                className="px-3.5 py-2.5 text-right whitespace-nowrap"
+                className="px-2.5 py-2.5 text-center whitespace-nowrap"
+              >
+                Jurados Asignados
+              </th>
+              <th
+                scope="col"
+                className="px-3 py-2.5 text-right whitespace-nowrap"
               >
                 Acciones
               </th>
@@ -54,7 +52,7 @@ export function AsignacionesTable({
               <tr>
                 <td colSpan={7} className="px-6 py-10 text-center">
                   <p className="text-sm font-medium text-ink">
-                    No hay personal académico que coincida con los filtros.
+                    No hay docentes que coincidan con el filtro seleccionado.
                   </p>
                   {hasFilters && (
                     <Button
@@ -69,93 +67,88 @@ export function AsignacionesTable({
                 </td>
               </tr>
             ) : (
-              rows.map((person) => {
+              rows.map(({ person, totalTutorias, totalJurados }) => {
                 const apellidosNombres = getApellidosYNombres(person)
-                const rolesText = formatRolesList(person.roles)
-                const isActivo = person.disponible
+                const unidades = person.unidadesCurriculares
 
                 return (
                   <tr
                     key={person.id}
                     className="transition-colors duration-100 hover:bg-surface-subtle/50"
                   >
-                    <td className="px-3.5 py-2.5 font-mono text-[13px] font-medium whitespace-nowrap text-ink tabular-nums">
+                    <td className="px-3 py-2.5 align-middle font-mono text-[13px] font-medium whitespace-nowrap text-ink tabular-nums">
                       {person.cedula}
                     </td>
 
-                    <td className="px-3.5 py-2.5 font-medium whitespace-nowrap text-ink">
+                    <td className="px-3 py-2.5 align-middle whitespace-nowrap text-ink">
+                      {person.gradoAcademico}
+                    </td>
+
+                    <td className="px-3 py-2.5 align-middle font-medium whitespace-nowrap text-ink">
                       {apellidosNombres}
                     </td>
 
-                    <td className="px-3.5 py-2.5 text-xs text-ink-secondary">
-                      {person.programas.join(', ')}
+                    <td className="min-w-[260px] max-w-[360px] px-3 py-2.5 align-middle text-xs text-ink">
+                      {unidades.length === 0 ? (
+                        <span className="text-ink-muted">Sin asignación</span>
+                      ) : (
+                        <ul className="space-y-0.5">
+                          {unidades.map((u) => (
+                            <li
+                              key={u.id}
+                              title={
+                                u.codigo
+                                  ? `${u.codigo} — ${u.nombre}`
+                                  : u.nombre
+                              }
+                              className="line-clamp-1 font-medium"
+                            >
+                              {u.codigo ? `${u.codigo} — ` : ''}
+                              {u.nombre}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </td>
 
-                    <td className="px-3.5 py-2.5 text-xs text-ink-secondary">
-                      {rolesText}
+                    <td className="px-2.5 py-2.5 text-center align-middle font-mono text-sm font-medium whitespace-nowrap text-ink tabular-nums">
+                      {totalTutorias}
                     </td>
 
-                    <td className="px-3 py-2.5 text-center font-mono text-sm font-semibold whitespace-nowrap text-ink tabular-nums">
-                      {person.tutoriasActivas}
+                    <td className="px-2.5 py-2.5 text-center align-middle font-mono text-sm font-medium whitespace-nowrap text-ink tabular-nums">
+                      {totalJurados}
                     </td>
 
-                    <td className="px-3.5 py-2.5 whitespace-nowrap">
-                      <DisponibilidadStatus isActivo={isActivo} />
-                    </td>
-
-                    <td className="px-3.5 py-2 text-right whitespace-nowrap">
-                      <div className="inline-flex items-center justify-end gap-1">
+                    <td className="px-3 py-2 text-right align-middle whitespace-nowrap">
+                      <div className="inline-flex items-center justify-end gap-1 whitespace-nowrap">
                         <Button
                           variant="ghost"
                           size="sm"
-                          onClick={() => onView(person.id)}
-                          aria-label={`Ver ficha de ${apellidosNombres}`}
-                          className="h-8 px-2 text-xs"
+                          onClick={() => onViewCartilla(person.id)}
+                          aria-label={`Ver cartilla de carga de ${apellidosNombres}`}
+                          className="h-8 px-2 text-xs whitespace-nowrap"
                         >
                           <Eye
                             size={14}
                             strokeWidth={1.75}
                             aria-hidden="true"
                           />
-                          <span>Ver</span>
+                          <span>Ver cartilla de carga</span>
                         </Button>
 
                         <Button
                           variant="ghost"
                           size="sm"
-                          onClick={() => onToggleDisponibilidad(person.id)}
-                          aria-label={
-                            isActivo
-                              ? `Inactivar a ${apellidosNombres}`
-                              : `Reactivar a ${apellidosNombres}`
-                          }
-                          title={isActivo ? 'Inactivar' : 'Reactivar'}
-                          className={cn(
-                            'h-8 px-2 text-xs',
-                            isActivo
-                              ? 'text-ink-muted hover:text-danger'
-                              : 'text-success hover:text-success',
-                          )}
+                          onClick={() => onAssignCarga(person.id)}
+                          aria-label={`Asignar carga a ${apellidosNombres}`}
+                          className="h-8 px-2 text-xs whitespace-nowrap"
                         >
-                          {isActivo ? (
-                            <>
-                              <UserX
-                                size={13}
-                                strokeWidth={1.75}
-                                aria-hidden="true"
-                              />
-                              <span>Inactivar</span>
-                            </>
-                          ) : (
-                            <>
-                              <CheckCircle2
-                                size={13}
-                                strokeWidth={1.75}
-                                aria-hidden="true"
-                              />
-                              <span>Reactivar</span>
-                            </>
-                          )}
+                          <ClipboardList
+                            size={14}
+                            strokeWidth={1.75}
+                            aria-hidden="true"
+                          />
+                          <span>Asignar carga</span>
                         </Button>
                       </div>
                     </td>

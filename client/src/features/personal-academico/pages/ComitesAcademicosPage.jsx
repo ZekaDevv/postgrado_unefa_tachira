@@ -1,63 +1,43 @@
 import { useMemo, useState } from 'react'
 import { ComiteProgramaCard } from '../components/comites/ComiteProgramaCard'
 import { ComiteProgramaFilter } from '../components/comites/ComiteProgramaFilter'
-import { PersonalDetalleModal } from '../components/shared/PersonalDetalleModal'
+import { GestionComiteModal } from '../components/comites/GestionComiteModal'
 import { PROGRAMAS_POSTGRADO } from '../constants/personalAcademicoConstants'
 import { usePersonalAcademico } from '../hooks/usePersonalAcademico'
 
-const COMITE_ROLE = 'Miembro de Comité Académico'
-
-function getProgramaNivel(programa) {
-  return programa.startsWith('Doctorado') ? 'Doctorado' : 'Maestría'
-}
-
 export function ComitesAcademicosPage() {
-  const { personal } = usePersonalAcademico()
+  const { personal, comites, updateComitePrograma } = usePersonalAcademico()
   const [selectedPrograma, setSelectedPrograma] = useState('')
-  const [viewingPersonId, setViewingPersonId] = useState(null)
+  const [gestionPrograma, setGestionPrograma] = useState('')
 
-  const viewingPerson = viewingPersonId
-    ? (personal.find((item) => item.id === viewingPersonId) ?? null)
-    : null
-
-  const comitesPorPrograma = useMemo(() => {
-    return PROGRAMAS_POSTGRADO.filter(
-      (programa) => !selectedPrograma || programa === selectedPrograma,
-    ).map((programa) => {
-      const miembros = personal.filter(
-        (person) =>
-          person.roles.includes(COMITE_ROLE) &&
-          person.programas.includes(programa),
-      )
-      return {
-        programa,
-        nivel: getProgramaNivel(programa),
-        miembros,
-      }
-    })
-  }, [personal, selectedPrograma])
-
-  const totalMiembrosUnicos = useMemo(
-    () =>
-      personal.filter((person) => person.roles.includes(COMITE_ROLE)).length,
+  const personalById = useMemo(
+    () => new Map(personal.map((person) => [person.id, person])),
     [personal],
   )
+
+  const comitesByPrograma = useMemo(
+    () => new Map(comites.map((c) => [c.programa, c])),
+    [comites],
+  )
+
+  const programasVisibles = useMemo(
+    () =>
+      PROGRAMAS_POSTGRADO.filter(
+        (programa) => !selectedPrograma || programa === selectedPrograma,
+      ),
+    [selectedPrograma],
+  )
+
+  const comiteEnGestion = gestionPrograma
+    ? (comitesByPrograma.get(gestionPrograma) ?? null)
+    : null
 
   return (
     <div className="mx-auto w-full max-w-[1440px] space-y-4">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="font-serif text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-            Comités Académicos
-          </h1>
-        </div>
-
-        <div className="text-right text-xs text-ink-secondary tabular-nums">
-          <span className="font-medium text-ink">
-            {PROGRAMAS_POSTGRADO.length} programas
-          </span>{' '}
-          · {totalMiembrosUnicos} miembros designados
-        </div>
+        <h1 className="font-serif text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+          Comités Académicos
+        </h1>
       </div>
 
       <ComiteProgramaFilter
@@ -65,21 +45,24 @@ export function ComitesAcademicosPage() {
         onChange={setSelectedPrograma}
       />
 
-      <div className="space-y-3.5">
-        {comitesPorPrograma.map(({ programa, nivel, miembros }) => (
+      <div className="space-y-4">
+        {programasVisibles.map((programa) => (
           <ComiteProgramaCard
             key={programa}
             programa={programa}
-            nivel={nivel}
-            miembros={miembros}
-            onView={setViewingPersonId}
+            comite={comitesByPrograma.get(programa)}
+            personalById={personalById}
+            onGestionar={setGestionPrograma}
           />
         ))}
       </div>
 
-      <PersonalDetalleModal
-        person={viewingPerson}
-        onClose={() => setViewingPersonId(null)}
+      <GestionComiteModal
+        programa={gestionPrograma}
+        comiteActual={comiteEnGestion}
+        personal={personal}
+        onClose={() => setGestionPrograma('')}
+        onSave={updateComitePrograma}
       />
     </div>
   )

@@ -3,7 +3,10 @@ import {
   getNombreCompleto,
 } from '../../../utils/personFormatters'
 import { matchesSearchQuery } from '../../../utils/search'
-import { RECAUDOS_EXTERNOS } from '../constants/personalAcademicoConstants'
+import {
+  JERARQUIA_GRADOS_ACADEMICOS,
+  RECAUDOS_EXTERNOS,
+} from '../constants/personalAcademicoConstants'
 
 export { getApellidosYNombres, getNombreCompleto }
 
@@ -38,6 +41,116 @@ export function getRecaudosResumen(person) {
     completed,
     total: RECAUDOS_EXTERNOS.length,
     isComplete: completed === RECAUDOS_EXTERNOS.length,
+  }
+}
+
+export function getProgramaNivel(programa) {
+  return String(programa ?? '').startsWith('Doctorado')
+    ? 'Doctorado'
+    : 'Maestría'
+}
+
+export function isGradoAptoParaPrograma(gradoAcademico, programa) {
+  const nivel = getProgramaNivel(programa)
+  const rangoDocente = JERARQUIA_GRADOS_ACADEMICOS[gradoAcademico] ?? 0
+  const rangoMinimo = JERARQUIA_GRADOS_ACADEMICOS[nivel] ?? 2
+  return rangoDocente >= rangoMinimo
+}
+
+function matchesPerson(person, candidate) {
+  if (!person || !candidate) return false
+  if (candidate.personalId && person.id && candidate.personalId === person.id) {
+    return true
+  }
+  if (
+    candidate.cedula &&
+    person.cedula &&
+    candidate.cedula.trim() === person.cedula.trim()
+  ) {
+    return true
+  }
+  return false
+}
+
+function formatParticipanteNombre(participante) {
+  if (!participante) return '—'
+  const apellidos = String(participante.apellidos ?? '').trim()
+  const nombres = String(participante.nombres ?? '').trim()
+  if (apellidos && nombres) return `${apellidos}, ${nombres}`
+  return apellidos || nombres || '—'
+}
+
+/**
+ * Cruza un docente contra los expedientes de Investigación para obtener sus
+ * trabajos activos como Tutor y como Jurado Evaluador (respaldo Artículo 156).
+ */
+export function getTrabajosDocenteInvestigacion(person, expedientes = []) {
+  if (!person || !Array.isArray(expedientes)) {
+    return { tutorias: [], jurados: [], totalTutorias: 0, totalJurados: 0 }
+  }
+
+  const tutorias = []
+  const jurados = []
+
+  for (const exp of expedientes) {
+    const participanteNombre = formatParticipanteNombre(exp.participante)
+
+    if (matchesPerson(person, exp.tutor)) {
+      tutorias.push({
+        id: exp.id,
+        codigo: exp.codigo,
+        titulo: exp.titulo,
+        programa: exp.programa,
+        participanteNombre,
+        rol: 'Tutor',
+        estado: exp.estado,
+      })
+    }
+
+    const principales = Array.isArray(exp.jurado?.principales)
+      ? exp.jurado.principales
+      : []
+    const suplentes = Array.isArray(exp.jurado?.suplentes)
+      ? exp.jurado.suplentes
+      : []
+
+    const miembroPrincipal = principales.find(
+      (m) => !m.inhibido && matchesPerson(person, m),
+    )
+    if (miembroPrincipal) {
+      jurados.push({
+        id: exp.id,
+        codigo: exp.codigo,
+        titulo: exp.titulo,
+        programa: exp.programa,
+        participanteNombre,
+        rol: miembroPrincipal.rolJurado || 'Miembro Principal',
+        estado: exp.estado,
+      })
+      continue
+    }
+
+    const miembroSuplente = suplentes.find(
+      (m) => !m.inhibido && matchesPerson(person, m),
+    )
+    if (miembroSuplente) {
+      jurados.push({
+        id: exp.id,
+        codigo: exp.codigo,
+        titulo: exp.titulo,
+        programa: exp.programa,
+        participanteNombre,
+        rol: miembroSuplente.rolJurado || 'Suplente',
+        estado: exp.estado,
+      })
+    }
+  }
+
+  return {
+    tutorias,
+    jurados,
+    totalTutorias: tutorias.length,
+    totalJurados: jurados.length,
   }
 }
 
