@@ -1,158 +1,168 @@
-import { History } from 'lucide-react'
+import { cn } from '../../../../utils/cn'
+import { getNombreCompleto } from '../../../../utils/personFormatters'
+import { numeroALetrasCalificacion } from '../../utils/investigacionSelectors'
+import { ExpedienteFotoSlot } from './ExpedienteFotoSlot'
 
-function buildHitosTimeline(expediente) {
-  const hitos = []
-  if (expediente.fechaRegistro) {
-    hitos.push({
-      fecha: expediente.fechaRegistro,
-      titulo: 'Registro de propuesta de investigación',
-      detalle: `Línea: ${expediente.lineaInvestigacion}`,
-    })
+function CampoDato({ label, children, mono = false }) {
+  return (
+    <div>
+      <p className="text-xs font-medium tracking-wide text-ink-muted uppercase">
+        {label}
+      </p>
+      <p
+        className={cn(
+          'mt-0.5 text-sm font-medium text-ink',
+          mono && 'font-mono tabular-nums',
+        )}
+      >
+        {children}
+      </p>
+    </div>
+  )
+}
+
+function buildJuradoRows(expediente) {
+  const rows = []
+  const principales = (expediente.jurado?.principales ?? []).filter(
+    (m) => !m.inhibido,
+  )
+  const suplentes = (expediente.jurado?.suplentes ?? []).filter(
+    (m) => !m.inhibido,
+  )
+
+  const presIdx = principales.findIndex((m) => m.rolJurado === 'Presidente')
+  const idxPres = presIdx >= 0 ? presIdx : 0
+  const presidente = principales[idxPres]
+  const otrosPrincipales = principales.filter((_, idx) => idx !== idxPres)
+
+  if (presidente) {
+    rows.push({ ...presidente, rolLabel: 'Presidente' })
   }
-  if (expediente.fechaAprobacionTema) {
-    hitos.push({
-      fecha: expediente.fechaAprobacionTema,
-      titulo: 'Tema aprobado por Comité Académico',
-      detalle: expediente.actaComiteTema
-        ? `Acta ${expediente.actaComiteTema}`
-        : 'Aval registrado',
-    })
+  if (expediente.tutor) {
+    rows.push({ ...expediente.tutor, rolLabel: 'Tutor' })
   }
-  for (const cambio of expediente.historialTutores ?? []) {
-    hitos.push({
-      fecha: cambio.fechaFin || cambio.fechaSolicitud,
-      titulo: `Sustitución de tutor (${cambio.nombreCompleto})`,
-      detalle: cambio.aprobacionConsejoNucleo
-        ? `${cambio.motivoCambio} · Res. ${cambio.aprobacionConsejoNucleo}`
-        : cambio.motivoCambio,
-    })
+  for (const m of otrosPrincipales) {
+    rows.push({ ...m, rolLabel: 'Miembro Principal' })
   }
-  if (expediente.proyecto?.fechaConsignacionProyecto) {
-    hitos.push({
-      fecha: expediente.proyecto.fechaConsignacionProyecto,
-      titulo: 'Proyecto consignado formalmente',
-      detalle: `${expediente.proyecto.ejemplaresConsignados} ejemplares anillados · ${expediente.proyecto.paginas} páginas`,
-    })
+  for (const s of suplentes) {
+    rows.push({ ...s, rolLabel: 'Suplente' })
   }
-  if (expediente.jurado?.fechaDesignacion) {
-    hitos.push({
-      fecha: expediente.jurado.fechaDesignacion,
-      titulo: 'Jurado evaluador designado',
-      detalle: expediente.jurado.actaDesignacion
-        ? `Resolución ${expediente.jurado.actaDesignacion}`
-        : 'Designación registrada',
-    })
+  return rows
+}
+
+function formatCalificacionVeredicto(veredicto) {
+  const nota =
+    veredicto.notaDefinitiva ??
+    (veredicto.notaFinal !== null && veredicto.notaFinal !== undefined
+      ? Math.round(Number(veredicto.notaFinal))
+      : null)
+  const letras =
+    veredicto.notaEnLetras ||
+    (nota !== null ? numeroALetrasCalificacion(nota) : '')
+  const calificacion = nota !== null ? `${nota} — ${letras}` : '—'
+
+  let veredictoTexto = veredicto.resultado || '—'
+  if (veredicto.menciones?.length > 0) {
+    veredictoTexto = `Aprobado con mención ${veredicto.menciones.join(' y ')}`
   }
-  if (expediente.entrevistaPrivada?.fecha) {
-    hitos.push({
-      fecha: expediente.entrevistaPrivada.fecha,
-      titulo: `Entrevista privada (${expediente.entrevistaPrivada.resultado})`,
-      detalle: expediente.entrevistaPrivada.numeroActa || 'Acta registrada',
-    })
+  return { calificacion, veredictoTexto }
+}
+
+function formatTomoEntrega(expediente) {
+  if (expediente.estado === 'Cerrado / Consignado' || expediente.proyecto?.tomoFinalConsignado) {
+    return 'Consignado'
   }
-  if (expediente.defensa?.fecha) {
-    hitos.push({
-      fecha: expediente.defensa.fecha,
-      titulo: expediente.defensa.suspendida
-        ? 'Defensa suspendida / reprogramada'
-        : 'Acto de defensa pública',
-      detalle: expediente.defensa.lugar || expediente.defensa.modalidad,
-    })
+  if (expediente.estado === 'No Aprobado') {
+    return 'No aplica'
   }
-  return hitos
+  return expediente.plazos?.fechaLimiteTomoCorregido
+    ? `Vence ${expediente.plazos.fechaLimiteTomoCorregido}`
+    : 'Pendiente'
 }
 
 export function ExpedienteHistorialSection({ expediente }) {
-  const hitos = buildHitosTimeline(expediente)
+  const juradoRows = buildJuradoRows(expediente)
+  const tieneJuradoDesignado = (expediente.jurado?.principales?.length ?? 0) > 0
+  const entrevista = expediente.entrevistaPrivada
+  const veredicto = expediente.veredicto
+  const evaluacion = veredicto ? formatCalificacionVeredicto(veredicto) : null
 
   return (
     <>
-      {(expediente.historialTutores?.length ?? 0) > 0 && (
-        <section className="rounded-[var(--radius-lg)] border border-edge bg-surface p-4">
-          <h3 className="flex items-center gap-2 text-xs font-semibold tracking-wider text-ink-secondary uppercase">
-            <History size={14} strokeWidth={1.75} aria-hidden="true" />
-            <span>Historial de Cambios de Tutor</span>
+      {tieneJuradoDesignado && (
+        <section className="space-y-3 border-t border-edge pt-5">
+          <h3 className="text-xs font-semibold tracking-wider text-ink-muted uppercase">
+            Cartilla de Jurado Evaluador
           </h3>
-          <ul className="mt-2.5 space-y-2">
-            {expediente.historialTutores.map((item, index) => (
-              <li
-                key={`${item.personalId}-${index}`}
-                className="rounded-[var(--radius-md)] border border-edge bg-surface-subtle/40 px-3 py-2 text-xs"
+
+          <div className="divide-y divide-edge rounded-[var(--radius-md)] border border-edge bg-surface">
+            {juradoRows.map((miembro, idx) => (
+              <div
+                key={`${miembro.personalId || miembro.cedula}-${idx}`}
+                className="flex flex-col gap-3 p-3 sm:flex-row sm:items-center"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-semibold text-ink">
-                    {item.nombreCompleto} ({item.gradoAcademico})
-                  </span>
-                  <span className="font-mono text-ink-muted tabular-nums">
-                    {item.fechaInicio || '—'} → {item.fechaFin || '—'}
-                  </span>
+                <ExpedienteFotoSlot
+                  foto={miembro.fotoUrl ?? miembro.foto}
+                  nombres={miembro.nombres}
+                  apellidos={miembro.apellidos}
+                  size="sm"
+                />
+                <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-4">
+                  <CampoDato label="Rol">{miembro.rolLabel}</CampoDato>
+                  <CampoDato label="Miembro">
+                    {getNombreCompleto(miembro)}
+                  </CampoDato>
+                  <CampoDato label="Cédula" mono>
+                    {miembro.cedula || '—'}
+                  </CampoDato>
+                  <CampoDato label="Condición">
+                    {miembro.procedencia || 'Interno'}
+                  </CampoDato>
                 </div>
-                <p className="mt-1 text-ink-secondary">{item.motivoCambio}</p>
-                {(item.avalComite || item.aprobacionConsejoNucleo) && (
-                  <p className="mt-0.5 font-mono text-[11px] text-ink-muted">
-                    {item.avalComite ? `Comité: ${item.avalComite}` : ''}
-                    {item.avalComite && item.aprobacionConsejoNucleo
-                      ? ' · '
-                      : ''}
-                    {item.aprobacionConsejoNucleo
-                      ? `Consejo de Núcleo: ${item.aprobacionConsejoNucleo}`
-                      : ''}
-                  </p>
-                )}
-              </li>
+              </div>
             ))}
-          </ul>
+          </div>
         </section>
       )}
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <section className="rounded-[var(--radius-lg)] border border-edge bg-surface p-4">
-          <h3 className="text-xs font-semibold tracking-wider text-ink-secondary uppercase">
-            Informes Semestrales ({expediente.informesSemestrales?.length ?? 0})
+      {(entrevista || veredicto) && (
+        <section className="space-y-4 border-t border-edge pt-5">
+          <h3 className="text-xs font-semibold tracking-wider text-ink-muted uppercase">
+            Entrevista Privada, Defensa y Veredicto
           </h3>
-          {!expediente.informesSemestrales?.length ? (
-            <p className="mt-2 text-xs text-ink-muted">
-              Sin informes semestrales registrados aún.
-            </p>
-          ) : (
-            <ul className="mt-2.5 space-y-2">
-              {expediente.informesSemestrales.map((inf) => (
-                <li
-                  key={inf.id}
-                  className="rounded-[var(--radius-md)] border border-edge bg-surface-subtle/40 px-3 py-2 text-xs"
-                >
-                  <div className="flex items-center justify-between font-mono text-[11px] text-ink-muted tabular-nums">
-                    <span className="font-semibold text-ink">
-                      Período {inf.periodo}
-                    </span>
-                    <span>{inf.fecha || '—'}</span>
-                  </div>
-                  <p className="mt-1 text-ink-secondary">{inf.observaciones}</p>
-                </li>
-              ))}
-            </ul>
+
+          {entrevista && (
+            <div className="grid grid-cols-1 gap-4 rounded-[var(--radius-md)] border border-edge bg-surface p-3.5 sm:grid-cols-2">
+              <CampoDato label="Observaciones estructurales">
+                {entrevista.observacionesEstructurales ||
+                  entrevista.observaciones ||
+                  'Sin observaciones registradas'}
+              </CampoDato>
+              <CampoDato label="Observaciones no estructurales">
+                {entrevista.observacionesNoEstructurales ||
+                  'Sin observaciones registradas'}
+              </CampoDato>
+            </div>
+          )}
+
+          {evaluacion && (
+            <div className="grid grid-cols-1 gap-4 rounded-[var(--radius-md)] border border-edge bg-surface p-3.5 sm:grid-cols-4">
+              <CampoDato label="Fecha de defensa" mono>
+                {veredicto.fechaVeredicto || expediente.defensa?.fecha || '—'}
+              </CampoDato>
+              <CampoDato label="Calificación definitiva">
+                {evaluacion.calificacion}
+              </CampoDato>
+              <CampoDato label="Veredicto">
+                {evaluacion.veredictoTexto}
+              </CampoDato>
+              <CampoDato label="Entrega de tomo corregido (10 días)">
+                {formatTomoEntrega(expediente)}
+              </CampoDato>
+            </div>
           )}
         </section>
-
-        <section className="rounded-[var(--radius-lg)] border border-edge bg-surface p-4">
-          <h3 className="text-xs font-semibold tracking-wider text-ink-secondary uppercase">
-            Línea de Tiempo de Hitos
-          </h3>
-          <ol className="mt-2.5 space-y-2.5 border-l border-edge-strong pl-3">
-            {hitos.map((hito, idx) => (
-              <li key={`${hito.titulo}-${idx}`} className="text-xs">
-                <p className="font-mono text-[11px] text-ink-muted tabular-nums">
-                  {hito.fecha}
-                </p>
-                <p className="font-medium text-ink">{hito.titulo}</p>
-                {hito.detalle && (
-                  <p className="text-ink-secondary">{hito.detalle}</p>
-                )}
-              </li>
-            ))}
-          </ol>
-        </section>
-      </div>
+      )}
     </>
   )
 }
