@@ -33,10 +33,10 @@ export function LoginPage() {
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0 select-none"
       >
-        <img
+       <img
           src={unefaFondo}
           alt=""
-          className="h-full w-full scale-[1.02] object-cover object-center"
+          className="h-full w-full object-cover object-[center_25%]"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/65 via-ink/40 to-ink/75 backdrop-blur-[1px]" />
       </div>

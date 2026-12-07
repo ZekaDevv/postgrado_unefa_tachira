@@ -1,16 +1,14 @@
 import { useState } from 'react'
-import { FileDown, Plus } from 'lucide-react'
-import { Button } from '../../../components/ui/Button'
 import { CohorteFormModal } from '../components/periodos/CohorteFormModal'
 import { CohortesTable } from '../components/periodos/CohortesTable'
 import { ExportarOfertaModal } from '../components/periodos/ExportarOfertaModal'
-import { OfertaAgrupadaView } from '../components/periodos/OfertaAgrupadaView'
 import { OfertaFiltersBar } from '../components/periodos/OfertaFiltersBar'
 import { OfertaTable } from '../components/periodos/OfertaTable'
 import { PeriodoContextBar } from '../components/periodos/PeriodoContextBar'
 import { PeriodoFormModal } from '../components/periodos/PeriodoFormModal'
-import { PeriodoSummaryBar } from '../components/periodos/PeriodoSummaryBar'
 import { PeriodosOfertaTabs } from '../components/periodos/PeriodosOfertaTabs'
+import { ProgramaActivoBar } from '../components/periodos/ProgramaActivoBar'
+import { ProgramaOfertaSelector } from '../components/periodos/ProgramaOfertaSelector'
 import { SeccionDetalleModal } from '../components/periodos/SeccionDetalleModal'
 import { SeccionFormModal } from '../components/periodos/SeccionFormModal'
 import { useDocentesCatalogo } from '../hooks/useDocentesCatalogo'
@@ -38,9 +36,7 @@ export function PeriodosOfertaPage() {
     docentesById,
     programas,
   })
-  const { cohortesView } = view
 
-  const [isSummaryOpen, setIsSummaryOpen] = useState(true)
   const [periodoModalState, setPeriodoModalState] = useState(null)
   const [cohorteModalState, setCohorteModalState] = useState(null)
   const [seccionModalState, setSeccionModalState] = useState(null)
@@ -48,72 +44,32 @@ export function PeriodosOfertaPage() {
   const [isExportOpen, setIsExportOpen] = useState(false)
 
   const viewingSeccion = viewingSeccionId
-    ? (view.seccionesPeriodo.find((item) => item.id === viewingSeccionId) ??
+    ? (view.seccionesPrograma.find((item) => item.id === viewingSeccionId) ??
       null)
     : null
 
-  const activeExportRegistros =
-    view.activeTab === 'cohortes'
-      ? cohortesView.filteredCohortes
+  const activeExportRegistros = view.selectedPrograma
+    ? view.activeTab === 'cohortes'
+      ? view.cohortesPrograma
       : view.filteredSecciones
+    : view.seccionesPeriodo
 
   const handleOpenNewSeccion = (preselectedCohorteId = '') =>
     setSeccionModalState({ seccion: null, preselectedCohorteId })
 
-  const handleOpenCohorte = (cohorte = null, preselectedProgramaId = '') =>
-    setCohorteModalState({ cohorte, preselectedProgramaId })
-
-  const handleEditCohorteById = (cohorteId) => {
-    const target = view.cohortesPeriodo.find((c) => c.id === cohorteId)
-    if (target) handleOpenCohorte(target)
-  }
+  const handleOpenCohorte = (cohorte = null) =>
+    setCohorteModalState({
+      cohorte,
+      preselectedProgramaId: view.selectedProgramaId || '',
+    })
 
   return (
-    <div className="mx-auto w-full max-w-[1440px] space-y-4">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="mx-auto w-full max-w-[1440px] space-y-5">
+      <header className="border-b border-edge pb-4">
         <h1 className="font-serif text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
           Períodos y Oferta
         </h1>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <Button
-            variant="secondary"
-            size="md"
-            onClick={() => setIsExportOpen(true)}
-            disabled={activeExportRegistros.length === 0}
-            className="shrink-0"
-          >
-            <FileDown size={16} strokeWidth={1.75} aria-hidden="true" />
-            <span>Exportar Reporte</span>
-          </Button>
-
-          {view.activeTab === 'cohortes' ? (
-            <Button
-              variant="primary"
-              size="md"
-              disabled={!view.selectedPeriodo}
-              onClick={() => handleOpenCohorte()}
-              className="shrink-0"
-            >
-              <Plus size={16} strokeWidth={1.75} aria-hidden="true" />
-              <span>Habilitar Cohorte</span>
-            </Button>
-          ) : (
-            <Button
-              variant="primary"
-              size="md"
-              disabled={
-                !view.selectedPeriodo || view.cohortesPeriodo.length === 0
-              }
-              onClick={() => handleOpenNewSeccion('')}
-              className="shrink-0"
-            >
-              <Plus size={16} strokeWidth={1.75} aria-hidden="true" />
-              <span>Nueva Sección</span>
-            </Button>
-          )}
-        </div>
-      </div>
+      </header>
 
       <PeriodoContextBar
         periodos={view.sortedPeriodos}
@@ -121,90 +77,81 @@ export function PeriodosOfertaPage() {
         onSelectPeriodo={view.handleSelectPeriodo}
         onEditPeriodo={(periodo) => setPeriodoModalState({ periodo })}
         onNewPeriodo={() => setPeriodoModalState({ periodo: null })}
+        onExportReport={() => setIsExportOpen(true)}
+        canExport={activeExportRegistros.length > 0}
       />
 
-      <PeriodoSummaryBar
-        kpis={view.kpis}
-        isOpen={isSummaryOpen}
-        onToggle={() => setIsSummaryOpen((prev) => !prev)}
-      />
-
-      <PeriodosOfertaTabs
-        activeTab={view.activeTab}
-        onSelectTab={view.setActiveTab}
-        seccionesCount={view.seccionesPeriodo.length}
-        cohortesCount={view.cohortesPeriodo.length}
-      />
-
-      {view.activeTab === 'oferta' && (
-        <div
-          id="panel-oferta"
-          role="tabpanel"
-          aria-labelledby="tab-oferta"
-          className="space-y-4"
-        >
-          <OfertaFiltersBar
-            programas={programas}
-            cohortesPeriodo={view.cohortesDisponiblesParaFiltro}
-            aulasOptions={view.aulasFilterOptions}
-            filters={view.ofertaFilters}
-            setters={view.ofertaSetters}
-            alertasCount={view.kpis.alertasOfertaCount}
-            ofertaViewMode={view.ofertaViewMode}
-            onChangeViewMode={view.setOfertaViewMode}
-            filteredCount={view.filteredSecciones.length}
-            totalCount={view.seccionesPeriodo.length}
-            hasActiveFilters={view.hasActiveFilters}
-            onResetFilters={view.resetFilters}
+      {!view.selectedPrograma ? (
+        <ProgramaOfertaSelector
+          programasResumen={view.programasResumenCards}
+          onSelectPrograma={view.handleSelectPrograma}
+        />
+      ) : (
+        <div className="space-y-4">
+          <ProgramaActivoBar
+            programa={view.selectedPrograma}
+            onCambiarPrograma={view.handleClearPrograma}
+            onNuevaSeccion={() => handleOpenNewSeccion('')}
+            canCreateSeccion={
+              Boolean(view.selectedPeriodo) &&
+              view.cohortesPrograma.length > 0
+            }
           />
 
-          {view.ofertaViewMode === 'agrupada' ? (
-            <OfertaAgrupadaView
-              grupos={view.ofertaAgrupada}
-              totalPeriodoCount={view.seccionesPeriodo.length}
-              hasActiveFilters={view.hasActiveFilters}
-              onResetFilters={view.resetFilters}
-              onCreateSeccion={handleOpenNewSeccion}
-              onEditCohorte={(cohorte) => handleOpenCohorte(cohorte)}
-              onView={setViewingSeccionId}
-              onEdit={(sec) =>
-                setSeccionModalState({ seccion: sec, preselectedCohorteId: '' })
-              }
-              onToggleSuspender={toggleSuspenderSeccion}
-            />
-          ) : (
-            <OfertaTable
-              items={view.filteredSecciones}
-              totalPeriodoCount={view.seccionesPeriodo.length}
-              hasActiveFilters={view.hasActiveFilters}
-              onResetFilters={view.resetFilters}
-              onCreateSeccion={() => handleOpenNewSeccion('')}
-              onView={setViewingSeccionId}
-              onEdit={(sec) =>
-                setSeccionModalState({ seccion: sec, preselectedCohorteId: '' })
-              }
-              onEditCohorteById={handleEditCohorteById}
-              onToggleSuspender={toggleSuspenderSeccion}
-            />
+          <PeriodosOfertaTabs
+            activeTab={view.activeTab}
+            onSelectTab={view.setActiveTab}
+            seccionesCount={view.seccionesPrograma.length}
+            cohortesCount={view.cohortesPrograma.length}
+          />
+
+          {view.activeTab === 'oferta' && (
+            <div
+              id="panel-oferta"
+              role="tabpanel"
+              aria-labelledby="tab-oferta"
+              className="space-y-4"
+            >
+              <OfertaFiltersBar
+                cohortesPrograma={view.cohortesPrograma}
+                filters={view.ofertaFilters}
+                setters={view.ofertaSetters}
+                alertasCount={view.alertasProgramaCount}
+                hasActiveFilters={view.hasActiveFilters}
+                onResetFilters={view.resetFilters}
+              />
+
+              <OfertaTable
+                items={view.filteredSecciones}
+                totalProgramaCount={view.seccionesPrograma.length}
+                hasActiveFilters={view.hasActiveFilters}
+                onResetFilters={view.resetFilters}
+                onCreateSeccion={() => handleOpenNewSeccion('')}
+                onView={setViewingSeccionId}
+                onEdit={(sec) =>
+                  setSeccionModalState({
+                    seccion: sec,
+                    preselectedCohorteId: '',
+                  })
+                }
+                onToggleSuspender={toggleSuspenderSeccion}
+              />
+            </div>
           )}
-        </div>
-      )}
 
-      {view.activeTab === 'cohortes' && view.selectedPeriodo && (
-        <div
-          id="panel-cohortes"
-          role="tabpanel"
-          aria-labelledby="tab-cohortes"
-        >
-          <CohortesTable
-            programas={programas}
-            cohortesView={cohortesView}
-            totalCount={view.cohortesPeriodo.length}
-            onCreateCohorte={(progId) => handleOpenCohorte(null, progId || '')}
-            onEditCohorte={(cohorte) => handleOpenCohorte(cohorte)}
-            onVerOfertaCohorte={view.verOfertaDeCohorte}
-            onOfertarSeccionParaCohorte={(cohId) => handleOpenNewSeccion(cohId)}
-          />
+          {view.activeTab === 'cohortes' && view.selectedPeriodo && (
+            <div
+              id="panel-cohortes"
+              role="tabpanel"
+              aria-labelledby="tab-cohortes"
+            >
+              <CohortesTable
+                cohortes={view.cohortesPrograma}
+                onCreateCohorte={() => handleOpenCohorte(null)}
+                onEditCohorte={(cohorte) => handleOpenCohorte(cohorte)}
+              />
+            </div>
+          )}
         </div>
       )}
 
@@ -251,7 +198,11 @@ export function PeriodosOfertaPage() {
           seccion={seccionModalState.seccion}
           preselectedCohorteId={seccionModalState.preselectedCohorteId}
           periodo={view.selectedPeriodo}
-          cohortesPeriodo={view.cohortesPeriodo}
+          cohortesPeriodo={
+            view.cohortesPrograma.length > 0
+              ? view.cohortesPrograma
+              : view.cohortesPeriodo
+          }
           seccionesPeriodo={view.seccionesPeriodo}
           docentes={docentes}
           docentesById={docentesById}
@@ -280,7 +231,7 @@ export function PeriodosOfertaPage() {
           key={`${view.activeTab}-${view.selectedPeriodo?.id ?? 'none'}`}
           isOpen={isExportOpen}
           onClose={() => setIsExportOpen(false)}
-          mode={view.activeTab}
+          mode={view.selectedPrograma ? view.activeTab : 'oferta'}
           periodoCodigo={view.selectedPeriodo?.codigo ?? ''}
           registros={activeExportRegistros}
         />

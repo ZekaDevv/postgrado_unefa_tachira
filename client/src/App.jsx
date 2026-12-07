@@ -14,6 +14,7 @@ import {
   PROGRAMACION_PATHS,
   PLANIFICACION_PATHS,
 } from './features/layout/constants/navigation'
+import { InicioPage } from './features/inicio/pages/InicioPage'
 import { DefensasVeredictosPage } from './features/investigacion/pages/DefensasVeredictosPage'
 import { EntrevistasRevisionesPage } from './features/investigacion/pages/EntrevistasRevisionesPage'
 import { ProyectosLineasPage } from './features/investigacion/pages/ProyectosLineasPage'
@@ -34,6 +35,7 @@ import { CalendarioMaestroPage } from './features/planificacion/pages/Calendario
 import { CompromisosAcuerdosPage } from './features/planificacion/pages/CompromisosAcuerdosPage'
 
 const ROUTE_ELEMENTS = {
+  [DEFAULT_ROUTE_PATH]: <InicioPage />,
   [PANEL_CONTROL_PATHS.resumenEjecutivo]: <ResumenEjecutivoPage />,
   [PANEL_CONTROL_PATHS.alertasConsultas]: <AlertasConsultasPage />,
   [INVESTIGACION_PATHS.proyectosLineas]: <ProyectosLineasPage />,

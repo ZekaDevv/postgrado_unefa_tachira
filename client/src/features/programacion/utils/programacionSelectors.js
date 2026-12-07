@@ -45,9 +45,9 @@ export function formatAulaLabel(aulaNumero) {
 export function formatHorarioLine(bloque) {
   const rango =
     bloque.horaInicio && bloque.horaFin
-      ? `${bloque.horaInicio}–${bloque.horaFin}`
-      : 'Horario por definir'
-  return `Sáb ${rango} · ${formatAulaLabel(bloque.aulaNumero)}`
+      ? `${bloque.horaInicio} a ${bloque.horaFin}`
+      : 'horario por definir'
+  return `Sábado ${rango} · ${formatAulaLabel(bloque.aulaNumero)}`
 }
 
 export function detectarChoquesHorario(seccion, seccionesPeriodo = []) {
@@ -165,8 +165,8 @@ export function evaluarAlertasSeccion(
     alertas.push({
       code: 'CHOQUE_DOCENTE',
       severity: 'danger',
-      label: 'Choque de horario (Docente)',
-      detail: `Coincide el sábado (${first.rango}) con ${first.codigoAsignatura} Sec. ${first.seccion}.`,
+      label: 'Choque de horario',
+      detail: `Coincide el sábado (${first.rango}) con ${first.codigoAsignatura} Sección ${first.seccion}.`,
     })
   }
 
@@ -176,7 +176,7 @@ export function evaluarAlertasSeccion(
       code: 'CHOQUE_AULA',
       severity: 'danger',
       label: 'Choque de aula',
-      detail: `Aula ${first.aulaNumero} ocupada el sábado (${first.rango}) por ${first.codigoAsignatura} Sec. ${first.seccion}.`,
+      detail: `Aula ${first.aulaNumero} ocupada el sábado (${first.rango}) por ${first.codigoAsignatura} Sección ${first.seccion}.`,
     })
   }
 
@@ -230,4 +230,44 @@ export function computePeriodoKpis(
     docentesAsignadosCount: docentesUnicos.size,
     alertasOfertaCount,
   }
+}
+
+export function buildProgramaOfertaResumen(
+  programas = [],
+  cohortesPeriodo = [],
+  seccionesPeriodo = [],
+) {
+  return programas.map((prog) => {
+    const cohortesCount = cohortesPeriodo.filter(
+      (c) => c.programaId === prog.id,
+    ).length
+    const seccionesCount = seccionesPeriodo.filter(
+      (s) => s.programaId === prog.id && s.estado !== 'Suspendida',
+    ).length
+
+    return {
+      ...prog,
+      cohortesCount,
+      seccionesCount,
+    }
+  })
+}
+
+export function enrichCohortesConInscritos(
+  cohortesPeriodo = [],
+  participantes = [],
+) {
+  return cohortesPeriodo.map((coh) => {
+    const inscritosCount = participantes.filter(
+      (p) =>
+        p.programa === coh.programaNombre &&
+        p.cohorte === coh.codigoCohorte &&
+        p.condicionAcademica !== 'Aspirante' &&
+        p.condicionAcademica !== 'Retirado',
+    ).length
+    return {
+      ...coh,
+      _inscritosCount: inscritosCount,
+    }
+  })
 }

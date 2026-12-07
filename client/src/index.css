@@ -35,6 +35,11 @@
   --royal-800: #1e40af;
   --royal-900: #1e3a8a;
 
+  /* --- Layer 1: National Tricolor Accent (Ultra-thin institutional trim) --- */
+  --tricolor-yellow: #eab308;
+  --tricolor-blue: #1d4ed8;
+  --tricolor-red: #dc2626;
+
   /* --- Layer 2: Semantic Surface & Text Tokens (Light Default) --- */
   --bg-canvas: #f8fafc;
   --bg-surface: #ffffff;
@@ -300,6 +305,11 @@
   --color-navy-800: var(--navy-800);
   --color-navy-900: var(--navy-900);
   --color-navy-950: var(--navy-950);
+
+  /* National Tricolor Accent */
+  --color-tricolor-yellow: var(--tricolor-yellow);
+  --color-tricolor-blue: var(--tricolor-blue);
+  --color-tricolor-red: var(--tricolor-red);
 
   /* Radii */
   --radius-xs: var(--radius-xs);
