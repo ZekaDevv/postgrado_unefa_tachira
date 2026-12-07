@@ -5,8 +5,9 @@ import {
   PARTICIPANTES_PATHS,
   PERSONAL_ACADEMICO_PATHS,
 } from '../../../layout/constants/navigation'
+import { buildRutaConPrograma } from '../../utils/panelControlNavigation'
 
-export function MetricasFilaGrid({ metricas }) {
+export function MetricasFilaGrid({ metricas, programaSeleccionado }) {
   const navigate = useNavigate()
 
   const items = [
@@ -45,7 +46,9 @@ export function MetricasFilaGrid({ metricas }) {
         <button
           key={item.id}
           type="button"
-          onClick={() => navigate(item.ruta)}
+          onClick={() =>
+            navigate(buildRutaConPrograma(item.ruta, programaSeleccionado))
+          }
           className="group flex flex-col justify-between bg-surface px-5 py-4 text-left transition-colors duration-150 hover:bg-surface-subtle/70"
         >
           <div className="flex w-full items-center justify-between gap-2">

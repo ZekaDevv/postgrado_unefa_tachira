@@ -1,7 +1,8 @@
 import { ArrowRight } from 'lucide-react'
 import { useNavigate } from 'react-router'
+import { buildRutaConPrograma } from '../../utils/panelControlNavigation'
 
-export function ProximasDefensasHitos({ hitos }) {
+export function ProximasDefensasHitos({ hitos, programaSeleccionado }) {
   const navigate = useNavigate()
 
   return (
@@ -28,7 +29,11 @@ export function ProximasDefensasHitos({ hitos }) {
             <button
               key={hito.id}
               type="button"
-              onClick={() => navigate(hito.rutaDestino)}
+              onClick={() =>
+                navigate(
+                  buildRutaConPrograma(hito.rutaDestino, programaSeleccionado),
+                )
+              }
               className="group flex w-full flex-col gap-2 px-6 py-3.5 text-left transition-colors duration-150 hover:bg-surface-subtle/60 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="min-w-0 space-y-0.5">

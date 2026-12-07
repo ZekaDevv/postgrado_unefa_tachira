@@ -5,6 +5,7 @@ import { Label } from '../../../../components/ui/Label'
 import { SearchInput } from '../../../../components/ui/SearchInput'
 import { cn } from '../../../../utils/cn'
 import { PersonaAvatar } from '../../../personal-academico/components/shared/PersonaAvatar'
+import { buildRutaConPrograma } from '../../utils/panelControlNavigation'
 
 export function ConsultaProgramaPanel({
   searchQuery,
@@ -13,6 +14,7 @@ export function ConsultaProgramaPanel({
   resultados,
   fichaSeleccionada,
   onSelectFicha,
+  programaSeleccionado,
 }) {
   const navigate = useNavigate()
 
@@ -152,7 +154,14 @@ export function ConsultaProgramaPanel({
                 <Button
                   variant="primary"
                   size="sm"
-                  onClick={() => navigate(fichaSeleccionada.rutaDestino)}
+                  onClick={() =>
+                    navigate(
+                      buildRutaConPrograma(
+                        fichaSeleccionada.rutaDestino,
+                        programaSeleccionado,
+                      ),
+                    )
+                  }
                 >
                   <span>
                     {fichaSeleccionada.tipo === 'participante'
@@ -166,7 +175,14 @@ export function ConsultaProgramaPanel({
                   <Button
                     variant="secondary"
                     size="sm"
-                    onClick={() => navigate(fichaSeleccionada.rutaSecundaria)}
+                    onClick={() =>
+                      navigate(
+                        buildRutaConPrograma(
+                          fichaSeleccionada.rutaSecundaria,
+                          programaSeleccionado,
+                        ),
+                      )
+                    }
                   >
                     <span>{fichaSeleccionada.rutaSecundariaLabel}</span>
                     <ArrowRight

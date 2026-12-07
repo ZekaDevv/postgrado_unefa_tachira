@@ -1,12 +1,21 @@
 import { ArrowRight } from 'lucide-react'
 import { useNavigate } from 'react-router'
 import { PARTICIPANTES_PATHS } from '../../../layout/constants/navigation'
+import { buildRutaConPrograma } from '../../utils/panelControlNavigation'
 
 const DONUT_RADIUS = 54
 const DONUT_CIRCUMFERENCE = 2 * Math.PI * DONUT_RADIUS
 
-export function SituacionAcademicaDonutSvg({ situacion, isAnimated }) {
+export function SituacionAcademicaDonutSvg({
+  situacion,
+  isAnimated,
+  programaSeleccionado,
+}) {
   const navigate = useNavigate()
+  const rutaTrayectoria = buildRutaConPrograma(
+    PARTICIPANTES_PATHS.trayectoriaAcademica,
+    programaSeleccionado,
+  )
   const total = situacion.total
   const regularFrac = total > 0 ? situacion.regulares / total : 0
   const alertaFrac = total > 0 ? situacion.conAlerta / total : 0
@@ -34,7 +43,7 @@ export function SituacionAcademicaDonutSvg({ situacion, isAnimated }) {
 
         <button
           type="button"
-          onClick={() => navigate(PARTICIPANTES_PATHS.trayectoriaAcademica)}
+          onClick={() => navigate(rutaTrayectoria)}
           className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] px-2 py-1 text-xs font-semibold text-brand transition-colors hover:bg-surface-subtle hover:text-accent"
         >
           <span>Trayectoria</span>
@@ -44,7 +53,7 @@ export function SituacionAcademicaDonutSvg({ situacion, isAnimated }) {
 
       <button
         type="button"
-        onClick={() => navigate(PARTICIPANTES_PATHS.trayectoriaAcademica)}
+        onClick={() => navigate(rutaTrayectoria)}
         className="mt-4 flex w-full flex-col items-center gap-6 rounded-[var(--radius-md)] p-2 text-left transition-colors duration-150 hover:bg-surface-subtle/50 sm:flex-row sm:justify-between"
       >
         <div className="relative flex h-[140px] w-[140px] shrink-0 items-center justify-center">

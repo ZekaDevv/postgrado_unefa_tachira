@@ -2,12 +2,14 @@ import { ArrowRight } from 'lucide-react'
 import { useNavigate } from 'react-router'
 import { cn } from '../../../../utils/cn'
 import { ALERTAS_TABS } from '../../constants/panelControlConstants'
+import { buildRutaConPrograma } from '../../utils/panelControlNavigation'
 
 export function AlertasProgramaPanel({
   activeTab,
   onTabChange,
   conteosTab,
   alertas,
+  programaSeleccionado,
 }) {
   const navigate = useNavigate()
 
@@ -73,7 +75,14 @@ export function AlertasProgramaPanel({
             <button
               key={alerta.id}
               type="button"
-              onClick={() => navigate(alerta.rutaDestino)}
+              onClick={() =>
+                navigate(
+                  buildRutaConPrograma(
+                    alerta.rutaDestino,
+                    programaSeleccionado,
+                  ),
+                )
+              }
               className={cn(
                 'group flex w-full flex-col gap-3 px-5 py-4 text-left transition-colors duration-150 hover:bg-surface-subtle/60 sm:flex-row sm:items-center sm:justify-between',
                 alerta.critica && 'border-l-4 border-l-danger',

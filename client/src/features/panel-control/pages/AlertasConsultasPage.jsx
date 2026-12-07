@@ -53,6 +53,7 @@ export function AlertasConsultasPage() {
             onTabChange={setActiveTab}
             conteosTab={conteosTab}
             alertas={alertasVisibles}
+            programaSeleccionado={programaSeleccionado}
           />
         </div>
 
@@ -64,6 +65,7 @@ export function AlertasConsultasPage() {
             resultados={resultadosBusqueda}
             fichaSeleccionada={fichaSeleccionada}
             onSelectFicha={setSelectedId}
+            programaSeleccionado={programaSeleccionado}
           />
         </div>
       </div>

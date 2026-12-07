@@ -43,20 +43,28 @@ export function ResumenEjecutivoPage() {
         onCambiarPrograma={limpiarPrograma}
       />
 
-      <MetricasFilaGrid metricas={metricas} />
+      <MetricasFilaGrid
+        metricas={metricas}
+        programaSeleccionado={programaSeleccionado}
+      />
 
       <div className="grid w-full grid-cols-1 gap-6 lg:grid-cols-2">
         <AvanceInvestigacionesSvg
           etapas={avanceInvestigaciones}
           isAnimated={isAnimated}
+          programaSeleccionado={programaSeleccionado}
         />
         <SituacionAcademicaDonutSvg
           situacion={situacionAcademica}
           isAnimated={isAnimated}
+          programaSeleccionado={programaSeleccionado}
         />
       </div>
 
-      <ProximasDefensasHitos hitos={proximasHitos} />
+      <ProximasDefensasHitos
+        hitos={proximasHitos}
+        programaSeleccionado={programaSeleccionado}
+      />
     </div>
   )
 }

@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router'
 import { useParticipantes } from '../../participantes/hooks/useParticipantes'
 import { filterSeccionesOferta } from '../utils/programacionFilters'
 import {
@@ -27,7 +28,9 @@ export function usePeriodosOfertaView({
     return active?.id ?? sortedPeriodos[0]?.id ?? ''
   })
 
-  const [selectedProgramaId, setSelectedProgramaId] = useState('')
+  const [searchParams, setSearchParams] = useSearchParams()
+  const paramPrograma = searchParams.get('programa')
+
   const [activeTab, setActiveTab] = useState('oferta')
 
   const [searchQuery, setSearchQuery] = useState('')
@@ -47,10 +50,16 @@ export function usePeriodosOfertaView({
 
   const activePeriodoId = selectedPeriodo?.id ?? ''
 
-  const selectedPrograma = useMemo(
-    () => programas.find((p) => p.id === selectedProgramaId) ?? null,
-    [programas, selectedProgramaId],
-  )
+  const selectedPrograma = useMemo(() => {
+    if (!paramPrograma) return null
+    return (
+      programas.find(
+        (p) => p.nombre === paramPrograma || p.id === paramPrograma,
+      ) ?? null
+    )
+  }, [programas, paramPrograma])
+
+  const selectedProgramaId = selectedPrograma?.id ?? ''
 
   const cohortesPeriodoRaw = useMemo(
     () => cohortes.filter((c) => c.periodoId === activePeriodoId),
@@ -158,17 +167,28 @@ export function usePeriodosOfertaView({
 
   const handleSelectPrograma = useCallback(
     (programaId) => {
-      setSelectedProgramaId(programaId)
+      const match = programas.find(
+        (p) => p.id === programaId || p.nombre === programaId,
+      )
+      const next = new URLSearchParams(searchParams)
+      if (match) {
+        next.set('programa', match.nombre)
+      } else {
+        next.delete('programa')
+      }
+      setSearchParams(next, { replace: true })
       setActiveTab('oferta')
       resetFilters()
     },
-    [resetFilters],
+    [programas, searchParams, setSearchParams, resetFilters],
   )
 
   const handleClearPrograma = useCallback(() => {
-    setSelectedProgramaId('')
+    const next = new URLSearchParams(searchParams)
+    next.delete('programa')
+    setSearchParams(next, { replace: true })
     resetFilters()
-  }, [resetFilters])
+  }, [searchParams, setSearchParams, resetFilters])
 
   return {
     sortedPeriodos,

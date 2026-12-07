@@ -1,7 +1,12 @@
 import { ArrowRight } from 'lucide-react'
 import { useNavigate } from 'react-router'
+import { buildRutaConPrograma } from '../../utils/panelControlNavigation'
 
-export function AvanceInvestigacionesSvg({ etapas, isAnimated }) {
+export function AvanceInvestigacionesSvg({
+  etapas,
+  isAnimated,
+  programaSeleccionado,
+}) {
   const navigate = useNavigate()
 
   return (
@@ -27,7 +32,9 @@ export function AvanceInvestigacionesSvg({ etapas, isAnimated }) {
             <button
               key={etapa.id}
               type="button"
-              onClick={() => navigate(etapa.ruta)}
+              onClick={() =>
+                navigate(buildRutaConPrograma(etapa.ruta, programaSeleccionado))
+              }
               className="group flex w-full items-center gap-3 rounded-[var(--radius-md)] px-2.5 py-2.5 text-left transition-colors duration-150 hover:bg-surface-subtle"
             >
               <span className="w-40 shrink-0 text-sm font-medium text-ink sm:w-44">
