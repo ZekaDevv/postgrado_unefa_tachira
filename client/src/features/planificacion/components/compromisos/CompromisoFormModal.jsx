@@ -4,6 +4,7 @@ import { FieldError } from '../../../../components/ui/FieldError'
 import { Input } from '../../../../components/ui/Input'
 import { Label } from '../../../../components/ui/Label'
 import { Modal } from '../../../../components/ui/Modal'
+import { PhotoUploadField } from '../../../../components/ui/PhotoUploadField'
 import { Select } from '../../../../components/ui/Select'
 import { Textarea } from '../../../../components/ui/Textarea'
 import {
@@ -17,11 +18,18 @@ import {
   validateCompromisoForm,
 } from '../../utils/planificacionFormHelpers'
 
-export function CompromisoFormModal({ compromiso, onClose, onSave }) {
+export function CompromisoFormModal({
+  compromiso,
+  defaultPrograma = '',
+  onClose,
+  onSave,
+}) {
   const titleId = useId()
   const isEditing = Boolean(compromiso)
 
-  const [form, setForm] = useState(() => buildCompromisoFormState(compromiso))
+  const [form, setForm] = useState(() =>
+    buildCompromisoFormState(compromiso, defaultPrograma),
+  )
   const [errors, setErrors] = useState({})
 
   const updateField = (key, value) => {
@@ -139,7 +147,7 @@ export function CompromisoFormModal({ compromiso, onClose, onSave }) {
 
             <div>
               <Label htmlFor="comp-responsable" required className="mb-1">
-                Responsable
+                Persona responsable
               </Label>
               <Input
                 id="comp-responsable"
@@ -147,7 +155,7 @@ export function CompromisoFormModal({ compromiso, onClose, onSave }) {
                 value={form.responsable}
                 error={Boolean(errors.responsable)}
                 onChange={(e) => updateField('responsable', e.target.value)}
-                placeholder="Ej. Secretaría del Núcleo"
+                placeholder="Ej. Dra. Carmen Elena Rivas"
               />
               <datalist id="compromisos-responsables-list">
                 {RESPONSABLES_SUGERIDOS.map((resp) => (
@@ -157,6 +165,25 @@ export function CompromisoFormModal({ compromiso, onClose, onSave }) {
               <FieldError message={errors.responsable} />
             </div>
           </div>
+
+          <div>
+            <Label htmlFor="comp-cargo" className="mb-1">
+              Cargo del responsable
+            </Label>
+            <Input
+              id="comp-cargo"
+              value={form.responsableCargo}
+              onChange={(e) => updateField('responsableCargo', e.target.value)}
+              placeholder="Ej. Coordinadora de Doctorado DIE"
+            />
+          </div>
+
+          <PhotoUploadField
+            value={form.responsableFotoUrl}
+            name={form.responsable}
+            onChange={(dataUrl) => updateField('responsableFotoUrl', dataUrl)}
+            label="Fotografía del responsable"
+          />
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>

@@ -7,18 +7,22 @@ import {
   RESPONSABLES_SUGERIDOS,
 } from '../constants/planificacionConstants'
 
-export function buildActividadFormState(actividad) {
+export function buildActividadFormState(actividad, defaultPrograma = '') {
   if (!actividad) {
     const today = getTodayIsoDate()
     return {
       titulo: '',
       categoria: CATEGORIAS_ACTIVIDAD[0],
-      programa: PROGRAMAS_PLANIFICACION[0],
+      programa: PROGRAMAS_PLANIFICACION.includes(defaultPrograma)
+        ? defaultPrograma
+        : PROGRAMAS_PLANIFICACION[0],
       periodo: PERIODOS_PLANIFICACION[0],
       fechaInicio: today,
       fechaFin: today,
       hora: '09:00',
       responsable: RESPONSABLES_SUGERIDOS[0],
+      responsableCargo: '',
+      responsableFotoUrl: '',
       lugar: '',
       estado: 'Programada',
       descripcion: '',
@@ -34,6 +38,8 @@ export function buildActividadFormState(actividad) {
     fechaFin: actividad.fechaFin || actividad.fechaInicio,
     hora: actividad.hora,
     responsable: actividad.responsable,
+    responsableCargo: actividad.responsableCargo ?? '',
+    responsableFotoUrl: actividad.responsableFotoUrl ?? '',
     lugar: actividad.lugar,
     estado: actividad.estado,
     descripcion: actividad.descripcion,
@@ -58,13 +64,17 @@ export function validateActividadForm(form) {
   return errors
 }
 
-export function buildCompromisoFormState(compromiso) {
+export function buildCompromisoFormState(compromiso, defaultPrograma = '') {
   if (!compromiso) {
     return {
       titulo: '',
       origen: ORIGENES_COMPROMISO[0],
-      programa: PROGRAMAS_PLANIFICACION[0],
+      programa: PROGRAMAS_PLANIFICACION.includes(defaultPrograma)
+        ? defaultPrograma
+        : PROGRAMAS_PLANIFICACION[0],
       responsable: RESPONSABLES_SUGERIDOS[0],
+      responsableCargo: '',
+      responsableFotoUrl: '',
       fechaPrevista: getTodayIsoDate(),
       fechaCumplimiento: '',
       estado: 'Pendiente',
@@ -77,6 +87,8 @@ export function buildCompromisoFormState(compromiso) {
     origen: compromiso.origen,
     programa: compromiso.programa,
     responsable: compromiso.responsable,
+    responsableCargo: compromiso.responsableCargo ?? '',
+    responsableFotoUrl: compromiso.responsableFotoUrl ?? '',
     fechaPrevista: compromiso.fechaPrevista,
     fechaCumplimiento: compromiso.fechaCumplimiento ?? '',
     estado: compromiso.estado,
@@ -91,7 +103,7 @@ export function validateCompromisoForm(form) {
     errors.titulo = 'Ingresa el título del compromiso o acuerdo.'
   }
   if (!form.responsable.trim()) {
-    errors.responsable = 'Asigna un responsable.'
+    errors.responsable = 'Asigna una persona responsable.'
   }
   if (!form.fechaPrevista) {
     errors.fechaPrevista = 'Indica la fecha prevista de cumplimiento.'

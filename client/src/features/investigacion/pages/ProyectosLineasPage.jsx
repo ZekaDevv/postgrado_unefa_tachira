@@ -1,5 +1,9 @@
 import { useMemo, useState } from 'react'
 import { Button } from '../../../components/ui/Button'
+import {
+  ProgramScopeBar,
+  ProgramScopeGrid,
+} from '../../../components/ui/ProgramScopeSelector'
 import { CambioTutorModal } from '../components/proyectos/CambioTutorModal'
 import { LineasBancoModal } from '../components/proyectos/LineasBancoModal'
 import { ProyectoFormModal } from '../components/proyectos/ProyectoFormModal'
@@ -9,6 +13,11 @@ import { ProyectosTabla } from '../components/proyectos/ProyectosTabla'
 import { ExpedienteDetalleModal } from '../components/shared/ExpedienteDetalleModal'
 import { ExportarInvestigacionModal } from '../components/shared/ExportarInvestigacionModal'
 import { useInvestigacion } from '../hooks/useInvestigacion'
+import {
+  INVESTIGACION_SCOPE_OPTIONS,
+  buildInvestigacionProgramGroups,
+  useInvestigacionProgramaScope,
+} from '../hooks/useInvestigacionProgramaScope'
 import { useProyectosLineasView } from '../hooks/useProyectosLineasView'
 
 export function ProyectosLineasPage() {
@@ -22,20 +31,26 @@ export function ProyectosLineasPage() {
   } = useInvestigacion()
 
   const {
+    programaSeleccionado,
+    nivelPrograma,
+    seleccionarPrograma,
+    limpiarPrograma,
+  } = useInvestigacionProgramaScope()
+
+  const {
+    countByPrograma,
+    programExpedientes,
     searchQuery,
     setSearchQuery,
-    programaFilter,
-    setProgramaFilter,
     lineaFilter,
     setLineaFilter,
     estadoFilter,
     setEstadoFilter,
     lineasDisponibles,
-    expedientesFase,
     filteredList,
     hasActiveFilters,
     resetFilters,
-  } = useProyectosLineasView(expedientes)
+  } = useProyectosLineasView(expedientes, programaSeleccionado)
 
   const [viewingId, setViewingId] = useState(null)
   const [isFormOpen, setIsFormOpen] = useState(false)
@@ -44,17 +59,29 @@ export function ProyectosLineasPage() {
   const [isLineasOpen, setIsLineasOpen] = useState(false)
   const [isExportOpen, setIsExportOpen] = useState(false)
 
-  const { countsByLinea, totalPorPrograma } = useMemo(() => {
-    const base = programaFilter
-      ? expedientesFase.filter((item) => item.programa === programaFilter)
-      : expedientesFase
+  const programGroups = useMemo(
+    () => buildInvestigacionProgramGroups(countByPrograma, 'proyectos'),
+    [countByPrograma],
+  )
+
+  const countsByLinea = useMemo(() => {
     const counts = {}
-    for (const item of base) {
+    for (const item of programExpedientes) {
       counts[item.lineaInvestigacion] =
         (counts[item.lineaInvestigacion] ?? 0) + 1
     }
-    return { countsByLinea: counts, totalPorPrograma: base.length }
-  }, [expedientesFase, programaFilter])
+    return counts
+  }, [programExpedientes])
+
+  if (!programaSeleccionado) {
+    return (
+      <ProgramScopeGrid
+        title="Proyectos y Líneas"
+        groups={programGroups}
+        onSelect={seleccionarPrograma}
+      />
+    )
+  }
 
   const viewingExpediente = viewingId
     ? (expedientes.find((item) => item.id === viewingId) ?? null)
@@ -119,15 +146,28 @@ export function ProyectosLineasPage() {
         </div>
       </div>
 
+      <ProgramScopeBar
+        badgeLabel={nivelPrograma}
+        selectedValue={programaSeleccionado}
+        selectedLabel={programaSeleccionado}
+        options={INVESTIGACION_SCOPE_OPTIONS}
+        onSelect={(prog) => {
+          seleccionarPrograma(prog)
+          resetFilters()
+        }}
+        onClear={() => {
+          limpiarPrograma()
+          resetFilters()
+        }}
+      />
+
       <ProyectosFiltros
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
-        programaFilter={programaFilter}
-        onProgramaChange={setProgramaFilter}
         estadoFilter={estadoFilter}
         onEstadoChange={setEstadoFilter}
         filteredCount={filteredList.length}
-        totalCount={expedientesFase.length}
+        totalCount={programExpedientes.length}
         hasActiveFilters={hasActiveFilters}
         onResetFilters={resetFilters}
       />
@@ -136,7 +176,7 @@ export function ProyectosLineasPage() {
         <ProyectosLineasSidebar
           lineas={lineasDisponibles}
           countsByLinea={countsByLinea}
-          totalCount={totalPorPrograma}
+          totalCount={programExpedientes.length}
           selectedLinea={lineaFilter}
           onSelectLinea={setLineaFilter}
           onOpenCatalogo={() => setIsLineasOpen(true)}
@@ -175,8 +215,9 @@ export function ProyectosLineasPage() {
 
       {isFormOpen && (
         <ProyectoFormModal
-          key={editingId ?? 'nuevo-proyecto'}
+          key={editingId ?? `nuevo-proyecto-${programaSeleccionado}`}
           expediente={editingExpediente}
+          defaultPrograma={programaSeleccionado}
           onClose={handleCloseForm}
           onSave={handleSaveForm}
         />

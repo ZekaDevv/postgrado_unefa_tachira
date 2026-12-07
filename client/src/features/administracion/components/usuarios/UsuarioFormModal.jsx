@@ -4,6 +4,7 @@ import { FieldError } from '../../../../components/ui/FieldError'
 import { Input } from '../../../../components/ui/Input'
 import { Label } from '../../../../components/ui/Label'
 import { Modal } from '../../../../components/ui/Modal'
+import { PhotoUploadField } from '../../../../components/ui/PhotoUploadField'
 import { Select } from '../../../../components/ui/Select'
 import { ROLES_SISTEMA } from '../../constants/administracionConstants'
 import {
@@ -80,6 +81,13 @@ export function UsuarioFormModal({
 
       <form onSubmit={handleSubmit} noValidate className="flex min-h-0 flex-1 flex-col">
         <Modal.Body className="space-y-4">
+          <PhotoUploadField
+            value={form.fotoUrl}
+            name={`${form.nombres} ${form.apellidos}`.trim()}
+            onChange={(dataUrl) => handleChange('fotoUrl', dataUrl)}
+            label="Fotografía del usuario"
+          />
+
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <Label htmlFor="usr-nombres" required>

@@ -4,20 +4,14 @@ import { matchesSearchQuery } from '../../../utils/search'
 import {
   FASES_INVESTIGACION,
   LINEAS_INVESTIGACION_POR_PROGRAMA,
-  PROGRAMAS_INVESTIGACION,
 } from '../constants/investigacionConstants'
 import { filterExpedientesPorFase } from '../utils/investigacionSelectors'
 
 export const ESTADOS_FASE_PROYECTOS =
   FASES_INVESTIGACION.find((f) => f.id === 'proyectos')?.estados ?? []
 
-const TODAS_LAS_LINEAS = PROGRAMAS_INVESTIGACION.flatMap(
-  (p) => p.lineasInvestigacion,
-)
-
-export function useProyectosLineasView(expedientes) {
+export function useProyectosLineasView(expedientes, programaSeleccionado) {
   const [searchQuery, setSearchQuery] = useState('')
-  const [programaFilter, setProgramaFilter] = useState('')
   const [lineaFilter, setLineaFilter] = useState('')
   const [estadoFilter, setEstadoFilter] = useState('')
 
@@ -26,24 +20,30 @@ export function useProyectosLineasView(expedientes) {
     [expedientes],
   )
 
-  const lineasDisponibles = useMemo(() => {
-    if (!programaFilter) return TODAS_LAS_LINEAS
-    return LINEAS_INVESTIGACION_POR_PROGRAMA[programaFilter] ?? []
-  }, [programaFilter])
+  const countByPrograma = useMemo(() => {
+    const map = new Map()
+    for (const item of expedientesFase) {
+      map.set(item.programa, (map.get(item.programa) ?? 0) + 1)
+    }
+    return map
+  }, [expedientesFase])
 
-  const handleProgramaChange = useCallback((nextPrograma) => {
-    setProgramaFilter(nextPrograma)
-    if (!nextPrograma) return
-    const validas = LINEAS_INVESTIGACION_POR_PROGRAMA[nextPrograma] ?? []
-    setLineaFilter((prev) => (validas.includes(prev) ? prev : ''))
-  }, [])
+  const programExpedientes = useMemo(() => {
+    if (!programaSeleccionado) return []
+    return expedientesFase.filter((item) => item.programa === programaSeleccionado)
+  }, [expedientesFase, programaSeleccionado])
+
+  const lineasDisponibles = useMemo(() => {
+    if (!programaSeleccionado) return []
+    return LINEAS_INVESTIGACION_POR_PROGRAMA[programaSeleccionado] ?? []
+  }, [programaSeleccionado])
 
   const summary = useMemo(() => {
     let enComite = 0
     let enDesarrollo = 0
     let consignados = 0
 
-    for (const item of expedientesFase) {
+    for (const item of programExpedientes) {
       if (item.estado === 'Propuesta en Comité') enComite += 1
       if (
         item.estado === 'Tema Aprobado' ||
@@ -55,16 +55,15 @@ export function useProyectosLineasView(expedientes) {
     }
 
     return {
-      total: expedientesFase.length,
+      total: programExpedientes.length,
       enComite,
       enDesarrollo,
       consignados,
     }
-  }, [expedientesFase])
+  }, [programExpedientes])
 
   const filteredList = useMemo(() => {
-    return expedientesFase.filter((item) => {
-      if (programaFilter && item.programa !== programaFilter) return false
+    return programExpedientes.filter((item) => {
       if (lineaFilter && item.lineaInvestigacion !== lineaFilter) return false
       if (estadoFilter && item.estado !== estadoFilter) return false
 
@@ -76,31 +75,29 @@ export function useProyectosLineasView(expedientes) {
         getNombreCompleto(item.tutor),
       ])
     })
-  }, [expedientesFase, searchQuery, programaFilter, lineaFilter, estadoFilter])
+  }, [programExpedientes, searchQuery, lineaFilter, estadoFilter])
 
   const hasActiveFilters = Boolean(
-    searchQuery.trim() || programaFilter || lineaFilter || estadoFilter,
+    searchQuery.trim() || lineaFilter || estadoFilter,
   )
 
   const resetFilters = useCallback(() => {
     setSearchQuery('')
-    setProgramaFilter('')
     setLineaFilter('')
     setEstadoFilter('')
   }, [])
 
   return {
+    countByPrograma,
+    programExpedientes,
     searchQuery,
     setSearchQuery,
-    programaFilter,
-    setProgramaFilter: handleProgramaChange,
     lineaFilter,
     setLineaFilter,
     estadoFilter,
     setEstadoFilter,
     lineasDisponibles,
     summary,
-    expedientesFase,
     filteredList,
     hasActiveFilters,
     resetFilters,

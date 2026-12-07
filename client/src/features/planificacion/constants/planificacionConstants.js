@@ -42,15 +42,14 @@ export const ESTADOS_COMPROMISO = [
 ]
 
 export const RESPONSABLES_SUGERIDOS = [
-  'Jefatura de Postgrado',
-  'Coordinación Doctorado en Innovaciones Educativas',
-  'Coordinación Doctorado en Ciencias Gerenciales',
-  'Coordinación Maestría en Ciencias Jurídicas',
-  'Coordinación Maestría en Gerencia de RRHH',
-  'Coordinación Maestría en Gerencia Ambiental',
-  'Comité Académico de Programa',
-  'Secretaría del Núcleo',
-  'Unidad de Gestión Educativa',
+  'Dra. Marisol Castellanos',
+  'Dr. Jorge Luis Rodríguez',
+  'Lic. Patricia Carolina Guerrero',
+  'Dra. Carmen Elena Rivas',
+  'Dr. Luis Alberto Mendoza',
+  'MSc. Rafael Antonio Duarte',
+  'Dra. Beatriz Helena Zambrano',
+  'MSc. Carlos Eduardo Chacón',
 ]
 
 export const DIAS_SEMANA_CORTO = [

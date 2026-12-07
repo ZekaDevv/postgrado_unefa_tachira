@@ -21,6 +21,7 @@ import { ProyectoDatosBasicosFields } from './ProyectoDatosBasicosFields'
 export function ProyectoFormModal({
   expediente = null,
   temaBanco = null,
+  defaultPrograma = '',
   onClose,
   onSave,
 }) {
@@ -29,7 +30,7 @@ export function ProyectoFormModal({
   const { personal } = usePersonalAcademico()
 
   const [form, setForm] = useState(() =>
-    buildInitialExpedienteForm(expediente, temaBanco),
+    buildInitialExpedienteForm(expediente, temaBanco, defaultPrograma),
   )
   const [errors, setErrors] = useState({})
 

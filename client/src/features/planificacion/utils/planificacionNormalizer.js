@@ -36,6 +36,8 @@ export function normalizeActividad(record) {
     fechaFin,
     hora: String(record.hora ?? '').trim(),
     responsable: String(record.responsable ?? '').trim(),
+    responsableCargo: String(record.responsableCargo ?? '').trim(),
+    responsableFotoUrl: String(record.responsableFotoUrl ?? '').trim(),
     lugar: String(record.lugar ?? '').trim(),
     estado: ESTADOS_ACTIVIDAD.includes(record.estado)
       ? record.estado
@@ -56,6 +58,8 @@ export function normalizeCompromiso(record) {
       ? record.programa
       : PROGRAMAS_PLANIFICACION[0],
     responsable: String(record.responsable ?? '').trim(),
+    responsableCargo: String(record.responsableCargo ?? '').trim(),
+    responsableFotoUrl: String(record.responsableFotoUrl ?? '').trim(),
     fechaPrevista: String(record.fechaPrevista ?? '').trim(),
     fechaCumplimiento: record.fechaCumplimiento
       ? String(record.fechaCumplimiento).trim()

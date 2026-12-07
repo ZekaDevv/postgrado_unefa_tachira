@@ -1,6 +1,7 @@
 import { Pencil, Power, RotateCcw } from 'lucide-react'
 import { Button } from '../../../../components/ui/Button'
 import { Card } from '../../../../components/ui/Card'
+import { PersonAvatar } from '../../../../components/ui/PersonAvatar'
 import { formatShortDate } from '../../utils/administracionNormalizer'
 import {
   EstadoActivoBadge,
@@ -76,14 +77,23 @@ export function ProgramasTable({
                 </td>
 
                 <td className="px-4 py-3.5 align-top">
-                  <p className="font-medium text-ink">
-                    {programa.coordinador || 'Por designar'}
-                  </p>
-                  <p className="mt-0.5 text-xs text-ink-muted tabular-nums">
-                    {programa.vigenciaInicio || programa.vigenciaFin
-                      ? `${formatShortDate(programa.vigenciaInicio)} — ${formatShortDate(programa.vigenciaFin)}`
-                      : 'Vigencia sin definir'}
-                  </p>
+                  <div className="flex items-start gap-2.5">
+                    <PersonAvatar
+                      src={programa.coordinadorFotoUrl}
+                      name={programa.coordinador || 'CO'}
+                      size="sm"
+                    />
+                    <div className="min-w-0">
+                      <p className="font-medium text-ink">
+                        {programa.coordinador || 'Por designar'}
+                      </p>
+                      <p className="mt-0.5 text-xs text-ink-muted tabular-nums">
+                        {programa.vigenciaInicio || programa.vigenciaFin
+                          ? `${formatShortDate(programa.vigenciaInicio)} — ${formatShortDate(programa.vigenciaFin)}`
+                          : 'Vigencia sin definir'}
+                      </p>
+                    </div>
+                  </div>
                 </td>
 
                 <td className="px-4 py-3.5 align-top">

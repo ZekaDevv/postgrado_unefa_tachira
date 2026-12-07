@@ -144,10 +144,9 @@ export function getEvaluadoresActivosJurado(expediente) {
   return lista
 }
 
-export function useDefensasVeredictosView(expedientes) {
+export function useDefensasVeredictosView(expedientes, programaSeleccionado) {
   const [activeTab, setActiveTab] = useState('todos')
   const [searchQuery, setSearchQuery] = useState('')
-  const [programaFilter, setProgramaFilter] = useState('')
   const [estadoFilter, setEstadoFilter] = useState('')
 
   const expedientesFase = useMemo(
@@ -155,24 +154,36 @@ export function useDefensasVeredictosView(expedientes) {
     [expedientes],
   )
 
+  const countByPrograma = useMemo(() => {
+    const map = new Map()
+    for (const item of expedientesFase) {
+      map.set(item.programa, (map.get(item.programa) ?? 0) + 1)
+    }
+    return map
+  }, [expedientesFase])
+
+  const programExpedientes = useMemo(() => {
+    if (!programaSeleccionado) return []
+    return expedientesFase.filter((item) => item.programa === programaSeleccionado)
+  }, [expedientesFase, programaSeleccionado])
+
   const tabCounts = useMemo(() => {
-    const counts = { todos: expedientesFase.length }
+    const counts = { todos: programExpedientes.length }
     for (const tab of TABS_DEFENSAS) {
       if (!tab.estados) continue
-      counts[tab.id] = expedientesFase.filter((item) =>
+      counts[tab.id] = programExpedientes.filter((item) =>
         tab.estados.includes(item.estado),
       ).length
     }
     return counts
-  }, [expedientesFase])
+  }, [programExpedientes])
 
   const filteredList = useMemo(() => {
     const tabConfig = TABS_DEFENSAS.find((t) => t.id === activeTab)
-    return expedientesFase.filter((item) => {
+    return programExpedientes.filter((item) => {
       if (tabConfig?.estados && !tabConfig.estados.includes(item.estado)) {
         return false
       }
-      if (programaFilter && item.programa !== programaFilter) return false
       if (estadoFilter && item.estado !== estadoFilter) return false
 
       return matchesSearchQuery(searchQuery, item.participante, [
@@ -182,25 +193,21 @@ export function useDefensasVeredictosView(expedientes) {
         getNombreCompleto(item.tutor),
       ])
     })
-  }, [expedientesFase, activeTab, programaFilter, estadoFilter, searchQuery])
+  }, [programExpedientes, activeTab, estadoFilter, searchQuery])
 
-  const hasActiveFilters = Boolean(
-    searchQuery.trim() || programaFilter || estadoFilter,
-  )
+  const hasActiveFilters = Boolean(searchQuery.trim() || estadoFilter)
 
   const resetFilters = useCallback(() => {
     setSearchQuery('')
-    setProgramaFilter('')
     setEstadoFilter('')
   }, [])
 
   return {
+    countByPrograma,
     activeTab,
     setActiveTab,
     searchQuery,
     setSearchQuery,
-    programaFilter,
-    setProgramaFilter,
     estadoFilter,
     setEstadoFilter,
     tabCounts,

@@ -27,6 +27,7 @@ export function buildTrayectoriaFormState(participante) {
   if (!participante) return null
   const t = participante.trayectoria
   return {
+    fotoUrl: participante.fotoUrl ?? '',
     condicionAcademica: participante.condicionAcademica,
     periodoActual: participante.periodoActual ?? PERIODOS_ACADEMICOS[0],
     terminoActual: participante.terminoActual ?? 1,
@@ -131,6 +132,7 @@ export function validateTrayectoriaForm(form, programaCfg) {
 
 export function buildTrayectoriaSavePayload(form, participante) {
   return {
+    fotoUrl: String(form.fotoUrl ?? '').trim(),
     condicionAcademica: form.condicionAcademica,
     periodoActual:
       form.condicionAcademica === 'Retirado' ||

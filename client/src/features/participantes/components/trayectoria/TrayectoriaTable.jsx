@@ -1,5 +1,7 @@
-import { AlertTriangle, Eye, Pencil, RotateCcw } from 'lucide-react'
+import { AlertTriangle, ArrowUpRight, Eye, Pencil, RotateCcw } from 'lucide-react'
+import { useNavigate } from 'react-router'
 import { Button } from '../../../../components/ui/Button'
+import { PersonAvatar } from '../../../../components/ui/PersonAvatar'
 import { ProgressBar } from '../../../../components/ui/ProgressBar'
 import { cn } from '../../../../utils/cn'
 import { REGLAS_NORMATIVAS } from '../../constants/participantesConstants'
@@ -28,6 +30,14 @@ export function TrayectoriaTable({
   onView,
   onEdit,
 }) {
+  const navigate = useNavigate()
+
+  const handleOpenPanelAlertas = (programa) => {
+    navigate(
+      `/panel-control/alertas-consultas?programa=${encodeURIComponent(programa)}`,
+    )
+  }
+
   return (
     <section
       aria-label="Listado de trayectoria académica"
@@ -89,11 +99,20 @@ export function TrayectoriaTable({
                     className="transition-colors duration-150 hover:bg-surface-subtle/60"
                   >
                     <td className="px-4 py-3 align-top">
-                      <p className="font-medium text-ink">{displayName}</p>
-                      <div className="mt-0.5 flex flex-wrap items-center gap-1.5 font-mono text-xs text-ink-muted tabular-nums">
-                        <span>{item.cedula}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{item.expediente}</span>
+                      <div className="flex items-start gap-2.5">
+                        <PersonAvatar
+                          src={item.fotoUrl}
+                          name={`${item.nombres} ${item.apellidos}`}
+                          size="sm"
+                        />
+                        <div className="min-w-0">
+                          <p className="font-medium text-ink">{displayName}</p>
+                          <div className="mt-0.5 flex flex-wrap items-center gap-1.5 font-mono text-xs text-ink-muted tabular-nums">
+                            <span>{item.cedula}</span>
+                            <span aria-hidden="true">·</span>
+                            <span>{item.expediente}</span>
+                          </div>
+                        </div>
                       </div>
                     </td>
 
@@ -171,11 +190,12 @@ export function TrayectoriaTable({
                       <div className="flex flex-col items-start gap-1.5">
                         <CondicionBadge condicion={item.condicionAcademica} />
                         {item._alertas.length > 0 && (
-                          <span
-                            title={item._alertas
-                              .map((a) => a.mensaje)
-                              .join(' · ')}
-                            className="inline-flex items-center gap-1 text-[11px] font-medium text-warning tabular-nums"
+                          <button
+                            type="button"
+                            onClick={() => handleOpenPanelAlertas(item.programa)}
+                            title="Ver alertas de este programa en el Panel de Control"
+                            aria-label={`Ver ${item._alertas.length} ${item._alertas.length === 1 ? 'alerta' : 'alertas'} de ${displayName} en Panel de Control`}
+                            className="inline-flex cursor-pointer items-center gap-1 rounded-[var(--radius-sm)] border border-warning-border bg-warning-bg px-2 py-0.5 text-[11px] font-semibold text-warning tabular-nums transition-colors hover:border-warning"
                           >
                             <AlertTriangle
                               size={12}
@@ -188,7 +208,12 @@ export function TrayectoriaTable({
                                 ? 'alerta'
                                 : 'alertas'}
                             </span>
-                          </span>
+                            <ArrowUpRight
+                              size={12}
+                              strokeWidth={1.75}
+                              aria-hidden="true"
+                            />
+                          </button>
                         )}
                       </div>
                     </td>

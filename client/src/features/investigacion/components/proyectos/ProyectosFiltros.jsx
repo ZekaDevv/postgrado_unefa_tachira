@@ -1,13 +1,10 @@
 import { SearchInput } from '../../../../components/ui/SearchInput'
 import { Select } from '../../../../components/ui/Select'
-import { NOMBRES_PROGRAMAS_INVESTIGACION } from '../../constants/investigacionConstants'
 import { ESTADOS_FASE_PROYECTOS } from '../../hooks/useProyectosLineasView'
 
 export function ProyectosFiltros({
   searchQuery,
   onSearchChange,
-  programaFilter,
-  onProgramaChange,
   estadoFilter,
   onEstadoChange,
   filteredCount,
@@ -21,7 +18,7 @@ export function ProyectosFiltros({
       className="rounded-[var(--radius-lg)] border border-edge bg-surface p-4"
     >
       <div className="grid grid-cols-1 gap-3 md:grid-cols-12 md:items-end">
-        <div className="md:col-span-5">
+        <div className="md:col-span-8">
           <label
             htmlFor="inv-proy-search"
             className="mb-1.5 block text-xs font-semibold tracking-wider text-ink-muted uppercase"
@@ -38,27 +35,6 @@ export function ProyectosFiltros({
         </div>
 
         <div className="md:col-span-4">
-          <label
-            htmlFor="inv-proy-programa"
-            className="mb-1.5 block text-xs font-semibold tracking-wider text-ink-muted uppercase"
-          >
-            Programa académico
-          </label>
-          <Select
-            id="inv-proy-programa"
-            value={programaFilter}
-            onChange={(e) => onProgramaChange(e.target.value)}
-          >
-            <option value="">Todos los programas académicos</option>
-            {NOMBRES_PROGRAMAS_INVESTIGACION.map((prog) => (
-              <option key={prog} value={prog}>
-                {prog}
-              </option>
-            ))}
-          </Select>
-        </div>
-
-        <div className="md:col-span-3">
           <label
             htmlFor="inv-proy-estado"
             className="mb-1.5 block text-xs font-semibold tracking-wider text-ink-muted uppercase"
@@ -82,8 +58,10 @@ export function ProyectosFiltros({
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-edge pt-2.5 text-xs text-ink-secondary">
         <span className="tabular-nums">
-          Mostrando <strong className="font-semibold text-ink">{filteredCount}</strong> de{' '}
-          <strong className="font-semibold text-ink">{totalCount}</strong> proyectos
+          Mostrando{' '}
+          <strong className="font-semibold text-ink">{filteredCount}</strong> de{' '}
+          <strong className="font-semibold text-ink">{totalCount}</strong>{' '}
+          proyectos del programa
         </span>
 
         {hasActiveFilters && (

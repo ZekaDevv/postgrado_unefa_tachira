@@ -4,6 +4,7 @@ import { FieldError } from '../../../../components/ui/FieldError'
 import { Input } from '../../../../components/ui/Input'
 import { Label } from '../../../../components/ui/Label'
 import { Modal } from '../../../../components/ui/Modal'
+import { PhotoUploadField } from '../../../../components/ui/PhotoUploadField'
 import { Select } from '../../../../components/ui/Select'
 import { Textarea } from '../../../../components/ui/Textarea'
 import {
@@ -18,11 +19,18 @@ import {
   validateActividadForm,
 } from '../../utils/planificacionFormHelpers'
 
-export function ActividadFormModal({ actividad, onClose, onSave }) {
+export function ActividadFormModal({
+  actividad,
+  defaultPrograma = '',
+  onClose,
+  onSave,
+}) {
   const titleId = useId()
   const isEditing = Boolean(actividad)
 
-  const [form, setForm] = useState(() => buildActividadFormState(actividad))
+  const [form, setForm] = useState(() =>
+    buildActividadFormState(actividad, defaultPrograma),
+  )
   const [errors, setErrors] = useState({})
 
   const updateField = (key, value) => {
@@ -163,7 +171,7 @@ export function ActividadFormModal({ actividad, onClose, onSave }) {
 
             <div>
               <Label htmlFor="act-responsable" required className="mb-1">
-                Responsable
+                Persona responsable
               </Label>
               <Input
                 id="act-responsable"
@@ -171,7 +179,7 @@ export function ActividadFormModal({ actividad, onClose, onSave }) {
                 value={form.responsable}
                 error={Boolean(errors.responsable)}
                 onChange={(e) => updateField('responsable', e.target.value)}
-                placeholder="Ej. Jefatura de Postgrado"
+                placeholder="Ej. Dra. Marisol Castellanos"
               />
               <datalist id="planificacion-responsables-list">
                 {RESPONSABLES_SUGERIDOS.map((resp) => (
@@ -181,6 +189,41 @@ export function ActividadFormModal({ actividad, onClose, onSave }) {
               <FieldError message={errors.responsable} />
             </div>
           </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <Label htmlFor="act-cargo" className="mb-1">
+                Cargo del responsable
+              </Label>
+              <Input
+                id="act-cargo"
+                value={form.responsableCargo}
+                onChange={(e) =>
+                  updateField('responsableCargo', e.target.value)
+                }
+                placeholder="Ej. Jefe del Área de Postgrado"
+              />
+            </div>
+
+            <div>
+              <Label htmlFor="act-lugar" className="mb-1">
+                Lugar
+              </Label>
+              <Input
+                id="act-lugar"
+                value={form.lugar}
+                onChange={(e) => updateField('lugar', e.target.value)}
+                placeholder="Ej. Sala de Postgrado — Piso 2"
+              />
+            </div>
+          </div>
+
+          <PhotoUploadField
+            value={form.responsableFotoUrl}
+            name={form.responsable}
+            onChange={(dataUrl) => updateField('responsableFotoUrl', dataUrl)}
+            label="Fotografía del responsable"
+          />
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div>
@@ -225,18 +268,6 @@ export function ActividadFormModal({ actividad, onClose, onSave }) {
                 className="tabular-nums"
               />
             </div>
-          </div>
-
-          <div>
-            <Label htmlFor="act-lugar" className="mb-1">
-              Lugar
-            </Label>
-            <Input
-              id="act-lugar"
-              value={form.lugar}
-              onChange={(e) => updateField('lugar', e.target.value)}
-              placeholder="Ej. Sala de Postgrado — Piso 2"
-            />
           </div>
 
           <div>

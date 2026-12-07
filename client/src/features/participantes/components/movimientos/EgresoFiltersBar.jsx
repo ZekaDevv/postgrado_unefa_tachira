@@ -1,16 +1,11 @@
 import { RotateCcw } from 'lucide-react'
 import { SearchInput } from '../../../../components/ui/SearchInput'
 import { Select } from '../../../../components/ui/Select'
-import {
-  MODALIDADES_GRADO,
-  NOMBRES_PROGRAMAS,
-} from '../../constants/participantesConstants'
+import { MODALIDADES_GRADO } from '../../constants/participantesConstants'
 
 export function EgresoFiltersBar({
   searchQuery,
   onSearchChange,
-  programaFilter,
-  onProgramaChange,
   modalidadFilter,
   onModalidadChange,
   mostrarTodosCursantes,
@@ -25,7 +20,7 @@ export function EgresoFiltersBar({
       className="rounded-[var(--radius-lg)] border border-edge bg-surface p-3.5 shadow-xs"
     >
       <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
-        <div className="md:col-span-5">
+        <div className="md:col-span-8">
           <label
             htmlFor="egr-search"
             className="mb-1 block text-xs font-semibold tracking-wider text-ink-secondary uppercase"
@@ -42,27 +37,6 @@ export function EgresoFiltersBar({
         </div>
 
         <div className="md:col-span-4">
-          <label
-            htmlFor="egr-filter-programa"
-            className="mb-1 block text-xs font-semibold tracking-wider text-ink-secondary uppercase"
-          >
-            Programa de Postgrado
-          </label>
-          <Select
-            id="egr-filter-programa"
-            value={programaFilter}
-            onChange={(e) => onProgramaChange(e.target.value)}
-          >
-            <option value="">Todos los programas</option>
-            {NOMBRES_PROGRAMAS.map((p) => (
-              <option key={p} value={p}>
-                {p}
-              </option>
-            ))}
-          </Select>
-        </div>
-
-        <div className="md:col-span-3">
           <label
             htmlFor="egr-filter-modalidad"
             className="mb-1 block text-xs font-semibold tracking-wider text-ink-secondary uppercase"
@@ -89,7 +63,7 @@ export function EgresoFiltersBar({
         <div className="flex flex-wrap items-center gap-4">
           <span className="tabular-nums">
             Mostrando <strong className="text-ink">{filteredCount}</strong>{' '}
-            registros
+            registros del programa
           </span>
 
           <label className="inline-flex cursor-pointer items-center gap-2 text-ink-secondary">

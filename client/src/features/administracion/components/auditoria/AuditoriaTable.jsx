@@ -1,6 +1,7 @@
 import { Eye, RotateCcw } from 'lucide-react'
 import { Button } from '../../../../components/ui/Button'
 import { Card } from '../../../../components/ui/Card'
+import { PersonAvatar } from '../../../../components/ui/PersonAvatar'
 import { ROL_LABELS } from '../../constants/administracionConstants'
 import {
   AccionAuditoriaBadge,
@@ -9,6 +10,7 @@ import {
 
 export function AuditoriaTable({
   items,
+  userPhotoMap = new Map(),
   hasActiveFilters,
   onResetFilters,
   onView,
@@ -60,12 +62,24 @@ export function AuditoriaTable({
                 </td>
 
                 <td className="px-4 py-3.5 align-top">
-                  <p className="font-mono text-xs font-semibold text-ink">
-                    @{evento.usuario}
-                  </p>
-                  <p className="mt-0.5 text-xs text-ink-muted">
-                    {ROL_LABELS[evento.rol] ?? evento.rol}
-                  </p>
+                  <div className="flex items-start gap-2.5">
+                    <PersonAvatar
+                      src={userPhotoMap.get(evento.usuario)?.fotoUrl}
+                      name={
+                        userPhotoMap.get(evento.usuario)?.nombre ||
+                        evento.usuario
+                      }
+                      size="xs"
+                    />
+                    <div className="min-w-0">
+                      <p className="font-mono text-xs font-semibold text-ink">
+                        @{evento.usuario}
+                      </p>
+                      <p className="mt-0.5 text-xs text-ink-muted">
+                        {ROL_LABELS[evento.rol] ?? evento.rol}
+                      </p>
+                    </div>
+                  </div>
                 </td>
 
                 <td className="px-4 py-3.5 align-top">

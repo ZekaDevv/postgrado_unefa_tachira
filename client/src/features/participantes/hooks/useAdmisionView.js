@@ -19,15 +19,24 @@ export function isEnProcesoAdmision(estado) {
   )
 }
 
-export function useAdmisionView(participantes) {
+export function useAdmisionView(participantes, programaSeleccionado) {
   const [searchQuery, setSearchQuery] = useState('')
-  const [programaFilter, setProgramaFilter] = useState('')
   const [estadoFilter, setEstadoFilter] = useState('')
   const [origenFilter, setOrigenFilter] = useState('')
   const [onlyEnProceso, setOnlyEnProceso] = useState(false)
 
-  const enrichedList = useMemo(() => {
+  const countByPrograma = useMemo(() => {
+    const map = new Map()
+    for (const item of participantes) {
+      map.set(item.programa, (map.get(item.programa) ?? 0) + 1)
+    }
+    return map
+  }, [participantes])
+
+  const programList = useMemo(() => {
+    if (!programaSeleccionado) return []
     return participantes
+      .filter((item) => item.programa === programaSeleccionado)
       .map((item) => ({
         ...item,
         _recaudos: getRecaudosAdmisionResumen(item),
@@ -40,20 +49,20 @@ export function useAdmisionView(participantes) {
           String(a.fechaPreinscripcion ?? ''),
         )
       })
-  }, [participantes])
+  }, [participantes, programaSeleccionado])
 
   const summary = useMemo(() => {
-    const total = enrichedList.length
-    const enProceso = enrichedList.filter((item) =>
+    const total = programList.length
+    const enProceso = programList.filter((item) =>
       isEnProcesoAdmision(item.admision.estado),
     )
-    const entrevistas = enrichedList.filter(
+    const entrevistas = programList.filter(
       (item) => item.admision.estado === 'Entrevista Programada',
     ).length
     const recaudosPendientes = enProceso.filter(
       (item) => !item._recaudos.isComplete,
     ).length
-    const admitidos = enrichedList.filter(
+    const admitidos = programList.filter(
       (item) => item.admision.estado === 'Admitido',
     ).length
 
@@ -64,14 +73,13 @@ export function useAdmisionView(participantes) {
       recaudosPendientes,
       admitidos,
     }
-  }, [enrichedList])
+  }, [programList])
 
   const filteredList = useMemo(() => {
-    return enrichedList.filter((item) => {
+    return programList.filter((item) => {
       if (onlyEnProceso && !isEnProcesoAdmision(item.admision.estado)) {
         return false
       }
-      if (programaFilter && item.programa !== programaFilter) return false
       if (estadoFilter && item.admision.estado !== estadoFilter) return false
       if (origenFilter && item.origenTitulo !== origenFilter) return false
 
@@ -81,36 +89,24 @@ export function useAdmisionView(participantes) {
         item.tituloPregrado,
       ])
     })
-  }, [
-    enrichedList,
-    onlyEnProceso,
-    programaFilter,
-    estadoFilter,
-    origenFilter,
-    searchQuery,
-  ])
+  }, [programList, onlyEnProceso, estadoFilter, origenFilter, searchQuery])
 
   const hasActiveFilters = Boolean(
-    searchQuery.trim() ||
-      programaFilter ||
-      estadoFilter ||
-      origenFilter ||
-      onlyEnProceso,
+    searchQuery.trim() || estadoFilter || origenFilter || onlyEnProceso,
   )
 
   const resetFilters = useCallback(() => {
     setSearchQuery('')
-    setProgramaFilter('')
     setEstadoFilter('')
     setOrigenFilter('')
     setOnlyEnProceso(false)
   }, [])
 
   return {
+    countByPrograma,
+    programTotalCount: programList.length,
     searchQuery,
     setSearchQuery,
-    programaFilter,
-    setProgramaFilter,
     estadoFilter,
     setEstadoFilter,
     origenFilter,

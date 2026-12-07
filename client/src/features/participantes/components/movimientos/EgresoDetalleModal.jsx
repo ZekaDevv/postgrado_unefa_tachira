@@ -4,6 +4,7 @@ import { Button } from '../../../../components/ui/Button'
 import { Input } from '../../../../components/ui/Input'
 import { Label } from '../../../../components/ui/Label'
 import { Modal } from '../../../../components/ui/Modal'
+import { PersonAvatar } from '../../../../components/ui/PersonAvatar'
 import { ProgressBar } from '../../../../components/ui/ProgressBar'
 import { Select } from '../../../../components/ui/Select'
 import {
@@ -56,35 +57,36 @@ export function EgresoDetalleModal({
       initialFocusRef={closeButtonRef}
       size="2xl"
     >
-      <Modal.Header className="py-4.5">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
-            <span className="font-mono font-medium text-ink tabular-nums">
-              {participante.expediente}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span className="font-mono text-ink-secondary tabular-nums">
-              {participante.cedula}
-            </span>
-            <span aria-hidden="true">·</span>
-            <CondicionBadge condicion={participante.condicionAcademica} />
+      <Modal.Header className="items-start py-5">
+        <div className="flex min-w-0 items-start gap-4">
+          <PersonAvatar
+            src={participante.fotoUrl}
+            name={`${participante.nombres} ${participante.apellidos}`}
+            variant="carnet"
+            size="lg"
+          />
+          <div className="min-w-0 space-y-1.5">
+            <h2
+              id={titleId}
+              className="font-serif text-xl font-semibold tracking-tight text-ink"
+            >
+              {getApellidosYNombres(participante)}
+            </h2>
+            <p className="font-mono text-xs text-ink tabular-nums">
+              {participante.cedula} · {participante.expediente}
+            </p>
+            <p className="text-sm font-medium text-ink">
+              {participante.programa} · Cohorte {participante.cohorte} ·{' '}
+              <span className="tabular-nums">
+                {participante.trayectoria.unidadesCreditoAprobadas}/
+                {programaCfg.ucMinimas} UC · Índice{' '}
+                {participante.trayectoria.indiceAcademico.toFixed(2)}
+              </span>
+            </p>
+            <div className="pt-0.5">
+              <CondicionBadge condicion={participante.condicionAcademica} />
+            </div>
           </div>
-
-          <h2
-            id={titleId}
-            className="mt-1.5 font-serif text-xl font-semibold tracking-tight text-ink"
-          >
-            Requisitos de Grado — {getApellidosYNombres(participante)}
-          </h2>
-
-          <p className="mt-0.5 text-xs text-ink-secondary">
-            {participante.programa} · Cohorte {participante.cohorte} ·{' '}
-            <span className="tabular-nums">
-              {participante.trayectoria.unidadesCreditoAprobadas}/
-              {programaCfg.ucMinimas} UC · Índice{' '}
-              {participante.trayectoria.indiceAcademico.toFixed(2)}
-            </span>
-          </p>
         </div>
 
         <Modal.CloseButton

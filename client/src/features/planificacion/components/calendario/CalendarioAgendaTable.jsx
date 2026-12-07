@@ -1,5 +1,6 @@
 import { Eye, MapPin, Pencil, RotateCcw } from 'lucide-react'
 import { Button } from '../../../../components/ui/Button'
+import { PersonAvatar } from '../../../../components/ui/PersonAvatar'
 import {
   CategoriaActividadBadge,
   EstadoActividadBadge,
@@ -103,15 +104,33 @@ export function CalendarioAgendaTable({
                   </td>
 
                   <td className="px-4 py-3 align-top text-xs">
-                    <p className="max-w-[230px] font-medium text-ink">
-                      {item.responsable}
-                    </p>
-                    {item.lugar && (
-                      <p className="mt-0.5 inline-flex items-center gap-1 text-ink-muted">
-                        <MapPin size={12} strokeWidth={1.75} aria-hidden="true" />
-                        <span>{item.lugar}</span>
-                      </p>
-                    )}
+                    <div className="flex items-start gap-2.5">
+                      <PersonAvatar
+                        src={item.responsableFotoUrl}
+                        name={item.responsable}
+                        size="sm"
+                      />
+                      <div className="min-w-0">
+                        <p className="max-w-[210px] font-semibold text-ink">
+                          {item.responsable}
+                        </p>
+                        {item.responsableCargo && (
+                          <p className="max-w-[210px] truncate text-[11px] text-ink">
+                            {item.responsableCargo}
+                          </p>
+                        )}
+                        {item.lugar && (
+                          <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-ink">
+                            <MapPin
+                              size={12}
+                              strokeWidth={1.75}
+                              aria-hidden="true"
+                            />
+                            <span>{item.lugar}</span>
+                          </p>
+                        )}
+                      </div>
+                    </div>
                   </td>
 
                   <td className="px-4 py-3 align-top">

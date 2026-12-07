@@ -2,6 +2,10 @@ import { useMemo, useState } from 'react'
 import { FileDown, FilePlus2 } from 'lucide-react'
 import { Button } from '../../../components/ui/Button'
 import { CollapsibleSummary } from '../../../components/ui/CollapsibleSummary'
+import {
+  ProgramScopeBar,
+  ProgramScopeGrid,
+} from '../../../components/ui/ProgramScopeSelector'
 import { cn } from '../../../utils/cn'
 import { EgresoDetalleModal } from '../components/movimientos/EgresoDetalleModal'
 import { EgresoFiltersBar } from '../components/movimientos/EgresoFiltersBar'
@@ -13,6 +17,11 @@ import { MovimientosFiltersBar } from '../components/movimientos/MovimientosFilt
 import { MovimientosTable } from '../components/movimientos/MovimientosTable'
 import { MovimientosTabs } from '../components/movimientos/MovimientosTabs'
 import { useMovimientosEgresoView } from '../hooks/useMovimientosEgresoView'
+import {
+  PROGRAMAS_SCOPE_OPTIONS,
+  buildParticipantesProgramGroups,
+  useParticipanteProgramaScope,
+} from '../hooks/useParticipanteProgramaScope'
 import { useParticipantes } from '../hooks/useParticipantes'
 
 export function MovimientosEgresoPage() {
@@ -25,6 +34,15 @@ export function MovimientosEgresoPage() {
   } = useParticipantes()
 
   const {
+    programaSeleccionado,
+    nivelPrograma,
+    seleccionarPrograma,
+    limpiarPrograma,
+  } = useParticipanteProgramaScope()
+
+  const {
+    countByPrograma,
+    programParticipantes,
     activeTab,
     setActiveTab,
     allMovimientos,
@@ -35,15 +53,11 @@ export function MovimientosEgresoPage() {
     setMovTipoFilter,
     movEstadoFilter,
     setMovEstadoFilter,
-    movProgramaFilter,
-    setMovProgramaFilter,
     filteredMovimientos,
     hasMovFilters,
     resetMovFilters,
     egrSearch,
     setEgrSearch,
-    egrProgramaFilter,
-    setEgrProgramaFilter,
     egrModalidadFilter,
     setEgrModalidadFilter,
     mostrarTodosCursantes,
@@ -51,13 +65,18 @@ export function MovimientosEgresoPage() {
     filteredEgreso,
     hasEgrFilters,
     resetEgrFilters,
-  } = useMovimientosEgresoView(participantes)
+  } = useMovimientosEgresoView(participantes, programaSeleccionado)
 
   const [isSummaryOpen, setIsSummaryOpen] = useState(true)
   const [isMovFormOpen, setIsMovFormOpen] = useState(false)
   const [viewingMovRef, setViewingMovRef] = useState(null)
   const [viewingEgresoId, setViewingEgresoId] = useState(null)
   const [isExportOpen, setIsExportOpen] = useState(false)
+
+  const programGroups = useMemo(
+    () => buildParticipantesProgramGroups(countByPrograma, 'expedientes'),
+    [countByPrograma],
+  )
 
   const viewingMovimientoItem = useMemo(() => {
     if (!viewingMovRef) return null
@@ -71,6 +90,16 @@ export function MovimientosEgresoPage() {
     if (!movimiento) return null
     return { participante, movimiento }
   }, [participantes, viewingMovRef])
+
+  if (!programaSeleccionado) {
+    return (
+      <ProgramScopeGrid
+        title="Movimientos y Egreso"
+        groups={programGroups}
+        onSelect={seleccionarPrograma}
+      />
+    )
+  }
 
   const viewingEgresoParticipante = viewingEgresoId
     ? (participantes.find((p) => p.id === viewingEgresoId) ?? null)
@@ -88,11 +117,9 @@ export function MovimientosEgresoPage() {
   return (
     <div className="mx-auto w-full max-w-[1440px] space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="font-serif text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-            Movimientos y Egreso
-          </h1>
-        </div>
+        <h1 className="font-serif text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+          Movimientos y Egreso
+        </h1>
 
         <div className="flex flex-wrap items-center gap-2">
           <Button
@@ -118,10 +145,27 @@ export function MovimientosEgresoPage() {
         </div>
       </div>
 
+      <ProgramScopeBar
+        badgeLabel={nivelPrograma}
+        selectedValue={programaSeleccionado}
+        selectedLabel={programaSeleccionado}
+        options={PROGRAMAS_SCOPE_OPTIONS}
+        onSelect={(prog) => {
+          seleccionarPrograma(prog)
+          resetMovFilters()
+          resetEgrFilters()
+        }}
+        onClear={() => {
+          limpiarPrograma()
+          resetMovFilters()
+          resetEgrFilters()
+        }}
+      />
+
       <CollapsibleSummary
         panelId="movimientos-resumen-panel"
-        ariaLabel="Resumen de movimientos académicos y egreso"
-        title="Resumen de movimientos y egreso"
+        ariaLabel="Resumen de movimientos académicos y egreso del programa"
+        title={`Resumen de movimientos y egreso · ${programaSeleccionado}`}
         collapsedText={`Pendientes: ${summary.pendientes} · Resueltos: ${summary.resueltos} · Candidatos a grado: ${summary.candidatos} · Egresados: ${summary.egresados}`}
         isOpen={isSummaryOpen}
         onToggle={() => setIsSummaryOpen((prev) => !prev)}
@@ -179,8 +223,6 @@ export function MovimientosEgresoPage() {
             onSearchChange={setMovSearch}
             tipoFilter={movTipoFilter}
             onTipoChange={setMovTipoFilter}
-            programaFilter={movProgramaFilter}
-            onProgramaChange={setMovProgramaFilter}
             estadoFilter={movEstadoFilter}
             onEstadoChange={setMovEstadoFilter}
             filteredCount={filteredMovimientos.length}
@@ -200,8 +242,6 @@ export function MovimientosEgresoPage() {
           <EgresoFiltersBar
             searchQuery={egrSearch}
             onSearchChange={setEgrSearch}
-            programaFilter={egrProgramaFilter}
-            onProgramaChange={setEgrProgramaFilter}
             modalidadFilter={egrModalidadFilter}
             onModalidadChange={setEgrModalidadFilter}
             mostrarTodosCursantes={mostrarTodosCursantes}
@@ -219,7 +259,7 @@ export function MovimientosEgresoPage() {
 
       {isMovFormOpen && (
         <MovimientoFormModal
-          participantes={participantes}
+          participantes={programParticipantes}
           onClose={() => setIsMovFormOpen(false)}
           onSave={handleSaveNuevoMovimiento}
         />

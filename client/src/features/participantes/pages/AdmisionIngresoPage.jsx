@@ -1,7 +1,11 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { ClipboardCheck, FileDown, UserPlus } from 'lucide-react'
 import { Button } from '../../../components/ui/Button'
 import { CollapsibleSummary } from '../../../components/ui/CollapsibleSummary'
+import {
+  ProgramScopeBar,
+  ProgramScopeGrid,
+} from '../../../components/ui/ProgramScopeSelector'
 import { cn } from '../../../utils/cn'
 import { AdmisionDetalleModal } from '../components/admision/AdmisionDetalleModal'
 import { AdmisionFiltersBar } from '../components/admision/AdmisionFiltersBar'
@@ -9,6 +13,11 @@ import { AdmisionFormModal } from '../components/admision/AdmisionFormModal'
 import { AdmisionTable } from '../components/admision/AdmisionTable'
 import { ExportarAdmisionModal } from '../components/admision/ExportarAdmisionModal'
 import { useAdmisionView } from '../hooks/useAdmisionView'
+import {
+  PROGRAMAS_SCOPE_OPTIONS,
+  buildParticipantesProgramGroups,
+  useParticipanteProgramaScope,
+} from '../hooks/useParticipanteProgramaScope'
 import { useParticipantes } from '../hooks/useParticipantes'
 
 export function AdmisionIngresoPage() {
@@ -21,10 +30,17 @@ export function AdmisionIngresoPage() {
   } = useParticipantes()
 
   const {
+    programaSeleccionado,
+    nivelPrograma,
+    seleccionarPrograma,
+    limpiarPrograma,
+  } = useParticipanteProgramaScope()
+
+  const {
+    countByPrograma,
+    programTotalCount,
     searchQuery,
     setSearchQuery,
-    programaFilter,
-    setProgramaFilter,
     estadoFilter,
     setEstadoFilter,
     origenFilter,
@@ -35,13 +51,28 @@ export function AdmisionIngresoPage() {
     filteredList,
     hasActiveFilters,
     resetFilters,
-  } = useAdmisionView(participantes)
+  } = useAdmisionView(participantes, programaSeleccionado)
 
   const [isSummaryOpen, setIsSummaryOpen] = useState(true)
   const [viewingId, setViewingId] = useState(null)
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [editingId, setEditingId] = useState(null)
   const [isExportOpen, setIsExportOpen] = useState(false)
+
+  const programGroups = useMemo(
+    () => buildParticipantesProgramGroups(countByPrograma, 'postulaciones'),
+    [countByPrograma],
+  )
+
+  if (!programaSeleccionado) {
+    return (
+      <ProgramScopeGrid
+        title="Admisión e Ingreso"
+        groups={programGroups}
+        onSelect={seleccionarPrograma}
+      />
+    )
+  }
 
   const viewingParticipante = viewingId
     ? (participantes.find((item) => item.id === viewingId) ?? null)
@@ -78,11 +109,9 @@ export function AdmisionIngresoPage() {
   return (
     <div className="mx-auto w-full max-w-[1440px] space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="font-serif text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-            Admisión e Ingreso
-          </h1>
-        </div>
+        <h1 className="font-serif text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+          Admisión e Ingreso
+        </h1>
 
         <div className="flex flex-wrap items-center gap-2">
           <Button
@@ -129,10 +158,25 @@ export function AdmisionIngresoPage() {
         </div>
       </div>
 
+      <ProgramScopeBar
+        badgeLabel={nivelPrograma}
+        selectedValue={programaSeleccionado}
+        selectedLabel={programaSeleccionado}
+        options={PROGRAMAS_SCOPE_OPTIONS}
+        onSelect={(prog) => {
+          seleccionarPrograma(prog)
+          resetFilters()
+        }}
+        onClear={() => {
+          limpiarPrograma()
+          resetFilters()
+        }}
+      />
+
       <CollapsibleSummary
         panelId="admision-resumen-panel"
-        ariaLabel="Resumen estadístico de admisión e ingreso"
-        title="Resumen de admisión"
+        ariaLabel="Resumen estadístico de admisión del programa"
+        title={`Resumen de admisión · ${programaSeleccionado}`}
         collapsedText={`Total: ${summary.total} · En proceso: ${summary.enProceso} · Entrevistas: ${summary.entrevistas} · Recaudos incompletos: ${summary.recaudosPendientes}`}
         isOpen={isSummaryOpen}
         onToggle={() => setIsSummaryOpen((prev) => !prev)}
@@ -182,14 +226,12 @@ export function AdmisionIngresoPage() {
       <AdmisionFiltersBar
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
-        programaFilter={programaFilter}
-        onProgramaChange={setProgramaFilter}
         estadoFilter={estadoFilter}
         onEstadoChange={setEstadoFilter}
         origenFilter={origenFilter}
         onOrigenChange={setOrigenFilter}
         filteredCount={filteredList.length}
-        totalCount={participantes.length}
+        totalCount={programTotalCount}
         hasActiveFilters={hasActiveFilters}
         onResetFilters={resetFilters}
       />
@@ -215,8 +257,9 @@ export function AdmisionIngresoPage() {
 
       {isFormOpen && (
         <AdmisionFormModal
-          key={editingId ?? 'nuevo-aspirante'}
+          key={editingId ?? `nuevo-aspirante-${programaSeleccionado}`}
           participante={editingParticipante}
+          defaultPrograma={programaSeleccionado}
           onClose={handleCloseForm}
           onSave={handleSaveForm}
         />

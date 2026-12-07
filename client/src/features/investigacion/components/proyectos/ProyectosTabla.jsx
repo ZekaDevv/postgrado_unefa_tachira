@@ -1,4 +1,5 @@
 import { Button } from '../../../../components/ui/Button'
+import { PersonAvatar } from '../../../../components/ui/PersonAvatar'
 import { cn } from '../../../../utils/cn'
 import {
   getApellidosYNombres,
@@ -83,12 +84,24 @@ export function ProyectosTabla({
             >
               <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:items-stretch">
                 <div className="flex flex-col justify-between gap-3 rounded-[var(--radius-md)] bg-surface-subtle/45 p-3.5">
-                  <FichaCampo label="Cédula" mono>
-                    {item.participante?.cedula || '—'}
-                  </FichaCampo>
-                  <FichaCampo label="Participante">
-                    <span className="font-semibold">{participanteNombre}</span>
-                  </FichaCampo>
+                  <div className="flex items-start gap-3">
+                    <PersonAvatar
+                      src={item.participante?.fotoUrl}
+                      name={`${item.participante?.nombres ?? ''} ${item.participante?.apellidos ?? ''}`.trim()}
+                      variant="carnet"
+                      size="sm"
+                    />
+                    <div className="min-w-0 space-y-2">
+                      <FichaCampo label="Participante">
+                        <span className="font-semibold">
+                          {participanteNombre}
+                        </span>
+                      </FichaCampo>
+                      <FichaCampo label="Cédula" mono>
+                        {item.participante?.cedula || '—'}
+                      </FichaCampo>
+                    </div>
+                  </div>
                   <FichaCampo label="Programa académico">
                     {item.programa}
                   </FichaCampo>

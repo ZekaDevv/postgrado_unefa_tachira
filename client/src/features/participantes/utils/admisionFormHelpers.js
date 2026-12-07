@@ -13,13 +13,16 @@ export function createEmptyRecaudos() {
   }, {})
 }
 
-export function buildInitialAdmisionForm(participante) {
+export function buildInitialAdmisionForm(participante, defaultProgramaNombre = '') {
   if (!participante) {
-    const defaultPrograma = PROGRAMAS_POSTGRADO[0]
+    const defaultPrograma =
+      PROGRAMAS_POSTGRADO.find((p) => p.nombre === defaultProgramaNombre) ??
+      PROGRAMAS_POSTGRADO[0]
     return {
       cedula: '',
       nombres: '',
       apellidos: '',
+      fotoUrl: '',
       telefono: '',
       correo: '',
       origenTitulo: 'UNEFA',
@@ -46,6 +49,7 @@ export function buildInitialAdmisionForm(participante) {
     cedula: participante.cedula,
     nombres: participante.nombres,
     apellidos: participante.apellidos,
+    fotoUrl: participante.fotoUrl ?? '',
     telefono: participante.telefono,
     correo: participante.correo,
     origenTitulo: participante.origenTitulo,
@@ -117,6 +121,7 @@ export function buildAdmisionSavePayload(form, participante) {
     cedula: form.cedula.trim().toUpperCase(),
     nombres: form.nombres.trim(),
     apellidos: form.apellidos.trim(),
+    fotoUrl: String(form.fotoUrl ?? '').trim(),
     telefono: form.telefono.trim(),
     correo: form.correo.trim(),
     origenTitulo: form.origenTitulo,

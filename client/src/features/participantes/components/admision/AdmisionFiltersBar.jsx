@@ -3,15 +3,12 @@ import { SearchInput } from '../../../../components/ui/SearchInput'
 import { Select } from '../../../../components/ui/Select'
 import {
   ESTADOS_ADMISION,
-  NOMBRES_PROGRAMAS,
   ORIGENES_TITULO,
 } from '../../constants/participantesConstants'
 
 export function AdmisionFiltersBar({
   searchQuery,
   onSearchChange,
-  programaFilter,
-  onProgramaChange,
   estadoFilter,
   onEstadoChange,
   origenFilter,
@@ -27,7 +24,7 @@ export function AdmisionFiltersBar({
       className="rounded-[var(--radius-lg)] border border-edge bg-surface p-3.5 shadow-xs"
     >
       <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
-        <div className="md:col-span-4">
+        <div className="md:col-span-6">
           <label
             htmlFor="adm-search"
             className="mb-1 block text-xs font-semibold tracking-wider text-ink-secondary uppercase"
@@ -43,28 +40,7 @@ export function AdmisionFiltersBar({
           />
         </div>
 
-        <div className="md:col-span-4">
-          <label
-            htmlFor="adm-filter-programa"
-            className="mb-1 block text-xs font-semibold tracking-wider text-ink-secondary uppercase"
-          >
-            Programa de Postgrado
-          </label>
-          <Select
-            id="adm-filter-programa"
-            value={programaFilter}
-            onChange={(e) => onProgramaChange(e.target.value)}
-          >
-            <option value="">Todos los programas</option>
-            {NOMBRES_PROGRAMAS.map((programa) => (
-              <option key={programa} value={programa}>
-                {programa}
-              </option>
-            ))}
-          </Select>
-        </div>
-
-        <div className="md:col-span-2">
+        <div className="md:col-span-3">
           <label
             htmlFor="adm-filter-estado"
             className="mb-1 block text-xs font-semibold tracking-wider text-ink-secondary uppercase"
@@ -85,7 +61,7 @@ export function AdmisionFiltersBar({
           </Select>
         </div>
 
-        <div className="md:col-span-2">
+        <div className="md:col-span-3">
           <label
             htmlFor="adm-filter-origen"
             className="mb-1 block text-xs font-semibold tracking-wider text-ink-secondary uppercase"
@@ -114,7 +90,7 @@ export function AdmisionFiltersBar({
       <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-edge/70 pt-2 text-xs text-ink-muted">
         <span className="tabular-nums">
           Mostrando <strong className="text-ink">{filteredCount}</strong> de{' '}
-          <strong className="text-ink">{totalCount}</strong> registros
+          <strong className="text-ink">{totalCount}</strong> registros del programa
         </span>
 
         {hasActiveFilters && (

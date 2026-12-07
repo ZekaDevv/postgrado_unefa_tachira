@@ -1,4 +1,5 @@
 import { Button } from '../../../../components/ui/Button'
+import { PersonAvatar } from '../../../../components/ui/PersonAvatar'
 import { cn } from '../../../../utils/cn'
 import { getApellidosYNombres } from '../../../../utils/personFormatters'
 import {
@@ -107,12 +108,21 @@ export function DefensasTabla({
                     </td>
 
                     <td className="min-w-[230px] px-4 py-3.5">
-                      <p className="font-medium text-ink">
-                        {participanteNombre}
-                      </p>
-                      <p className="mt-0.5 text-xs text-ink-secondary">
-                        {item.programa}
-                      </p>
+                      <div className="flex items-start gap-2.5">
+                        <PersonAvatar
+                          src={item.participante?.fotoUrl}
+                          name={`${item.participante?.nombres ?? ''} ${item.participante?.apellidos ?? ''}`.trim()}
+                          size="sm"
+                        />
+                        <div className="min-w-0">
+                          <p className="font-medium text-ink">
+                            {participanteNombre}
+                          </p>
+                          <p className="mt-0.5 text-xs text-ink-secondary">
+                            {item.programa}
+                          </p>
+                        </div>
+                      </div>
                     </td>
 
                     <td className="max-w-[260px] min-w-[210px] px-4 py-3.5 text-ink">

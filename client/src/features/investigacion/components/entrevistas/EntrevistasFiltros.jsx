@@ -1,7 +1,5 @@
 import { SearchInput } from '../../../../components/ui/SearchInput'
-import { Select } from '../../../../components/ui/Select'
 import { cn } from '../../../../utils/cn'
-import { NOMBRES_PROGRAMAS_INVESTIGACION } from '../../constants/investigacionConstants'
 import { TABS_ENTREVISTAS } from '../../hooks/useEntrevistasRevisionesView'
 
 const PASOS_LABELS = {
@@ -18,8 +16,6 @@ export function EntrevistasFiltros({
   tabCounts,
   searchQuery,
   onSearchChange,
-  programaFilter,
-  onProgramaChange,
   hasActiveFilters,
   onResetFilters,
 }) {
@@ -56,7 +52,7 @@ export function EntrevistasFiltros({
                   active ? 'font-semibold text-accent' : 'font-medium text-ink',
                 )}
               >
-                <span className="mr-1.5 font-mono text-xs tabular-nums opacity-75">
+                <span className="mr-1.5 font-mono text-xs tabular-nums">
                   {index + 1}.
                 </span>
                 {label}
@@ -84,22 +80,6 @@ export function EntrevistasFiltros({
             onClear={() => onSearchChange('')}
             placeholder="Buscar por cédula, participante o título..."
           />
-        </div>
-
-        <div className="w-full sm:w-80">
-          <Select
-            id="inv-rev-programa"
-            aria-label="Filtrar por programa académico"
-            value={programaFilter}
-            onChange={(e) => onProgramaChange(e.target.value)}
-          >
-            <option value="">Todos los programas académicos</option>
-            {NOMBRES_PROGRAMAS_INVESTIGACION.map((prog) => (
-              <option key={prog} value={prog}>
-                {prog}
-              </option>
-            ))}
-          </Select>
         </div>
 
         {hasActiveFilters && (

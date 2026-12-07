@@ -1,6 +1,7 @@
 import { Eye, Pencil, Power, RotateCcw } from 'lucide-react'
 import { Button } from '../../../../components/ui/Button'
 import { Card } from '../../../../components/ui/Card'
+import { PersonAvatar } from '../../../../components/ui/PersonAvatar'
 import { getNombreCompleto } from '../../../../utils/personFormatters'
 import {
   EstadoActivoBadge,
@@ -59,10 +60,19 @@ export function UsuariosTable({
                   className="transition-colors hover:bg-surface-subtle/40"
                 >
                   <td className="px-4 py-3.5 align-top">
-                    <p className="font-medium text-ink">{nombre}</p>
-                    <p className="mt-0.5 font-mono text-xs text-ink-muted tabular-nums">
-                      @{usuario.usuario} · {usuario.cedula}
-                    </p>
+                    <div className="flex items-start gap-2.5">
+                      <PersonAvatar
+                        src={usuario.fotoUrl}
+                        name={nombre}
+                        size="sm"
+                      />
+                      <div className="min-w-0">
+                        <p className="font-medium text-ink">{nombre}</p>
+                        <p className="mt-0.5 font-mono text-xs text-ink-muted tabular-nums">
+                          @{usuario.usuario} · {usuario.cedula}
+                        </p>
+                      </div>
+                    </div>
                   </td>
 
                   <td className="px-4 py-3.5 align-top">

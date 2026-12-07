@@ -1,4 +1,5 @@
 import { Button } from '../../../../components/ui/Button'
+import { PersonAvatar } from '../../../../components/ui/PersonAvatar'
 import { cn } from '../../../../utils/cn'
 import { getApellidosYNombres } from '../../../../utils/personFormatters'
 import {
@@ -103,8 +104,15 @@ export function EntrevistasTabla({
                       {item.participante?.cedula || '—'}
                     </td>
 
-                    <td className="min-w-[170px] px-4 py-3.5 font-medium text-ink">
-                      {participanteNombre}
+                    <td className="min-w-[190px] px-4 py-3.5 font-medium text-ink">
+                      <div className="flex items-center gap-2.5">
+                        <PersonAvatar
+                          src={item.participante?.fotoUrl}
+                          name={`${item.participante?.nombres ?? ''} ${item.participante?.apellidos ?? ''}`.trim()}
+                          size="xs"
+                        />
+                        <span>{participanteNombre}</span>
+                      </div>
                     </td>
 
                     <td className="min-w-[200px] px-4 py-3.5 text-ink-secondary">

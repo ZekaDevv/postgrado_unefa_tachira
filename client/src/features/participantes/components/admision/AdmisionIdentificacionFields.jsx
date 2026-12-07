@@ -1,6 +1,7 @@
 import { FieldError } from '../../../../components/ui/FieldError'
 import { Input } from '../../../../components/ui/Input'
 import { Label } from '../../../../components/ui/Label'
+import { PhotoUploadField } from '../../../../components/ui/PhotoUploadField'
 import { Select } from '../../../../components/ui/Select'
 import { ORIGENES_TITULO } from '../../constants/participantesConstants'
 
@@ -11,6 +12,13 @@ export function AdmisionIdentificacionFields({ form, errors, onUpdateField }) {
         <legend className="text-xs font-semibold tracking-wider text-ink-secondary uppercase">
           Identificación y Contacto
         </legend>
+
+        <PhotoUploadField
+          value={form.fotoUrl}
+          name={`${form.nombres} ${form.apellidos}`.trim()}
+          onChange={(dataUrl) => onUpdateField('fotoUrl', dataUrl)}
+          label="Fotografía del participante"
+        />
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div>

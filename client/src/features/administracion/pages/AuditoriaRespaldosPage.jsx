@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { DatabaseBackup, FileDown, History } from 'lucide-react'
 import { Button } from '../../../components/ui/Button'
 import { CollapsibleSummary } from '../../../components/ui/CollapsibleSummary'
 import { cn } from '../../../utils/cn'
+import { getNombreCompleto } from '../../../utils/personFormatters'
 import { useAuth } from '../../auth/hooks/useAuth'
 import { AuditoriaDetalleModal } from '../components/auditoria/AuditoriaDetalleModal'
 import { AuditoriaFiltersBar } from '../components/auditoria/AuditoriaFiltersBar'
@@ -12,6 +13,7 @@ import { ExportarAdministracionModal } from '../components/shared/ExportarAdmini
 import { SectionTabs } from '../components/shared/SectionTabs'
 import { useAuditoriaRespaldos } from '../hooks/useAuditoriaRespaldos'
 import { useAuditoriaRespaldosView } from '../hooks/useAuditoriaRespaldosView'
+import { useUsuariosAdmin } from '../hooks/useUsuariosAdmin'
 import {
   AUDITORIA_EXPORT_COLUMNS,
   extractAuditoriaExportValue,
@@ -19,12 +21,24 @@ import {
 
 export function AuditoriaRespaldosPage() {
   const { user } = useAuth()
+  const { usuarios } = useUsuariosAdmin()
   const {
     auditoria,
     respaldos,
     registerRespaldo,
     registerRestauracion,
   } = useAuditoriaRespaldos()
+
+  const userPhotoMap = useMemo(() => {
+    const map = new Map()
+    for (const u of usuarios) {
+      map.set(u.usuario, {
+        nombre: getNombreCompleto(u),
+        fotoUrl: u.fotoUrl ?? '',
+      })
+    }
+    return map
+  }, [usuarios])
 
   const {
     activeTab,
@@ -170,6 +184,7 @@ export function AuditoriaRespaldosPage() {
 
           <AuditoriaTable
             items={filteredAuditoria}
+            userPhotoMap={userPhotoMap}
             hasActiveFilters={hasActiveFilters}
             onResetFilters={resetFilters}
             onView={setViewingEventId}
@@ -188,6 +203,7 @@ export function AuditoriaRespaldosPage() {
 
       <AuditoriaDetalleModal
         evento={viewingEvent}
+        userMeta={viewingEvent ? userPhotoMap.get(viewingEvent.usuario) : null}
         onClose={() => setViewingEventId(null)}
       />
 

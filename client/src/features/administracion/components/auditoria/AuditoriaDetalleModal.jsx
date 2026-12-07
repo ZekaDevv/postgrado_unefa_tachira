@@ -1,13 +1,14 @@
 import { useId, useRef } from 'react'
 import { Button } from '../../../../components/ui/Button'
 import { Modal } from '../../../../components/ui/Modal'
+import { PersonAvatar } from '../../../../components/ui/PersonAvatar'
 import { ROL_LABELS } from '../../constants/administracionConstants'
 import {
   AccionAuditoriaBadge,
   ResultadoAuditoriaBadge,
 } from '../shared/AdministracionBadges'
 
-export function AuditoriaDetalleModal({ evento, onClose }) {
+export function AuditoriaDetalleModal({ evento, userMeta, onClose }) {
   const titleId = useId()
   const closeRef = useRef(null)
 
@@ -46,14 +47,24 @@ export function AuditoriaDetalleModal({ evento, onClose }) {
 
       <Modal.Body className="space-y-4">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div className="rounded-[var(--radius-md)] border border-edge bg-surface-subtle/40 p-3">
-            <p className="text-xs font-medium text-ink-muted">Usuario Responsable</p>
-            <p className="mt-1 font-mono text-sm font-semibold text-ink">
-              @{evento.usuario}
-            </p>
-            <p className="mt-0.5 text-xs text-ink-secondary">
-              {ROL_LABELS[evento.rol] ?? evento.rol}
-            </p>
+          <div className="flex items-center gap-3 rounded-[var(--radius-md)] border border-edge bg-surface-subtle/40 p-3">
+            <PersonAvatar
+              src={userMeta?.fotoUrl}
+              name={userMeta?.nombre || evento.usuario}
+              variant="carnet"
+              size="sm"
+            />
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-ink">
+                Usuario Responsable
+              </p>
+              <p className="mt-0.5 font-mono text-sm font-semibold text-ink">
+                @{evento.usuario}
+              </p>
+              <p className="mt-0.5 text-xs text-ink">
+                {ROL_LABELS[evento.rol] ?? evento.rol}
+              </p>
+            </div>
           </div>
 
           <div className="rounded-[var(--radius-md)] border border-edge bg-surface-subtle/40 p-3">

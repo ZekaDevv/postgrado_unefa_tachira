@@ -1,20 +1,26 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ChevronDown, FileDown, FileText, Printer } from 'lucide-react'
 import { Button } from '../../../components/ui/Button'
+import {
+  ProgramScopeBar,
+  ProgramScopeGrid,
+} from '../../../components/ui/ProgramScopeSelector'
 import { SearchInput } from '../../../components/ui/SearchInput'
 import { cn } from '../../../utils/cn'
 import { useInvestigacion } from '../../investigacion/hooks/useInvestigacion'
 import { AsignacionesTable } from '../components/asignaciones/AsignacionesTable'
 import { CargaDocenteModal } from '../components/asignaciones/CargaDocenteModal'
 import { CargaPrintableSheet } from '../components/asignaciones/CargaPrintableSheet'
+import { useAsignacionesCargaView } from '../hooks/useAsignacionesCargaView'
+import { usePersonalAcademico } from '../hooks/usePersonalAcademico'
 import {
-  getTrabajosDocenteInvestigacion,
-  usePersonalAcademico,
-} from '../hooks/usePersonalAcademico'
+  PERSONAL_SCOPE_OPTIONS,
+  usePersonalProgramaScope,
+} from '../hooks/usePersonalProgramaScope'
 import { exportCargaAsTxt } from '../utils/cargaExportHelpers'
 
 const FILTER_MODES = [
-  { id: 'todos', label: 'Todos los docentes' },
+  { id: 'todos', label: 'Docentes del programa' },
   { id: 'unidades', label: 'Con unidades curriculares' },
   { id: 'tutorias', label: 'Con tutorías activas' },
   { id: 'jurados', label: 'En jurados evaluadores' },
@@ -30,87 +36,66 @@ export function AsignacionesCargaPage() {
     assignUnidadCurricular,
     removeUnidadCurricular,
   } = usePersonalAcademico()
-
   const { expedientes } = useInvestigacion()
+  const {
+    programaSeleccionado,
+    nivelPrograma,
+    seleccionarPrograma,
+    limpiarPrograma,
+  } = usePersonalProgramaScope()
 
-  const [activeKpiFilter, setActiveKpiFilter] = useState('todos')
+  const {
+    activeKpiFilter,
+    setActiveKpiFilter,
+    programGroups,
+    enrichedProgram,
+    counts,
+    rows,
+  } = useAsignacionesCargaView(
+    personal,
+    filteredPersonal,
+    expedientes,
+    programaSeleccionado,
+  )
+
   const [modalState, setModalState] = useState({ personId: null, mode: 'view' })
   const [isExportOpen, setIsExportOpen] = useState(false)
   const exportMenuRef = useRef(null)
 
   useEffect(() => {
     if (!isExportOpen) return undefined
-    const handlePointerDown = (event) => {
+    const onPointerDown = (event) => {
       if (!exportMenuRef.current?.contains(event.target)) {
         setIsExportOpen(false)
       }
     }
-    const handleKeyDown = (event) => {
+    const onKeyDown = (event) => {
       if (event.key === 'Escape') setIsExportOpen(false)
     }
-    document.addEventListener('mousedown', handlePointerDown)
-    document.addEventListener('keydown', handleKeyDown)
+    document.addEventListener('mousedown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
     return () => {
-      document.removeEventListener('mousedown', handlePointerDown)
-      document.removeEventListener('keydown', handleKeyDown)
+      document.removeEventListener('mousedown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
     }
   }, [isExportOpen])
 
-  const enrichedAll = useMemo(() => {
-    return personal.map((person) => {
-      const trabajos = getTrabajosDocenteInvestigacion(person, expedientes)
-      return {
-        person,
-        trabajos,
-        totalTutorias: trabajos.totalTutorias,
-        totalJurados: trabajos.totalJurados,
-      }
-    })
-  }, [personal, expedientes])
-
-  const counts = useMemo(() => {
-    return {
-      todos: enrichedAll.length,
-      unidades: enrichedAll.filter(
-        (r) => r.person.unidadesCurriculares.length > 0,
-      ).length,
-      tutorias: enrichedAll.filter((r) => r.totalTutorias > 0).length,
-      jurados: enrichedAll.filter((r) => r.totalJurados > 0).length,
-    }
-  }, [enrichedAll])
-
-  const filteredIdsSet = useMemo(
-    () => new Set(filteredPersonal.map((p) => p.id)),
-    [filteredPersonal],
-  )
-
-  const rows = useMemo(() => {
-    return enrichedAll
-      .filter((row) => {
-        if (!filteredIdsSet.has(row.person.id)) return false
-        if (activeKpiFilter === 'unidades') {
-          return row.person.unidadesCurriculares.length > 0
-        }
-        if (activeKpiFilter === 'tutorias') return row.totalTutorias > 0
-        if (activeKpiFilter === 'jurados') return row.totalJurados > 0
-        return true
-      })
-      .sort(
-        (a, b) =>
-          b.totalTutorias +
-          b.totalJurados -
-          (a.totalTutorias + a.totalJurados),
-      )
-  }, [enrichedAll, filteredIdsSet, activeKpiFilter])
+  if (!programaSeleccionado) {
+    return (
+      <ProgramScopeGrid
+        title="Carga Académica"
+        groups={programGroups}
+        onSelect={seleccionarPrograma}
+      />
+    )
+  }
 
   const modalRow = modalState.personId
-    ? (enrichedAll.find((r) => r.person.id === modalState.personId) ?? null)
+    ? (enrichedProgram.find((r) => r.person.id === modalState.personId) ?? null)
     : null
-
   const hasFilters = Boolean(
     searchQuery.trim() || activeKpiFilter !== 'todos',
   )
-
   const handleClearAll = () => {
     resetFilters()
     setActiveKpiFilter('todos')
@@ -118,7 +103,6 @@ export function AsignacionesCargaPage() {
 
   return (
     <div className="mx-auto w-full max-w-[1440px] space-y-4">
-      {/* Cabecera */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <h1 className="font-serif text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
           Carga Académica
@@ -173,10 +157,24 @@ export function AsignacionesCargaPage() {
         </div>
       </div>
 
-      {/* Franja horizontal única dividida por bordes finos 1px con 4 conteos clicables */}
+      <ProgramScopeBar
+        badgeLabel={nivelPrograma}
+        selectedValue={programaSeleccionado}
+        selectedLabel={programaSeleccionado}
+        options={PERSONAL_SCOPE_OPTIONS}
+        onSelect={(prog) => {
+          seleccionarPrograma(prog)
+          handleClearAll()
+        }}
+        onClear={() => {
+          limpiarPrograma()
+          handleClearAll()
+        }}
+      />
+
       <div
         role="group"
-        aria-label="Filtros rápidos de carga académica"
+        aria-label="Filtros rápidos de carga académica del programa"
         className="grid grid-cols-2 divide-x divide-y divide-edge overflow-hidden rounded-[var(--radius-lg)] border border-edge bg-surface shadow-xs lg:grid-cols-4 lg:divide-y-0"
       >
         {FILTER_MODES.map((item) => {
@@ -210,7 +208,6 @@ export function AsignacionesCargaPage() {
         })}
       </div>
 
-      {/* Búsqueda directa */}
       <div className="flex flex-col gap-2 rounded-[var(--radius-lg)] border border-edge bg-surface p-3.5 shadow-xs sm:flex-row sm:items-center sm:justify-between">
         <div className="w-full sm:max-w-sm">
           <SearchInput
@@ -225,11 +222,11 @@ export function AsignacionesCargaPage() {
 
         <span className="text-xs text-ink-muted tabular-nums">
           Mostrando <strong className="text-ink">{rows.length}</strong> de{' '}
-          <strong className="text-ink">{personal.length}</strong> docentes
+          <strong className="text-ink">{enrichedProgram.length}</strong>{' '}
+          docentes del programa
         </span>
       </div>
 
-      {/* Tabla principal */}
       <AsignacionesTable
         rows={rows}
         hasFilters={hasFilters}
@@ -242,7 +239,6 @@ export function AsignacionesCargaPage() {
         }
       />
 
-      {/* Modal de Cartilla y Asignación */}
       <CargaDocenteModal
         person={modalRow?.person ?? null}
         mode={modalState.mode}
@@ -252,7 +248,6 @@ export function AsignacionesCargaPage() {
         onRemoveUnidad={removeUnidadCurricular}
       />
 
-      {/* Hoja formal de impresión aislada vía createPortal */}
       <CargaPrintableSheet rows={rows} />
     </div>
   )

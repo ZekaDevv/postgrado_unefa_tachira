@@ -1,4 +1,8 @@
 import { useMemo, useState } from 'react'
+import {
+  ProgramScopeBar,
+  ProgramScopeGrid,
+} from '../../../components/ui/ProgramScopeSelector'
 import { ActaDefensaPrintSheet } from '../components/defensas/ActaDefensaPrintSheet'
 import { DefensasEvaluadasTabla } from '../components/defensas/DefensasEvaluadasTabla'
 import { DefensasFiltros } from '../components/defensas/DefensasFiltros'
@@ -9,6 +13,11 @@ import { ExpedienteDetalleModal } from '../components/shared/ExpedienteDetalleMo
 import { ExportarInvestigacionModal } from '../components/shared/ExportarInvestigacionModal'
 import { useDefensasVeredictosView } from '../hooks/useDefensasVeredictosView'
 import { useInvestigacion } from '../hooks/useInvestigacion'
+import {
+  INVESTIGACION_SCOPE_OPTIONS,
+  buildInvestigacionProgramGroups,
+  useInvestigacionProgramaScope,
+} from '../hooks/useInvestigacionProgramaScope'
 
 const ESTADOS_LOGISTICA = new Set([
   'Apto para Defensa',
@@ -26,20 +35,31 @@ export function DefensasVeredictosPage() {
   } = useInvestigacion()
 
   const {
+    programaSeleccionado,
+    nivelPrograma,
+    seleccionarPrograma,
+    limpiarPrograma,
+  } = useInvestigacionProgramaScope()
+
+  const {
+    countByPrograma,
     searchQuery,
     setSearchQuery,
-    programaFilter,
-    setProgramaFilter,
     filteredList,
     hasActiveFilters,
     resetFilters,
-  } = useDefensasVeredictosView(expedientes)
+  } = useDefensasVeredictosView(expedientes, programaSeleccionado)
 
   const [viewingId, setViewingId] = useState(null)
   const [programarTargetId, setProgramarTargetId] = useState(null)
   const [veredictoTargetId, setVeredictoTargetId] = useState(null)
   const [printingId, setPrintingId] = useState(null)
   const [isExportOpen, setIsExportOpen] = useState(false)
+
+  const programGroups = useMemo(
+    () => buildInvestigacionProgramGroups(countByPrograma, 'defensas'),
+    [countByPrograma],
+  )
 
   const { proximasDefensas, evaluadosYCierre } = useMemo(() => {
     const proximas = []
@@ -58,6 +78,16 @@ export function DefensasVeredictosPage() {
     )
     return { proximasDefensas: proximas, evaluadosYCierre: evaluados }
   }, [filteredList])
+
+  if (!programaSeleccionado) {
+    return (
+      <ProgramScopeGrid
+        title="Defensas y Veredictos"
+        groups={programGroups}
+        onSelect={seleccionarPrograma}
+      />
+    )
+  }
 
   const viewingExpediente = viewingId
     ? (expedientes.find((item) => item.id === viewingId) ?? null)
@@ -87,11 +117,24 @@ export function DefensasVeredictosPage() {
         Defensas y Veredictos
       </h1>
 
+      <ProgramScopeBar
+        badgeLabel={nivelPrograma}
+        selectedValue={programaSeleccionado}
+        selectedLabel={programaSeleccionado}
+        options={INVESTIGACION_SCOPE_OPTIONS}
+        onSelect={(prog) => {
+          seleccionarPrograma(prog)
+          resetFilters()
+        }}
+        onClear={() => {
+          limpiarPrograma()
+          resetFilters()
+        }}
+      />
+
       <DefensasFiltros
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
-        programaFilter={programaFilter}
-        onProgramaChange={setProgramaFilter}
         hasActiveFilters={hasActiveFilters}
         onResetFilters={resetFilters}
         onOpenExport={() => setIsExportOpen(true)}

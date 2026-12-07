@@ -162,34 +162,48 @@ export function getJuradoDetalle(expediente) {
   }
 }
 
-export function useEntrevistasRevisionesView(expedientes) {
+export function useEntrevistasRevisionesView(
+  expedientes,
+  programaSeleccionado,
+) {
   const [activeTab, setActiveTab] = useState('todas')
   const [searchQuery, setSearchQuery] = useState('')
-  const [programaFilter, setProgramaFilter] = useState('')
 
   const expedientesFase = useMemo(
     () => filterExpedientesPorFase(expedientes, 'revisiones'),
     [expedientes],
   )
 
+  const countByPrograma = useMemo(() => {
+    const map = new Map()
+    for (const item of expedientesFase) {
+      map.set(item.programa, (map.get(item.programa) ?? 0) + 1)
+    }
+    return map
+  }, [expedientesFase])
+
+  const programExpedientes = useMemo(() => {
+    if (!programaSeleccionado) return []
+    return expedientesFase.filter((item) => item.programa === programaSeleccionado)
+  }, [expedientesFase, programaSeleccionado])
+
   const tabCounts = useMemo(() => {
-    const counts = { todas: expedientesFase.length }
+    const counts = { todas: programExpedientes.length }
     for (const tab of TABS_ENTREVISTAS) {
       if (!tab.estados) continue
-      counts[tab.id] = expedientesFase.filter((item) =>
+      counts[tab.id] = programExpedientes.filter((item) =>
         tab.estados.includes(item.estado),
       ).length
     }
     return counts
-  }, [expedientesFase])
+  }, [programExpedientes])
 
   const filteredList = useMemo(() => {
     const tabConfig = TABS_ENTREVISTAS.find((t) => t.id === activeTab)
-    return expedientesFase.filter((item) => {
+    return programExpedientes.filter((item) => {
       if (tabConfig?.estados && !tabConfig.estados.includes(item.estado)) {
         return false
       }
-      if (programaFilter && item.programa !== programaFilter) return false
 
       return matchesSearchQuery(searchQuery, item.participante, [
         item.codigo,
@@ -198,22 +212,20 @@ export function useEntrevistasRevisionesView(expedientes) {
         getNombreCompleto(item.tutor),
       ])
     })
-  }, [expedientesFase, activeTab, programaFilter, searchQuery])
+  }, [programExpedientes, activeTab, searchQuery])
 
-  const hasActiveFilters = Boolean(searchQuery.trim() || programaFilter)
+  const hasActiveFilters = Boolean(searchQuery.trim())
 
   const resetFilters = useCallback(() => {
     setSearchQuery('')
-    setProgramaFilter('')
   }, [])
 
   return {
+    countByPrograma,
     activeTab,
     setActiveTab,
     searchQuery,
     setSearchQuery,
-    programaFilter,
-    setProgramaFilter,
     tabCounts,
     filteredList,
     hasActiveFilters,

@@ -4,7 +4,6 @@ import { Select } from '../../../../components/ui/Select'
 import {
   ESTADOS_COMPROMISO,
   ORIGENES_COMPROMISO,
-  PROGRAMAS_PLANIFICACION,
 } from '../../constants/planificacionConstants'
 
 export function CompromisosFiltersBar({
@@ -12,8 +11,6 @@ export function CompromisosFiltersBar({
   onSearchChange,
   origenFilter,
   onOrigenChange,
-  programaFilter,
-  onProgramaChange,
   estadoFilter,
   onEstadoChange,
   filteredCount,
@@ -27,7 +24,7 @@ export function CompromisosFiltersBar({
       className="rounded-[var(--radius-lg)] border border-edge bg-surface p-3.5 shadow-xs"
     >
       <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
-        <div className="md:col-span-4">
+        <div className="md:col-span-6">
           <label
             htmlFor="comp-search"
             className="mb-1 block text-xs font-semibold tracking-wider text-ink-secondary uppercase"
@@ -39,7 +36,7 @@ export function CompromisosFiltersBar({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             onClear={() => onSearchChange('')}
-            placeholder="Ej. COMP-001, jurados o Secretaría"
+            placeholder="Ej. COMP-001, jurados o Rivas"
           />
         </div>
 
@@ -65,27 +62,6 @@ export function CompromisosFiltersBar({
         </div>
 
         <div className="md:col-span-3">
-          <label
-            htmlFor="comp-filter-programa"
-            className="mb-1 block text-xs font-semibold tracking-wider text-ink-secondary uppercase"
-          >
-            Programa
-          </label>
-          <Select
-            id="comp-filter-programa"
-            value={programaFilter}
-            onChange={(e) => onProgramaChange(e.target.value)}
-          >
-            <option value="">Todos los programas</option>
-            {PROGRAMAS_PLANIFICACION.map((prog) => (
-              <option key={prog} value={prog}>
-                {prog}
-              </option>
-            ))}
-          </Select>
-        </div>
-
-        <div className="md:col-span-2">
           <label
             htmlFor="comp-filter-estado"
             className="mb-1 block text-xs font-semibold tracking-wider text-ink-secondary uppercase"

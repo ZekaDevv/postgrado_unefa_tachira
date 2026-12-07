@@ -1,13 +1,9 @@
 import { Button } from '../../../../components/ui/Button'
 import { SearchInput } from '../../../../components/ui/SearchInput'
-import { Select } from '../../../../components/ui/Select'
-import { NOMBRES_PROGRAMAS_INVESTIGACION } from '../../constants/investigacionConstants'
 
 export function DefensasFiltros({
   searchQuery,
   onSearchChange,
-  programaFilter,
-  onProgramaChange,
   hasActiveFilters,
   onResetFilters,
   onOpenExport,
@@ -27,22 +23,6 @@ export function DefensasFiltros({
           onClear={() => onSearchChange('')}
           placeholder="Buscar por cédula, participante o título..."
         />
-      </div>
-
-      <div className="w-full lg:w-80">
-        <Select
-          id="inv-def-programa"
-          aria-label="Filtrar por programa académico"
-          value={programaFilter}
-          onChange={(e) => onProgramaChange(e.target.value)}
-        >
-          <option value="">Todos los programas académicos</option>
-          {NOMBRES_PROGRAMAS_INVESTIGACION.map((prog) => (
-            <option key={prog} value={prog}>
-              {prog}
-            </option>
-          ))}
-        </Select>
       </div>
 
       <div className="flex shrink-0 items-center gap-2">

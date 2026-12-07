@@ -3,7 +3,6 @@ import { SearchInput } from '../../../../components/ui/SearchInput'
 import { Select } from '../../../../components/ui/Select'
 import {
   ESTADOS_SOLICITUD,
-  NOMBRES_PROGRAMAS,
   TIPOS_MOVIMIENTO,
 } from '../../constants/participantesConstants'
 
@@ -12,8 +11,6 @@ export function MovimientosFiltersBar({
   onSearchChange,
   tipoFilter,
   onTipoChange,
-  programaFilter,
-  onProgramaChange,
   estadoFilter,
   onEstadoChange,
   filteredCount,
@@ -27,7 +24,7 @@ export function MovimientosFiltersBar({
       className="rounded-[var(--radius-lg)] border border-edge bg-surface p-3.5 shadow-xs"
     >
       <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
-        <div className="md:col-span-4">
+        <div className="md:col-span-6">
           <label
             htmlFor="mov-search"
             className="mb-1 block text-xs font-semibold tracking-wider text-ink-secondary uppercase"
@@ -66,27 +63,6 @@ export function MovimientosFiltersBar({
 
         <div className="md:col-span-3">
           <label
-            htmlFor="mov-filter-programa"
-            className="mb-1 block text-xs font-semibold tracking-wider text-ink-secondary uppercase"
-          >
-            Programa
-          </label>
-          <Select
-            id="mov-filter-programa"
-            value={programaFilter}
-            onChange={(e) => onProgramaChange(e.target.value)}
-          >
-            <option value="">Todos los programas</option>
-            {NOMBRES_PROGRAMAS.map((p) => (
-              <option key={p} value={p}>
-                {p}
-              </option>
-            ))}
-          </Select>
-        </div>
-
-        <div className="md:col-span-2">
-          <label
             htmlFor="mov-filter-estado"
             className="mb-1 block text-xs font-semibold tracking-wider text-ink-secondary uppercase"
           >
@@ -110,7 +86,7 @@ export function MovimientosFiltersBar({
       <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-edge/70 pt-2 text-xs text-ink-muted">
         <span className="tabular-nums">
           Mostrando <strong className="text-ink">{filteredCount}</strong> de{' '}
-          <strong className="text-ink">{totalCount}</strong> movimientos
+          <strong className="text-ink">{totalCount}</strong> movimientos del programa
         </span>
 
         {hasActiveFilters && (

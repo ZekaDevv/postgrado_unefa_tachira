@@ -4,6 +4,7 @@ import { FieldError } from '../../../../components/ui/FieldError'
 import { Input } from '../../../../components/ui/Input'
 import { Label } from '../../../../components/ui/Label'
 import { Modal } from '../../../../components/ui/Modal'
+import { PhotoUploadField } from '../../../../components/ui/PhotoUploadField'
 import { Select } from '../../../../components/ui/Select'
 import { Textarea } from '../../../../components/ui/Textarea'
 import {
@@ -256,6 +257,13 @@ export function ProgramaFormModal({
               <FieldError message={errors.vigenciaFin} />
             </div>
           </div>
+
+          <PhotoUploadField
+            value={form.coordinadorFotoUrl}
+            name={form.coordinador}
+            onChange={(dataUrl) => handleFieldChange('coordinadorFotoUrl', dataUrl)}
+            label="Fotografía del coordinador designado"
+          />
 
           <div>
             <Label htmlFor="prg-observaciones">Observaciones</Label>

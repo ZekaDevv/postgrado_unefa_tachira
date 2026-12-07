@@ -1,5 +1,6 @@
 import { ClipboardList, Eye } from 'lucide-react'
 import { Button } from '../../../../components/ui/Button'
+import { PersonAvatar } from '../../../../components/ui/PersonAvatar'
 import { getApellidosYNombres } from '../../utils/personalAcademicoSelectors'
 
 export function AsignacionesTable({
@@ -67,26 +68,35 @@ export function AsignacionesTable({
                 </td>
               </tr>
             ) : (
-              rows.map(({ person, totalTutorias, totalJurados }) => {
-                const apellidosNombres = getApellidosYNombres(person)
-                const unidades = person.unidadesCurriculares
+              rows.map(
+                ({ person, unidadesPrograma, totalTutorias, totalJurados }) => {
+                  const apellidosNombres = getApellidosYNombres(person)
+                  const unidades =
+                    unidadesPrograma ?? person.unidadesCurriculares
 
-                return (
-                  <tr
-                    key={person.id}
-                    className="transition-colors duration-100 hover:bg-surface-subtle/50"
-                  >
-                    <td className="px-3 py-2.5 align-middle font-mono text-[13px] font-medium whitespace-nowrap text-ink tabular-nums">
-                      {person.cedula}
-                    </td>
+                  return (
+                    <tr
+                      key={person.id}
+                      className="transition-colors duration-100 hover:bg-surface-subtle/50"
+                    >
+                      <td className="px-3 py-2.5 align-middle font-mono text-[13px] font-medium whitespace-nowrap text-ink tabular-nums">
+                        {person.cedula}
+                      </td>
 
-                    <td className="px-3 py-2.5 align-middle whitespace-nowrap text-ink">
-                      {person.gradoAcademico}
-                    </td>
+                      <td className="px-3 py-2.5 align-middle whitespace-nowrap text-ink">
+                        {person.gradoAcademico}
+                      </td>
 
-                    <td className="px-3 py-2.5 align-middle font-medium whitespace-nowrap text-ink">
-                      {apellidosNombres}
-                    </td>
+                      <td className="px-3 py-2.5 align-middle font-medium whitespace-nowrap text-ink">
+                        <div className="flex items-center gap-2.5">
+                          <PersonAvatar
+                            src={person.fotoUrl || person.foto}
+                            name={`${person.nombres ?? ''} ${person.apellidos ?? ''}`.trim()}
+                            size="xs"
+                          />
+                          <span>{apellidosNombres}</span>
+                        </div>
+                      </td>
 
                     <td className="min-w-[260px] max-w-[360px] px-3 py-2.5 align-middle text-xs text-ink">
                       {unidades.length === 0 ? (
