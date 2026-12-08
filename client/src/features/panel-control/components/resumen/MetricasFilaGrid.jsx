@@ -15,25 +15,29 @@ export function MetricasFilaGrid({ metricas, programaSeleccionado }) {
       id: 'participantes',
       label: 'Participantes Activos',
       valor: metricas.participantesActivos,
-      ruta: PARTICIPANTES_PATHS.admisionIngreso,
+      ruta: PARTICIPANTES_PATHS.trayectoriaAcademica,
+      params: { estado: 'Activo' },
     },
     {
       id: 'indice',
       label: 'Índice Promedio',
       valor: metricas.indicePromedio,
       ruta: PARTICIPANTES_PATHS.trayectoriaAcademica,
+      params: {},
     },
     {
       id: 'tutores',
       label: 'Tutores Disponibles',
       valor: metricas.tutoresDisponibles,
       ruta: PERSONAL_ACADEMICO_PATHS.asignacionesCarga,
+      params: { filtro: 'tutores' },
     },
     {
       id: 'trabajos',
       label: 'Trabajos de Investigación',
       valor: metricas.trabajosInvestigacion,
       ruta: INVESTIGACION_PATHS.proyectosLineas,
+      params: { alcance: 'todos' },
     },
   ]
 
@@ -47,7 +51,13 @@ export function MetricasFilaGrid({ metricas, programaSeleccionado }) {
           key={item.id}
           type="button"
           onClick={() =>
-            navigate(buildRutaConPrograma(item.ruta, programaSeleccionado))
+            navigate(
+              buildRutaConPrograma(
+                item.ruta,
+                programaSeleccionado,
+                item.params,
+              ),
+            )
           }
           className="group flex flex-col justify-between bg-surface px-5 py-4 text-left transition-colors duration-150 hover:bg-surface-subtle/70"
         >

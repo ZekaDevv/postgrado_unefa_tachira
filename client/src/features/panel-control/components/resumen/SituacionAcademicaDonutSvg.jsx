@@ -16,6 +16,16 @@ export function SituacionAcademicaDonutSvg({
     PARTICIPANTES_PATHS.trayectoriaAcademica,
     programaSeleccionado,
   )
+  const rutaRegulares = buildRutaConPrograma(
+    PARTICIPANTES_PATHS.trayectoriaAcademica,
+    programaSeleccionado,
+    { situacion: 'regular' },
+  )
+  const rutaAlerta = buildRutaConPrograma(
+    PARTICIPANTES_PATHS.trayectoriaAcademica,
+    programaSeleccionado,
+    { situacion: 'alerta' },
+  )
   const total = situacion.total
   const regularFrac = total > 0 ? situacion.regulares / total : 0
   const alertaFrac = total > 0 ? situacion.conAlerta / total : 0
@@ -51,11 +61,7 @@ export function SituacionAcademicaDonutSvg({
         </button>
       </div>
 
-      <button
-        type="button"
-        onClick={() => navigate(rutaTrayectoria)}
-        className="mt-4 flex w-full flex-col items-center gap-6 rounded-[var(--radius-md)] p-2 text-left transition-colors duration-150 hover:bg-surface-subtle/50 sm:flex-row sm:justify-between"
-      >
+      <div className="mt-4 flex w-full flex-col items-center gap-6 rounded-[var(--radius-md)] p-2 text-left sm:flex-row sm:justify-between">
         <div className="relative flex h-[140px] w-[140px] shrink-0 items-center justify-center">
           <svg
             width="140"
@@ -84,6 +90,8 @@ export function SituacionAcademicaDonutSvg({
                 strokeDasharray={DONUT_CIRCUMFERENCE}
                 strokeDashoffset={regularOffset}
                 transform="rotate(-90 70 70)"
+                onClick={() => navigate(rutaRegulares)}
+                className="cursor-pointer"
                 style={{ transition: 'stroke-dashoffset 600ms ease-out' }}
               />
             )}
@@ -98,6 +106,8 @@ export function SituacionAcademicaDonutSvg({
                 strokeDasharray={DONUT_CIRCUMFERENCE}
                 strokeDashoffset={alertaOffset}
                 transform={`rotate(${alertaRotation} 70 70)`}
+                onClick={() => navigate(rutaAlerta)}
+                className="cursor-pointer"
                 style={{ transition: 'stroke-dashoffset 600ms ease-out' }}
               />
             )}
@@ -114,7 +124,11 @@ export function SituacionAcademicaDonutSvg({
         </div>
 
         <div className="w-full min-w-0 space-y-3">
-          <div className="flex items-center justify-between gap-3 rounded-[var(--radius-md)] border border-edge bg-surface px-3.5 py-2.5">
+          <button
+            type="button"
+            onClick={() => navigate(rutaRegulares)}
+            className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-[var(--radius-md)] border border-edge bg-surface px-3.5 py-2.5 text-left transition-colors duration-150 hover:bg-surface-subtle/60"
+          >
             <div className="flex items-center gap-2.5">
               <span
                 aria-hidden="true"
@@ -125,9 +139,13 @@ export function SituacionAcademicaDonutSvg({
             <span className="font-mono text-sm font-semibold tabular-nums text-ink">
               {situacion.regulares} ({situacion.regularesPct}%)
             </span>
-          </div>
+          </button>
 
-          <div className="flex items-center justify-between gap-3 rounded-[var(--radius-md)] border border-edge bg-surface px-3.5 py-2.5">
+          <button
+            type="button"
+            onClick={() => navigate(rutaAlerta)}
+            className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-[var(--radius-md)] border border-edge bg-surface px-3.5 py-2.5 text-left transition-colors duration-150 hover:bg-surface-subtle/60"
+          >
             <div className="flex items-center gap-2.5">
               <span
                 aria-hidden="true"
@@ -140,9 +158,9 @@ export function SituacionAcademicaDonutSvg({
             <span className="font-mono text-sm font-semibold tabular-nums text-danger">
               {situacion.conAlerta} ({situacion.conAlertaPct}%)
             </span>
-          </div>
+          </button>
         </div>
-      </button>
+      </div>
     </section>
   )
 }

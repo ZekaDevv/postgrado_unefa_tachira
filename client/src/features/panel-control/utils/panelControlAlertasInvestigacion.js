@@ -7,6 +7,7 @@ import {
   ESTADOS_INVESTIGACION_CERRADOS,
   UMBRALES_NORMATIVOS,
 } from '../constants/panelControlConstants'
+import { buildRutaConPrograma } from './panelControlNavigation'
 
 export function diffDiasCalendario(fechaIso, referenceDate) {
   const target = new Date(`${fechaIso}T00:00:00`)
@@ -53,6 +54,7 @@ export function collectPlazosPrograma(
   for (const exp of investigaciones) {
     if (ESTADOS_INVESTIGACION_CERRADOS.has(exp.estado)) continue
     const nivel = exp.nivel || getNivelDePrograma(exp.programa)
+    const buscar = exp.participante?.cedula || exp.codigo || ''
 
     if (
       exp.estado === 'Proyecto en Revisión' &&
@@ -76,7 +78,11 @@ export function collectPlazosPrograma(
             tituloVencida: 'Revisión de proyecto vencida',
             tituloProxima: 'Revisión de proyecto próxima a vencer',
             plazoTexto,
-            rutaDestino: INVESTIGACION_PATHS.entrevistasRevisiones,
+            rutaDestino: buildRutaConPrograma(
+              INVESTIGACION_PATHS.entrevistasRevisiones,
+              null,
+              { tab: 'revision', buscar },
+            ),
           }),
         )
       }
@@ -100,7 +106,11 @@ export function collectPlazosPrograma(
             tituloVencida: 'Correcciones de proyecto vencidas',
             tituloProxima: 'Correcciones de proyecto próximas a vencer',
             plazoTexto: `${UMBRALES_NORMATIVOS.DIAS_HABILES_CORRECCION_PROYECTO} días hábiles`,
-            rutaDestino: INVESTIGACION_PATHS.entrevistasRevisiones,
+            rutaDestino: buildRutaConPrograma(
+              INVESTIGACION_PATHS.entrevistasRevisiones,
+              null,
+              { tab: 'revision', buscar },
+            ),
           }),
         )
       }
@@ -124,7 +134,11 @@ export function collectPlazosPrograma(
             tituloVencida: 'Entrega de tomo corregido vencida',
             tituloProxima: 'Entrega de tomo corregido próxima a vencer',
             plazoTexto: `${UMBRALES_NORMATIVOS.DIAS_ENTREGA_TOMO_CORREGIDO} días`,
-            rutaDestino: INVESTIGACION_PATHS.defensasVeredictos,
+            rutaDestino: buildRutaConPrograma(
+              INVESTIGACION_PATHS.defensasVeredictos,
+              null,
+              { estado: 'Aprobado', buscar },
+            ),
           }),
         )
       }
@@ -140,7 +154,11 @@ export function collectPlazosPrograma(
         detalle: exp.defensa?.nuevaFechaTentativa
           ? `Fecha tentativa ${exp.defensa.nuevaFechaTentativa}`
           : 'Sin nueva fecha asignada',
-        rutaDestino: INVESTIGACION_PATHS.defensasVeredictos,
+        rutaDestino: buildRutaConPrograma(
+          INVESTIGACION_PATHS.defensasVeredictos,
+          null,
+          { estado: 'Defensa Programada', buscar },
+        ),
       })
     }
   }
@@ -156,6 +174,7 @@ export function collectTutoriaJuradoPrograma(
   for (const exp of investigaciones) {
     if (ESTADOS_INVESTIGACION_CERRADOS.has(exp.estado)) continue
     const nombre = getNombreCompleto(exp.participante)
+    const buscar = exp.participante?.cedula || exp.codigo || ''
     const nivel = exp.nivel || getNivelDePrograma(exp.programa)
     const tieneTutor = Boolean(
       exp.tutor?.personalId || String(exp.tutor?.nombres ?? '').trim(),
@@ -169,7 +188,11 @@ export function collectTutoriaJuradoPrograma(
         titulo: 'Trabajo sin tutor asignado',
         participanteNombre: nombre,
         detalle: `${exp.codigo} · ${exp.estado}`,
-        rutaDestino: INVESTIGACION_PATHS.proyectosLineas,
+        rutaDestino: buildRutaConPrograma(
+          INVESTIGACION_PATHS.proyectosLineas,
+          null,
+          { etapa: 'Proyecto', buscar },
+        ),
       })
     }
 
@@ -186,7 +209,17 @@ export function collectTutoriaJuradoPrograma(
         titulo: 'Proyecto pendiente por designación de jurado',
         participanteNombre: nombre,
         detalle: `${exp.codigo} · ${exp.estado}`,
-        rutaDestino: INVESTIGACION_PATHS.entrevistasRevisiones,
+        rutaDestino:
+          exp.fase === 'proyectos'
+            ? buildRutaConPrograma(INVESTIGACION_PATHS.proyectosLineas, null, {
+                etapa: 'Proyecto',
+                buscar,
+              })
+            : buildRutaConPrograma(
+                INVESTIGACION_PATHS.entrevistasRevisiones,
+                null,
+                { tab: 'jurado', buscar },
+              ),
       })
     }
 
@@ -201,7 +234,11 @@ export function collectTutoriaJuradoPrograma(
         titulo: 'Tesis doctoral sin miembro externo en el jurado',
         participanteNombre: nombre,
         detalle: `${exp.codigo} · Requiere mínimo un miembro principal externo`,
-        rutaDestino: INVESTIGACION_PATHS.entrevistasRevisiones,
+        rutaDestino: buildRutaConPrograma(
+          INVESTIGACION_PATHS.entrevistasRevisiones,
+          null,
+          { buscar },
+        ),
       })
     }
   }
@@ -215,6 +252,7 @@ export function collectTutoriaJuradoPrograma(
       !rec.copiaCedula ||
       !rec.declaracionNoParentesco
     if (incompleto) {
+      const buscar = person.cedula || getNombreCompleto(person)
       alertas.push({
         id: `doc-ext-${person.id}`,
         tabId: 'tutoria',
@@ -222,7 +260,12 @@ export function collectTutoriaJuradoPrograma(
         titulo: 'Docente externo con recaudos incompletos',
         participanteNombre: getNombreCompleto(person),
         detalle: 'Pendiente consignación de recaudos externos',
-        rutaDestino: PERSONAL_ACADEMICO_PATHS.directorio,
+        omitPrograma: true,
+        rutaDestino: buildRutaConPrograma(
+          PERSONAL_ACADEMICO_PATHS.directorio,
+          null,
+          { buscar },
+        ),
       })
     }
   }

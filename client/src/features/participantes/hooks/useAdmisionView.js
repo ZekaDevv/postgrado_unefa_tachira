@@ -1,6 +1,10 @@
 import { useCallback, useMemo, useState } from 'react'
+import { useSyncedSearchQuery } from '../../../hooks/useSyncedSearchQuery'
 import { matchesSearchQuery } from '../../../utils/search'
+import { ESTADOS_ADMISION } from '../constants/participantesConstants'
 import { getRecaudosAdmisionResumen } from '../utils/participantesSelectors'
+
+const VALID_ESTADOS_ADMISION = new Set(ESTADOS_ADMISION)
 
 const ESTADO_PRIORITY = {
   'Entrevista Programada': 1,
@@ -20,10 +24,38 @@ export function isEnProcesoAdmision(estado) {
 }
 
 export function useAdmisionView(participantes, programaSeleccionado) {
-  const [searchQuery, setSearchQuery] = useState('')
-  const [estadoFilter, setEstadoFilter] = useState('')
+  const {
+    searchParams,
+    setSearchParams,
+    searchQuery,
+    setSearchQuery,
+    clearSearchDraft,
+  } = useSyncedSearchQuery('buscar')
+  const paramEstado = searchParams.get('estado') ?? ''
+
+  const estadoFilter = VALID_ESTADOS_ADMISION.has(paramEstado)
+    ? paramEstado
+    : ''
   const [origenFilter, setOrigenFilter] = useState('')
   const [onlyEnProceso, setOnlyEnProceso] = useState(false)
+
+  const setEstadoFilter = useCallback(
+    (value) => {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev)
+          if (value && VALID_ESTADOS_ADMISION.has(value)) {
+            next.set('estado', value)
+          } else {
+            next.delete('estado')
+          }
+          return next
+        },
+        { replace: true },
+      )
+    },
+    [setSearchParams],
+  )
 
   const countByPrograma = useMemo(() => {
     const map = new Map()
@@ -96,11 +128,19 @@ export function useAdmisionView(participantes, programaSeleccionado) {
   )
 
   const resetFilters = useCallback(() => {
-    setSearchQuery('')
-    setEstadoFilter('')
+    clearSearchDraft()
     setOrigenFilter('')
     setOnlyEnProceso(false)
-  }, [])
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev)
+        next.delete('estado')
+        next.delete('buscar')
+        return next
+      },
+      { replace: true },
+    )
+  }, [clearSearchDraft, setSearchParams])
 
   return {
     countByPrograma,

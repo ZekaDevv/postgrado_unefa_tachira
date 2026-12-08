@@ -79,7 +79,7 @@ export function AlertasProgramaPanel({
                 navigate(
                   buildRutaConPrograma(
                     alerta.rutaDestino,
-                    programaSeleccionado,
+                    alerta.omitPrograma ? null : programaSeleccionado,
                   ),
                 )
               }

@@ -1,14 +1,14 @@
 import { getNombreCompleto } from '../../../utils/personFormatters'
 import { PARTICIPANTES_PATHS } from '../../layout/constants/navigation'
-import {
-  CONDICIONES_PARTICIPANTE_ACTIVO,
-  PROGRAMAS_POSTGRADO,
-  UMBRALES_NORMATIVOS,
-} from '../constants/panelControlConstants'
+import { REGLAS_NORMATIVAS } from '../../participantes/constants/participantesConstants'
+import { getPermanenciaResumen } from '../../participantes/utils/participantesSelectors'
+import { isCursanteSeguimientoAcademico } from '../../participantes/utils/participantesSituacion'
+import { PROGRAMAS_POSTGRADO } from '../constants/panelControlConstants'
 import {
   collectPlazosPrograma,
   collectTutoriaJuradoPrograma,
 } from './panelControlAlertasInvestigacion'
+import { buildRutaConPrograma } from './panelControlNavigation'
 
 export function getNivelDePrograma(nombrePrograma) {
   const match = PROGRAMAS_POSTGRADO.find((p) => p.nombre === nombrePrograma)
@@ -19,34 +19,24 @@ export function getNivelDePrograma(nombrePrograma) {
     : 'Maestría'
 }
 
-export function calcularMesesPermanencia(
-  fechaIngreso,
-  aniosMaximos,
-  referenceDate,
-) {
-  const ingreso = new Date(`${fechaIngreso}T00:00:00`)
-  const limite = new Date(ingreso)
-  limite.setFullYear(limite.getFullYear() + aniosMaximos)
-  const mesesRestantes = Math.round(
-    (limite.getTime() - referenceDate.getTime()) /
-      (1000 * 60 * 60 * 24 * 30.4375),
-  )
-  return { mesesRestantes, fechaLimite: limite.toISOString().slice(0, 10) }
-}
-
 function collectPermanenciaPrograma(participantes, referenceDate) {
   const alertas = []
   for (const part of participantes) {
-    const cond = part.condicionAcademica
-    if (!CONDICIONES_PARTICIPANTE_ACTIVO.has(cond) && cond !== 'Suspendido') {
+    if (!isCursanteSeguimientoAcademico(part)) {
       continue
     }
     const nombre = getNombreCompleto(part)
+    const buscar = part.cedula || nombre
+    const rutaDestino = buildRutaConPrograma(
+      PARTICIPANTES_PATHS.trayectoriaAcademica,
+      null,
+      { situacion: 'alerta', buscar },
+    )
     const indice = Number(part.trayectoria?.indiceAcademico ?? 0)
 
     if (
       indice > 0 &&
-      indice < UMBRALES_NORMATIVOS.INDICE_MINIMO_PERMANENCIA
+      indice < REGLAS_NORMATIVAS.INDICE_MINIMO_PERMANENCIA
     ) {
       alertas.push({
         id: `indice-${part.id}`,
@@ -55,43 +45,32 @@ function collectPermanenciaPrograma(participantes, referenceDate) {
         titulo: 'Índice acumulado inferior al mínimo reglamentario',
         participanteNombre: nombre,
         detalle: `Índice ${indice.toFixed(2).replace('.', ',')} puntos (mínimo 14,50)`,
-        rutaDestino: PARTICIPANTES_PATHS.trayectoriaAcademica,
+        rutaDestino,
       })
     }
 
     if (!part.fechaIngreso) continue
-    const nivel = getNivelDePrograma(part.programa)
-    const baseAnios =
-      UMBRALES_NORMATIVOS.PERMANENCIA_ANIOS_POR_NIVEL[nivel] ?? 4
-    const aniosMaximos =
-      baseAnios + Number(part.trayectoria?.prorrogaAprobadaAnios ?? 0)
-    const { mesesRestantes, fechaLimite } = calcularMesesPermanencia(
-      part.fechaIngreso,
-      aniosMaximos,
-      referenceDate,
-    )
+    const permanencia = getPermanenciaResumen(part, referenceDate)
 
-    if (mesesRestantes < 0) {
+    if (permanencia.estado === 'Vencida') {
       alertas.push({
         id: `perm-vencida-${part.id}`,
         tabId: 'permanencia',
         critica: true,
         titulo: 'Tiempo máximo de permanencia vencido',
         participanteNombre: nombre,
-        detalle: `Límite de ${aniosMaximos} años vencido el ${fechaLimite}`,
-        rutaDestino: PARTICIPANTES_PATHS.trayectoriaAcademica,
+        detalle: `Límite de ${permanencia.aniosPermitidos} años vencido el ${permanencia.fechaLimite}`,
+        rutaDestino,
       })
-    } else if (
-      mesesRestantes <= UMBRALES_NORMATIVOS.MESES_AVISO_PERMANENCIA
-    ) {
+    } else if (permanencia.estado === 'Por vencer') {
       alertas.push({
         id: `perm-proxima-${part.id}`,
         tabId: 'permanencia',
         critica: false,
         titulo: 'Permanencia próxima al límite máximo',
         participanteNombre: nombre,
-        detalle: `Restan ${mesesRestantes} mes(es) del límite de ${aniosMaximos} años (${fechaLimite})`,
-        rutaDestino: PARTICIPANTES_PATHS.trayectoriaAcademica,
+        detalle: `Restan ${permanencia.mesesRestantes} mes(es) del límite de ${permanencia.aniosPermitidos} años (${permanencia.fechaLimite})`,
+        rutaDestino,
       })
     }
   }

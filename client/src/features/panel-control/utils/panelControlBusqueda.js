@@ -9,6 +9,7 @@ import {
   PARTICIPANTES_PATHS,
   PERSONAL_ACADEMICO_PATHS,
 } from '../../layout/constants/navigation'
+import { buildRutaConPrograma } from './panelControlNavigation'
 
 export function buscarEnPrograma(query, data, programaSeleccionado) {
   if (!programaSeleccionado) return []
@@ -41,6 +42,29 @@ export function buscarEnPrograma(query, data, programaSeleccionado) {
     return tokens.every((t) => hay.includes(t))
   }
 
+  const buildInvRuta = (exp) => {
+    if (!exp) return null
+    const buscar = exp.participante?.cedula || exp.codigo || ''
+    if (exp.fase === 'defensas') {
+      return buildRutaConPrograma(
+        INVESTIGACION_PATHS.defensasVeredictos,
+        null,
+        { buscar },
+      )
+    }
+    if (exp.fase === 'revisiones') {
+      return buildRutaConPrograma(
+        INVESTIGACION_PATHS.entrevistasRevisiones,
+        null,
+        { buscar },
+      )
+    }
+    return buildRutaConPrograma(INVESTIGACION_PATHS.proyectosLineas, null, {
+      etapa: 'Proyecto',
+      buscar,
+    })
+  }
+
   const resultados = []
   const vistas = new Set()
 
@@ -56,13 +80,11 @@ export function buscarEnPrograma(query, data, programaSeleccionado) {
       ? getNombreCompleto(inv.tutor)
       : part.trayectoria?.investigacion?.tutorNombre || 'Sin tutor asignado'
 
-    const rutaInvestigacion = inv
-      ? inv.fase === 'defensas'
-        ? INVESTIGACION_PATHS.defensasVeredictos
-        : inv.fase === 'revisiones'
-          ? INVESTIGACION_PATHS.entrevistasRevisiones
-          : INVESTIGACION_PATHS.proyectosLineas
-      : null
+    const rutaInvestigacion = buildInvRuta(inv)
+    const rutaBasePerfil =
+      part.condicionAcademica === 'Aspirante'
+        ? PARTICIPANTES_PATHS.admisionIngreso
+        : PARTICIPANTES_PATHS.trayectoriaAcademica
 
     resultados.push({
       id: `part-${part.id}`,
@@ -83,7 +105,9 @@ export function buscarEnPrograma(query, data, programaSeleccionado) {
         part.trayectoria?.investigacion?.tituloTrabajo ||
         'Sin trabajo registrado',
       tutor: tutorNombre,
-      rutaDestino: PARTICIPANTES_PATHS.trayectoriaAcademica,
+      rutaDestino: buildRutaConPrograma(rutaBasePerfil, null, {
+        buscar: part.cedula,
+      }),
       rutaSecundaria: rutaInvestigacion,
       rutaSecundariaLabel: rutaInvestigacion ? 'Expediente' : null,
     })
@@ -107,10 +131,7 @@ export function buscarEnPrograma(query, data, programaSeleccionado) {
       indiceOGradoValor: exp.codigo,
       trabajoInvestigacion: exp.titulo,
       tutor: exp.tutor ? getNombreCompleto(exp.tutor) : 'Sin tutor asignado',
-      rutaDestino:
-        exp.fase === 'defensas'
-          ? INVESTIGACION_PATHS.defensasVeredictos
-          : INVESTIGACION_PATHS.entrevistasRevisiones,
+      rutaDestino: buildInvRuta(exp),
     })
   }
 
@@ -137,8 +158,17 @@ export function buscarEnPrograma(query, data, programaSeleccionado) {
           ? `${tutoriasProg.length} trabajo(s) en tutoría en este programa`
           : 'Sin tutorías activas en este programa',
       tutor: `${doc.procedencia} · ${doc.condicion}`,
-      rutaDestino: PERSONAL_ACADEMICO_PATHS.directorio,
-      rutaSecundaria: PERSONAL_ACADEMICO_PATHS.asignacionesCarga,
+      omitPrograma: true,
+      rutaDestino: buildRutaConPrograma(
+        PERSONAL_ACADEMICO_PATHS.directorio,
+        null,
+        { buscar: doc.cedula },
+      ),
+      rutaSecundaria: buildRutaConPrograma(
+        PERSONAL_ACADEMICO_PATHS.asignacionesCarga,
+        null,
+        { buscar: doc.cedula },
+      ),
       rutaSecundariaLabel: 'Asignaciones',
     })
   }

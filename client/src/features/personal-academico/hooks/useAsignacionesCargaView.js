@@ -1,5 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router'
 import { PROGRAMAS_POSTGRADO } from '../constants/personalAcademicoConstants'
+import { isTutorDisponibleEnPrograma } from '../utils/personalAcademicoSelectors'
 import { getTrabajosDocenteInvestigacion } from './usePersonalAcademico'
 import { buildPersonalProgramGroups } from './usePersonalProgramaScope'
 
@@ -34,7 +36,40 @@ export function useAsignacionesCargaView(
   expedientes,
   programaSeleccionado,
 ) {
-  const [activeKpiFilter, setActiveKpiFilter] = useState('todos')
+  const [searchParams, setSearchParams] = useSearchParams()
+  const filtroParam = searchParams.get('filtro') ?? ''
+  const isTutoresFilter = filtroParam === 'tutores'
+
+  const [activeKpiFilter, setActiveKpiFilterState] = useState('todos')
+
+  const clearUrlFilters = useCallback(() => {
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev)
+        next.delete('filtro')
+        next.delete('buscar')
+        return next
+      },
+      { replace: true },
+    )
+  }, [setSearchParams])
+
+  const setActiveKpiFilter = useCallback(
+    (nextMode) => {
+      setActiveKpiFilterState(nextMode)
+      if (isTutoresFilter) {
+        setSearchParams(
+          (prev) => {
+            const next = new URLSearchParams(prev)
+            next.delete('filtro')
+            return next
+          },
+          { replace: true },
+        )
+      }
+    },
+    [isTutoresFilter, setSearchParams],
+  )
 
   const programGroups = useMemo(() => {
     const metricMap = new Map()
@@ -70,6 +105,12 @@ export function useAsignacionesCargaView(
     return enrichedProgram
       .filter((row) => {
         if (!filteredIdsSet.has(row.person.id)) return false
+        if (
+          isTutoresFilter &&
+          !isTutorDisponibleEnPrograma(row.person, programaSeleccionado)
+        ) {
+          return false
+        }
         if (activeKpiFilter === 'unidades') {
           return row.unidadesPrograma.length > 0
         }
@@ -83,11 +124,19 @@ export function useAsignacionesCargaView(
           b.totalJurados -
           (a.totalTutorias + a.totalJurados),
       )
-  }, [enrichedProgram, filteredIdsSet, activeKpiFilter])
+  }, [
+    enrichedProgram,
+    filteredIdsSet,
+    isTutoresFilter,
+    programaSeleccionado,
+    activeKpiFilter,
+  ])
 
   return {
-    activeKpiFilter,
+    activeKpiFilter: isTutoresFilter ? '' : activeKpiFilter,
     setActiveKpiFilter,
+    isTutoresFilter,
+    clearUrlFilters,
     programGroups,
     enrichedProgram,
     counts,

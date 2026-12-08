@@ -57,6 +57,18 @@ export function isGradoAptoParaPrograma(gradoAcademico, programa) {
   return rangoDocente >= rangoMinimo
 }
 
+export function isTutorDisponibleEnPrograma(person, programa) {
+  if (!person || !programa) return false
+  return (
+    Array.isArray(person.programas) &&
+    person.programas.includes(programa) &&
+    Boolean(person.disponible) &&
+    Array.isArray(person.roles) &&
+    person.roles.includes('Tutor') &&
+    isGradoAptoParaPrograma(person.gradoAcademico, programa)
+  )
+}
+
 function matchesPerson(person, candidate) {
   if (!person || !candidate) return false
   if (candidate.personalId && person.id && candidate.personalId === person.id) {

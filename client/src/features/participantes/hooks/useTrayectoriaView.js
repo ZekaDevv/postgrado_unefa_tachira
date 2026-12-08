@@ -1,16 +1,58 @@
 import { useCallback, useMemo, useState } from 'react'
+import { useSyncedSearchQuery } from '../../../hooks/useSyncedSearchQuery'
 import { matchesSearchQuery } from '../../../utils/search'
-import { REGLAS_NORMATIVAS } from '../constants/participantesConstants'
+import { CONDICIONES_ACADEMICAS } from '../constants/participantesConstants'
 import {
   getAlertasParticipante,
   getPermanenciaResumen,
   getProgramaConfig,
 } from '../utils/participantesSelectors'
+import {
+  getSituacionAcademicaEstado,
+  hasAlertaSituacionAcademica,
+} from '../utils/participantesSituacion'
+
+const VALID_CONDICIONES = new Set(
+  CONDICIONES_ACADEMICAS.filter((c) => c !== 'Aspirante'),
+)
 
 export function useTrayectoriaView(participantes, programaSeleccionado) {
-  const [searchQuery, setSearchQuery] = useState('')
+  const {
+    searchParams,
+    setSearchParams,
+    searchQuery,
+    setSearchQuery,
+    clearSearchDraft,
+  } = useSyncedSearchQuery('buscar')
+  const paramEstado = searchParams.get('estado') ?? ''
+  const paramSituacion = searchParams.get('situacion') ?? ''
+
   const [cohorteFilter, setCohorteFilter] = useState('')
-  const [condicionFilter, setCondicionFilter] = useState('')
+
+  const condicionFilter = VALID_CONDICIONES.has(paramEstado) ? paramEstado : ''
+  const situacionFilter =
+    paramSituacion === 'regular' || paramSituacion === 'alerta'
+      ? paramSituacion
+      : ''
+
+  const setCondicionFilter = useCallback(
+    (value) => {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev)
+          next.delete('situacion')
+          if (value && VALID_CONDICIONES.has(value)) {
+            next.set('estado', value)
+          } else {
+            next.delete('estado')
+          }
+          return next
+        },
+        { replace: true },
+      )
+    },
+    [setSearchParams],
+  )
 
   const cursantes = useMemo(
     () =>
@@ -48,14 +90,8 @@ export function useTrayectoriaView(participantes, programaSeleccionado) {
     const soloTesis = programCursantes.filter(
       (p) => p.condicionAcademica === 'Solo Trabajo/Tesis',
     ).length
-    const enRiesgo = programCursantes.filter(
-      (p) =>
-        p.condicionAcademica === 'En Riesgo' ||
-        p.condicionAcademica === 'Suspendido' ||
-        (p.condicionAcademica !== 'Egresado' &&
-          p.trayectoria.indiceAcademico > 0 &&
-          p.trayectoria.indiceAcademico <
-            REGLAS_NORMATIVAS.INDICE_MINIMO_PERMANENCIA),
+    const enRiesgo = programCursantes.filter((p) =>
+      hasAlertaSituacionAcademica(p),
     ).length
     const idiomaAprobado = programCursantes.filter((p) =>
       String(p.trayectoria.idiomaInstrumental?.estado ?? '').startsWith(
@@ -72,19 +108,46 @@ export function useTrayectoriaView(participantes, programaSeleccionado) {
       if (condicionFilter && item.condicionAcademica !== condicionFilter) {
         return false
       }
+      if (
+        situacionFilter === 'regular' &&
+        getSituacionAcademicaEstado(item) !== 'regular'
+      ) {
+        return false
+      }
+      if (
+        situacionFilter === 'alerta' &&
+        !hasAlertaSituacionAcademica(item)
+      ) {
+        return false
+      }
       return matchesSearchQuery(searchQuery, item, [item.expediente])
     })
-  }, [programCursantes, searchQuery, cohorteFilter, condicionFilter])
+  }, [
+    programCursantes,
+    searchQuery,
+    cohorteFilter,
+    condicionFilter,
+    situacionFilter,
+  ])
 
   const hasActiveFilters = Boolean(
-    searchQuery.trim() || cohorteFilter || condicionFilter,
+    searchQuery.trim() || cohorteFilter || condicionFilter || situacionFilter,
   )
 
   const resetFilters = useCallback(() => {
-    setSearchQuery('')
+    clearSearchDraft()
     setCohorteFilter('')
-    setCondicionFilter('')
-  }, [])
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev)
+        next.delete('estado')
+        next.delete('situacion')
+        next.delete('buscar')
+        return next
+      },
+      { replace: true },
+    )
+  }, [clearSearchDraft, setCohorteFilter, setSearchParams])
 
   return {
     countByPrograma,
@@ -95,6 +158,7 @@ export function useTrayectoriaView(participantes, programaSeleccionado) {
     setCohorteFilter,
     condicionFilter,
     setCondicionFilter,
+    situacionFilter,
     summary,
     filteredCursantes,
     hasActiveFilters,

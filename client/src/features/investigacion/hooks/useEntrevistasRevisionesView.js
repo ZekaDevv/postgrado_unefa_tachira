@@ -1,4 +1,5 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useMemo } from 'react'
+import { useSyncedSearchQuery } from '../../../hooks/useSyncedSearchQuery'
 import { getNombreCompleto } from '../../../utils/personFormatters'
 import { matchesSearchQuery } from '../../../utils/search'
 import {
@@ -29,6 +30,8 @@ export const TABS_ENTREVISTAS = [
     estados: ['Apto para Defensa'],
   },
 ]
+
+const VALID_TABS = new Set(TABS_ENTREVISTAS.map((t) => t.id))
 
 const ETAPA_FORMAL_MAP = {
   'Jurado por Designar': 'Jurado por designar',
@@ -166,8 +169,33 @@ export function useEntrevistasRevisionesView(
   expedientes,
   programaSeleccionado,
 ) {
-  const [activeTab, setActiveTab] = useState('todas')
-  const [searchQuery, setSearchQuery] = useState('')
+  const {
+    searchParams,
+    setSearchParams,
+    searchQuery,
+    setSearchQuery,
+    clearSearchDraft,
+  } = useSyncedSearchQuery('buscar')
+  const paramTab = searchParams.get('tab') ?? ''
+  const activeTab = VALID_TABS.has(paramTab) ? paramTab : 'todas'
+
+  const setActiveTab = useCallback(
+    (nextTab) => {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev)
+          if (nextTab && nextTab !== 'todas' && VALID_TABS.has(nextTab)) {
+            next.set('tab', nextTab)
+          } else {
+            next.delete('tab')
+          }
+          return next
+        },
+        { replace: true },
+      )
+    },
+    [setSearchParams],
+  )
 
   const expedientesFase = useMemo(
     () => filterExpedientesPorFase(expedientes, 'revisiones'),
@@ -214,11 +242,20 @@ export function useEntrevistasRevisionesView(
     })
   }, [programExpedientes, activeTab, searchQuery])
 
-  const hasActiveFilters = Boolean(searchQuery.trim())
+  const hasActiveFilters = Boolean(searchQuery.trim() || activeTab !== 'todas')
 
   const resetFilters = useCallback(() => {
-    setSearchQuery('')
-  }, [])
+    clearSearchDraft()
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev)
+        next.delete('tab')
+        next.delete('buscar')
+        return next
+      },
+      { replace: true },
+    )
+  }, [clearSearchDraft, setSearchParams])
 
   return {
     countByPrograma,

@@ -55,22 +55,32 @@ export function useParticipanteProgramaScope() {
 
   const seleccionarPrograma = useCallback(
     (nombrePrograma) => {
-      const next = new URLSearchParams(searchParams)
-      if (nombrePrograma) {
-        next.set('programa', nombrePrograma)
-      } else {
-        next.delete('programa')
-      }
-      setSearchParams(next, { replace: true })
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev)
+          if (nombrePrograma) {
+            next.set('programa', nombrePrograma)
+          } else {
+            next.delete('programa')
+          }
+          return next
+        },
+        { replace: true },
+      )
     },
-    [searchParams, setSearchParams],
+    [setSearchParams],
   )
 
   const limpiarPrograma = useCallback(() => {
-    const next = new URLSearchParams(searchParams)
-    next.delete('programa')
-    setSearchParams(next, { replace: true })
-  }, [searchParams, setSearchParams])
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev)
+        next.delete('programa')
+        return next
+      },
+      { replace: true },
+    )
+  }, [setSearchParams])
 
   return {
     programaSeleccionado,

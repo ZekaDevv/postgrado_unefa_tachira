@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router'
 import { FileDown, UserPlus } from 'lucide-react'
 import { Button } from '../../../components/ui/Button'
 import { CollapsibleSummary } from '../../../components/ui/CollapsibleSummary'
@@ -38,6 +39,69 @@ export function DirectorioPage() {
     toggleSelectRow,
     clearSelection,
   } = useRowSelection(filteredPersonal)
+
+  const [searchParams, setSearchParams] = useSearchParams()
+  const paramBuscar = searchParams.get('buscar') ?? ''
+  const paramRol = searchParams.get('rol') ?? ''
+  const paramGrado = searchParams.get('grado') ?? ''
+  const paramProcedencia = searchParams.get('procedencia') ?? ''
+
+  useEffect(() => {
+    if (paramBuscar) setSearchQuery(paramBuscar)
+    if (paramRol) setRolFilter(paramRol)
+    if (paramGrado) setGradoFilter(paramGrado)
+    if (paramProcedencia) setProcedenciaFilter(paramProcedencia)
+  }, [
+    paramBuscar,
+    paramGrado,
+    paramProcedencia,
+    paramRol,
+    setGradoFilter,
+    setProcedenciaFilter,
+    setRolFilter,
+    setSearchQuery,
+  ])
+
+  const handleSearchChange = useCallback(
+    (value) => {
+      setSearchQuery(value)
+      if (!value && paramBuscar) {
+        setSearchParams(
+          (prev) => {
+            const next = new URLSearchParams(prev)
+            next.delete('buscar')
+            return next
+          },
+          { replace: true },
+        )
+      }
+    },
+    [paramBuscar, setSearchParams, setSearchQuery],
+  )
+
+  const handleResetAllFilters = useCallback(() => {
+    resetFilters()
+    if (paramBuscar || paramRol || paramGrado || paramProcedencia) {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev)
+          next.delete('buscar')
+          next.delete('rol')
+          next.delete('grado')
+          next.delete('procedencia')
+          return next
+        },
+        { replace: true },
+      )
+    }
+  }, [
+    paramBuscar,
+    paramGrado,
+    paramProcedencia,
+    paramRol,
+    resetFilters,
+    setSearchParams,
+  ])
 
   const [isSummaryOpen, setIsSummaryOpen] = useState(true)
   const [isFormOpen, setIsFormOpen] = useState(false)
@@ -146,7 +210,7 @@ export function DirectorioPage() {
 
       <DirectorioFiltersBar
         searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
+        onSearchChange={handleSearchChange}
         gradoFilter={gradoFilter}
         onGradoChange={setGradoFilter}
         procedenciaFilter={procedenciaFilter}
@@ -158,7 +222,7 @@ export function DirectorioPage() {
         selectedCount={selectedIds.length}
         onClearSelection={clearSelection}
         hasActiveFilters={hasActiveFilters}
-        onResetFilters={resetFilters}
+        onResetFilters={handleResetAllFilters}
       />
 
       <DirectorioTable
@@ -169,7 +233,7 @@ export function DirectorioPage() {
         onToggleSelectAll={toggleSelectAll}
         onToggleSelectRow={toggleSelectRow}
         hasActiveFilters={hasActiveFilters}
-        onResetFilters={resetFilters}
+        onResetFilters={handleResetAllFilters}
         onView={setViewingPersonId}
         onEdit={handleOpenEdit}
         onToggleDisponibilidad={toggleDisponibilidad}

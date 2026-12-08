@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router'
 import { ChevronDown, FileDown, FileText, Printer } from 'lucide-react'
 import { Button } from '../../../components/ui/Button'
 import {
@@ -47,6 +48,8 @@ export function AsignacionesCargaPage() {
   const {
     activeKpiFilter,
     setActiveKpiFilter,
+    isTutoresFilter,
+    clearUrlFilters,
     programGroups,
     enrichedProgram,
     counts,
@@ -57,6 +60,14 @@ export function AsignacionesCargaPage() {
     expedientes,
     programaSeleccionado,
   )
+
+  const [searchParams, setSearchParams] = useSearchParams()
+  const paramBuscar = searchParams.get('buscar') ?? ''
+  useEffect(() => {
+    if (paramBuscar) {
+      setSearchQuery(paramBuscar)
+    }
+  }, [paramBuscar, setSearchQuery])
 
   const [modalState, setModalState] = useState({ personId: null, mode: 'view' })
   const [isExportOpen, setIsExportOpen] = useState(false)
@@ -94,11 +105,14 @@ export function AsignacionesCargaPage() {
     ? (enrichedProgram.find((r) => r.person.id === modalState.personId) ?? null)
     : null
   const hasFilters = Boolean(
-    searchQuery.trim() || activeKpiFilter !== 'todos',
+    searchQuery.trim() ||
+      (activeKpiFilter && activeKpiFilter !== 'todos') ||
+      isTutoresFilter,
   )
   const handleClearAll = () => {
     resetFilters()
     setActiveKpiFilter('todos')
+    clearUrlFilters()
   }
 
   return (
@@ -213,8 +227,33 @@ export function AsignacionesCargaPage() {
           <SearchInput
             id="carga-search"
             value={searchQuery}
-            onChange={(event) => setSearchQuery(event.target.value)}
-            onClear={() => setSearchQuery('')}
+            onChange={(event) => {
+              const val = event.target.value
+              setSearchQuery(val)
+              if (!val && paramBuscar) {
+                setSearchParams(
+                  (prev) => {
+                    const next = new URLSearchParams(prev)
+                    next.delete('buscar')
+                    return next
+                  },
+                  { replace: true },
+                )
+              }
+            }}
+            onClear={() => {
+              setSearchQuery('')
+              if (paramBuscar) {
+                setSearchParams(
+                  (prev) => {
+                    const next = new URLSearchParams(prev)
+                    next.delete('buscar')
+                    return next
+                  },
+                  { replace: true },
+                )
+              }
+            }}
             placeholder="Buscar por cédula o docente..."
             aria-label="Buscar por cédula o docente"
           />

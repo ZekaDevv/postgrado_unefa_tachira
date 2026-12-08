@@ -37,8 +37,8 @@ export {
   isGradoAptoParaPrograma,
 } from '../utils/personalAcademicoSelectors'
 
-const STORAGE_KEY = 'unefa-postgrado-personal-academico-v6'
-const STORAGE_KEY_COMITES = 'unefa-postgrado-comites-academicos-v2'
+const STORAGE_KEY = 'unefa-postgrado-personal-academico-v7'
+const STORAGE_KEY_COMITES = 'unefa-postgrado-comites-academicos-v3'
 
 const personalStore = createLocalStore({
   storageKey: STORAGE_KEY,

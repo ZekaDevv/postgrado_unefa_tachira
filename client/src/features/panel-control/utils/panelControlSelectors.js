@@ -1,17 +1,22 @@
 import { getNombreCompleto } from '../../../utils/personFormatters'
+import {
+  isInvestigacionAprobada,
+  isInvestigacionDefensaProgramada,
+} from '../../investigacion/utils/investigacionSelectors'
 import { INVESTIGACION_PATHS } from '../../layout/constants/navigation'
 import {
-  CONDICIONES_PARTICIPANTE_ACTIVO,
+  hasAlertaSituacionAcademica,
+  isCursanteSeguimientoAcademico,
+  isParticipanteActivo,
+} from '../../participantes/utils/participantesSituacion'
+import { isTutorDisponibleEnPrograma } from '../../personal-academico/utils/personalAcademicoSelectors'
+import {
   ESTADOS_INVESTIGACION_CERRADOS,
   PROGRAMAS_POSTGRADO,
-  UMBRALES_NORMATIVOS,
 } from '../constants/panelControlConstants'
-import {
-  calcularMesesPermanencia,
-  computeAlertasPorPrograma,
-  getNivelDePrograma,
-} from './panelControlAlertas'
+import { computeAlertasPorPrograma } from './panelControlAlertas'
 import { buscarEnPrograma } from './panelControlBusqueda'
+import { buildRutaConPrograma } from './panelControlNavigation'
 
 export { buscarEnPrograma, computeAlertasPorPrograma }
 
@@ -39,9 +44,7 @@ export function filterProgramaData(
 export function buildProgramasSelectorCards({ participantes = [] } = {}) {
   return PROGRAMAS_POSTGRADO.map((prog) => {
     const participantesActivos = participantes.filter(
-      (p) =>
-        p.programa === prog.nombre &&
-        CONDICIONES_PARTICIPANTE_ACTIVO.has(p.condicionAcademica),
+      (p) => p.programa === prog.nombre && isParticipanteActivo(p),
     ).length
     return { ...prog, participantesActivos }
   })
@@ -51,9 +54,7 @@ export function computeMetricasPrograma(data, programaSeleccionado) {
   const { participantes, personalAcademico, investigaciones } =
     filterProgramaData(data, programaSeleccionado)
 
-  const participantesActivos = participantes.filter((p) =>
-    CONDICIONES_PARTICIPANTE_ACTIVO.has(p.condicionAcademica),
-  ).length
+  const participantesActivos = participantes.filter(isParticipanteActivo).length
 
   const indices = participantes
     .filter(
@@ -71,11 +72,8 @@ export function computeMetricasPrograma(data, programaSeleccionado) {
           .replace('.', ',')
       : '—'
 
-  const tutoresDisponibles = personalAcademico.filter(
-    (p) =>
-      Boolean(p.disponible) &&
-      Array.isArray(p.roles) &&
-      p.roles.includes('Tutor'),
+  const tutoresDisponibles = personalAcademico.filter((p) =>
+    isTutorDisponibleEnPrograma(p, programaSeleccionado),
   ).length
 
   return {
@@ -96,18 +94,8 @@ export function computeAvanceInvestigacionesPrograma(
 
   const proyecto = list.filter((e) => e.fase === 'proyectos').length
   const revisionEntrevista = list.filter((e) => e.fase === 'revisiones').length
-  const defensaProgramada = list.filter(
-    (e) =>
-      e.estado === 'Defensa Programada' ||
-      e.estado === 'Suspendida / Reprogramada',
-  ).length
-  const aprobados = list.filter(
-    (e) =>
-      e.estado === 'Aprobado (Pend. Tomo)' ||
-      e.estado === 'Cerrado / Consignado' ||
-      e.veredicto?.resultado === 'Aprobado' ||
-      e.veredicto?.resultado === 'Aprobado con Mención',
-  ).length
+  const defensaProgramada = list.filter(isInvestigacionDefensaProgramada).length
+  const aprobados = list.filter(isInvestigacionAprobada).length
 
   const maxValor = Math.max(
     1,
@@ -122,7 +110,9 @@ export function computeAvanceInvestigacionesPrograma(
       id: 'proyecto',
       label: 'Proyecto',
       cantidad: proyecto,
-      ruta: INVESTIGACION_PATHS.proyectosLineas,
+      ruta: buildRutaConPrograma(INVESTIGACION_PATHS.proyectosLineas, null, {
+        etapa: 'Proyecto',
+      }),
     },
     {
       id: 'revision',
@@ -134,13 +124,17 @@ export function computeAvanceInvestigacionesPrograma(
       id: 'defensa',
       label: 'Defensa Programada',
       cantidad: defensaProgramada,
-      ruta: INVESTIGACION_PATHS.defensasVeredictos,
+      ruta: buildRutaConPrograma(INVESTIGACION_PATHS.defensasVeredictos, null, {
+        estado: 'Defensa Programada',
+      }),
     },
     {
       id: 'aprobados',
       label: 'Aprobados',
       cantidad: aprobados,
-      ruta: INVESTIGACION_PATHS.defensasVeredictos,
+      ruta: buildRutaConPrograma(INVESTIGACION_PATHS.defensasVeredictos, null, {
+        estado: 'Aprobado',
+      }),
     },
   ].map((item) => ({
     ...item,
@@ -157,41 +151,12 @@ export function computeSituacionAcademicaPrograma(
   const cursantes = participantes.filter(
     (p) =>
       p.programa === programaSeleccionado &&
-      (CONDICIONES_PARTICIPANTE_ACTIVO.has(p.condicionAcademica) ||
-        p.condicionAcademica === 'Suspendido'),
+      isCursanteSeguimientoAcademico(p),
   )
 
-  let conAlerta = 0
-  for (const part of cursantes) {
-    const indice = Number(part.trayectoria?.indiceAcademico ?? 0)
-    const bajoIndice =
-      indice > 0 && indice < UMBRALES_NORMATIVOS.INDICE_MINIMO_PERMANENCIA
-
-    let alertaPermanencia = false
-    if (part.fechaIngreso) {
-      const nivel = getNivelDePrograma(part.programa)
-      const baseAnios =
-        UMBRALES_NORMATIVOS.PERMANENCIA_ANIOS_POR_NIVEL[nivel] ?? 4
-      const aniosMax =
-        baseAnios + Number(part.trayectoria?.prorrogaAprobadaAnios ?? 0)
-      const { mesesRestantes } = calcularMesesPermanencia(
-        part.fechaIngreso,
-        aniosMax,
-        referenceDate,
-      )
-      alertaPermanencia =
-        mesesRestantes <= UMBRALES_NORMATIVOS.MESES_AVISO_PERMANENCIA
-    }
-
-    if (
-      bajoIndice ||
-      alertaPermanencia ||
-      part.condicionAcademica === 'En Riesgo' ||
-      part.condicionAcademica === 'Suspendido'
-    ) {
-      conAlerta += 1
-    }
-  }
+  const conAlerta = cursantes.filter((part) =>
+    hasAlertaSituacionAcademica(part, referenceDate),
+  ).length
 
   const total = cursantes.length
   const regulares = Math.max(0, total - conAlerta)
@@ -223,12 +188,17 @@ export function computeProximasDefensasHitosPrograma(
         exp.defensa?.fecha ||
         exp.entrevistaPrivada?.fecha ||
         null
-      const rutaDestino =
+      const buscar = exp.participante?.cedula || exp.codigo || ''
+      const baseRuta =
         exp.fase === 'defensas'
           ? INVESTIGACION_PATHS.defensasVeredictos
           : exp.fase === 'revisiones'
             ? INVESTIGACION_PATHS.entrevistasRevisiones
             : INVESTIGACION_PATHS.proyectosLineas
+      const rutaDestino = buildRutaConPrograma(baseRuta, null, {
+        ...(exp.fase === 'proyectos' ? { etapa: 'Proyecto' } : {}),
+        buscar,
+      })
 
       return {
         id: exp.id,

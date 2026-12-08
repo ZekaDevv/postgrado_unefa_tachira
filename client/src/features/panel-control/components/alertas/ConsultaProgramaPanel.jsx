@@ -158,7 +158,9 @@ export function ConsultaProgramaPanel({
                     navigate(
                       buildRutaConPrograma(
                         fichaSeleccionada.rutaDestino,
-                        programaSeleccionado,
+                        fichaSeleccionada.omitPrograma
+                          ? null
+                          : programaSeleccionado,
                       ),
                     )
                   }
