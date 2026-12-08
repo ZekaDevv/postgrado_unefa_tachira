@@ -15,13 +15,9 @@ import {
   getRecaudosRequeridosPorOrigen,
 } from '../../utils/participantesSelectors'
 import { ChecklistToggleItem } from '../shared/ChecklistToggleItem'
-import {
-  EstadoAdmisionBadge,
-  IdiomaBadge,
-  OrigenTituloBadge,
-} from '../shared/ParticipanteBadges'
-import { ParticipanteModalHeader } from '../shared/ParticipanteModalHeader'
+import { IdiomaBadge } from '../shared/ParticipanteBadges'
 import { AdmisionDecisionSection } from './AdmisionDecisionSection'
+import { AdmisionDetalleHeader } from './AdmisionDetalleHeader'
 
 export function AdmisionDetalleModal({
   participante,
@@ -55,20 +51,11 @@ export function AdmisionDetalleModal({
       initialFocusRef={closeButtonRef}
       size="3xl"
     >
-      <ParticipanteModalHeader
+      <AdmisionDetalleHeader
         titleId={titleId}
         closeButtonRef={closeButtonRef}
         onClose={onClose}
-        closeAriaLabel="Cerrar ficha de admisión"
         participante={participante}
-        metaLine={`${participante.cedula} · ${participante.expediente}`}
-        programLine={`${participante.programa} · Cohorte ${participante.cohorte} · Período ${participante.periodoIngreso}`}
-        badges={
-          <>
-            <EstadoAdmisionBadge estado={admision.estado} />
-            <OrigenTituloBadge origen={participante.origenTitulo} />
-          </>
-        }
       />
 
       <Modal.Body className="space-y-5">
@@ -97,15 +84,12 @@ export function AdmisionDetalleModal({
 
           <div className="rounded-[var(--radius-lg)] border border-edge bg-surface-subtle/50 p-3">
             <p className="text-xs font-medium text-ink-muted">
-              Evaluación Baremo
+              Evaluación Baremo (a entrevista)
             </p>
             <p className="mt-1 text-lg font-bold tracking-tight text-ink tabular-nums">
               {admision.puntajeBaremo !== null
                 ? `${admision.puntajeBaremo} pts`
                 : 'Pendiente'}
-            </p>
-            <p className="mt-1.5 text-[11px] text-ink-muted">
-              Credenciales académicas
             </p>
           </div>
 

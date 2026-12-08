@@ -1,10 +1,57 @@
 import {
+  formatCedulaConPuntos,
+  parseVenezuelanPhone,
+} from '../../../utils/personFormatters'
+import {
   COHORTES_DISPONIBLES,
   PERIODOS_ACADEMICOS,
   PROGRAMAS_POSTGRADO,
   RECAUDOS_ADMISION,
 } from '../constants/participantesConstants'
 import { getProgramaConfig } from './participantesSelectors'
+
+export const CEDULA_PREFIJOS = ['V-', 'E-', 'P-']
+
+export const TELEFONO_CODIGOS = [
+  '0412',
+  '0414',
+  '0424',
+  '0416',
+  '0426',
+  '0276',
+  '0212',
+  '0274',
+  '0277',
+]
+
+export function parseAdmisionCedula(cedulaRaw) {
+  const trimmed = String(cedulaRaw ?? '').trim()
+  const match = /^([VEPvep])-?(.+)$/.exec(trimmed)
+  if (match) {
+    const prefijo = `${match[1].toUpperCase()}-`
+    const rawNum = match[2].trim()
+    const numero =
+      prefijo === 'P-'
+        ? rawNum.replace(/[^a-zA-Z0-9]/g, '').toUpperCase()
+        : rawNum.replace(/\D/g, '')
+    return { prefijo, numero }
+  }
+  return {
+    prefijo: 'V-',
+    numero: trimmed.replace(/\D/g, ''),
+  }
+}
+
+export function formatAdmisionCedula(prefijo, numero) {
+  const cleanPrefijo = CEDULA_PREFIJOS.includes(prefijo) ? prefijo : 'V-'
+  if (cleanPrefijo === 'P-') {
+    const clean = String(numero ?? '')
+      .replace(/[^a-zA-Z0-9]/g, '')
+      .toUpperCase()
+    return clean ? `P-${clean}` : ''
+  }
+  return formatCedulaConPuntos(cleanPrefijo, numero)
+}
 
 export function createEmptyRecaudos() {
   return RECAUDOS_ADMISION.reduce((acc, item) => {
@@ -13,17 +60,22 @@ export function createEmptyRecaudos() {
   }, {})
 }
 
-export function buildInitialAdmisionForm(participante, defaultProgramaNombre = '') {
+export function buildInitialAdmisionForm(
+  participante,
+  defaultProgramaNombre = '',
+) {
   if (!participante) {
     const defaultPrograma =
       PROGRAMAS_POSTGRADO.find((p) => p.nombre === defaultProgramaNombre) ??
       PROGRAMAS_POSTGRADO[0]
     return {
-      cedula: '',
+      cedulaPrefijo: 'V-',
+      cedulaNumero: '',
       nombres: '',
       apellidos: '',
       fotoUrl: '',
-      telefono: '',
+      telefonoCodigo: '0414',
+      telefonoNumero: '',
       correo: '',
       origenTitulo: 'UNEFA',
       esExtranjeroResidente: false,
@@ -45,12 +97,20 @@ export function buildInitialAdmisionForm(participante, defaultProgramaNombre = '
   }
 
   const progCfg = getProgramaConfig(participante.programa)
+  const cedulaParsed = parseAdmisionCedula(participante.cedula)
+  const telefonoParsed = parseVenezuelanPhone(
+    participante.telefono,
+    TELEFONO_CODIGOS,
+  )
+
   return {
-    cedula: participante.cedula,
+    cedulaPrefijo: cedulaParsed.prefijo,
+    cedulaNumero: cedulaParsed.numero,
     nombres: participante.nombres,
     apellidos: participante.apellidos,
     fotoUrl: participante.fotoUrl ?? '',
-    telefono: participante.telefono,
+    telefonoCodigo: telefonoParsed.codigo,
+    telefonoNumero: telefonoParsed.numero,
     correo: participante.correo,
     origenTitulo: participante.origenTitulo,
     esExtranjeroResidente: Boolean(participante.esExtranjeroResidente),
@@ -76,9 +136,24 @@ export function buildInitialAdmisionForm(participante, defaultProgramaNombre = '
 
 export function validateAdmisionForm(form) {
   const nextErrors = {}
-  if (!form.cedula.trim()) {
-    nextErrors.cedula = 'Ingresa la cédula de identidad.'
+  const cedulaVal = String(form.cedulaNumero ?? '').trim()
+  if (!cedulaVal) {
+    nextErrors.cedula = 'Ingresa el número de cédula de identidad.'
+  } else if (
+    form.cedulaPrefijo !== 'P-' &&
+    (cedulaVal.length < 5 || cedulaVal.length > 8)
+  ) {
+    nextErrors.cedula = 'La cédula debe contener entre 5 y 8 dígitos.'
+  } else if (form.cedulaPrefijo === 'P-' && cedulaVal.length < 5) {
+    nextErrors.cedula = 'El número de pasaporte debe tener al menos 5 caracteres.'
   }
+
+  const telDigits = String(form.telefonoNumero ?? '').trim()
+  if (telDigits && telDigits.length !== 7) {
+    nextErrors.telefono =
+      'El número de teléfono debe contener exactamente 7 dígitos.'
+  }
+
   if (!form.nombres.trim()) {
     nextErrors.nombres = 'Ingresa los nombres del aspirante.'
   }
@@ -116,13 +191,14 @@ export function buildAdmisionSavePayload(form, participante) {
   const esAdmitido = form.estadoAdmision === 'Admitido'
   const today = new Date().toISOString().slice(0, 10)
   const esSuficiencia = form.idiomaEstado === 'Aprobado (Suficiencia)'
+  const telDigits = String(form.telefonoNumero ?? '').trim()
 
   return {
-    cedula: form.cedula.trim().toUpperCase(),
+    cedula: formatAdmisionCedula(form.cedulaPrefijo, form.cedulaNumero),
     nombres: form.nombres.trim(),
     apellidos: form.apellidos.trim(),
     fotoUrl: String(form.fotoUrl ?? '').trim(),
-    telefono: form.telefono.trim(),
+    telefono: telDigits ? `${form.telefonoCodigo}-${telDigits}` : '',
     correo: form.correo.trim(),
     origenTitulo: form.origenTitulo,
     esExtranjeroResidente:

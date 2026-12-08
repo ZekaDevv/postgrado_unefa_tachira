@@ -67,8 +67,8 @@ export function extractAdmisionColumnValue(item, colId) {
       return item.origenTitulo === 'UNEFA'
         ? 'Egresado UNEFA'
         : item.origenTitulo === 'Extranjero'
-          ? 'Univ. Extranjera'
-          : 'Univ. Nacional'
+          ? 'Universidad Extranjera'
+          : 'Universidad Nacional'
     case 'pregrado':
       return `${item.tituloPregrado} — ${item.universidadOrigen}`
     case 'recaudos':

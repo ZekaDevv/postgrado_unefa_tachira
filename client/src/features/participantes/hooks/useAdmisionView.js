@@ -38,9 +38,14 @@ export function useAdmisionView(participantes, programaSeleccionado) {
     : ''
   const [origenFilter, setOrigenFilter] = useState('')
   const [onlyEnProceso, setOnlyEnProceso] = useState(false)
+  const [onlyRecaudosIncompletos, setOnlyRecaudosIncompletos] = useState(false)
 
   const setEstadoFilter = useCallback(
     (value) => {
+      if (value) {
+        setOnlyEnProceso(false)
+        setOnlyRecaudosIncompletos(false)
+      }
       setSearchParams(
         (prev) => {
           const next = new URLSearchParams(prev)
@@ -55,6 +60,49 @@ export function useAdmisionView(participantes, programaSeleccionado) {
       )
     },
     [setSearchParams],
+  )
+
+  const activeSummaryKey = onlyRecaudosIncompletos
+    ? 'recaudosPendientes'
+    : onlyEnProceso && !estadoFilter
+      ? 'enProceso'
+      : estadoFilter === 'Entrevista Programada'
+        ? 'entrevistas'
+        : estadoFilter === 'Admitido'
+          ? 'admitidos'
+          : null
+
+  const toggleSummaryFilter = useCallback(
+    (key) => {
+      if (key === 'enProceso') {
+        const nextActive = activeSummaryKey !== 'enProceso'
+        setOnlyEnProceso(nextActive)
+        setOnlyRecaudosIncompletos(false)
+        setEstadoFilter('')
+        return
+      }
+      if (key === 'entrevistas') {
+        const nextActive = activeSummaryKey !== 'entrevistas'
+        setOnlyEnProceso(false)
+        setOnlyRecaudosIncompletos(false)
+        setEstadoFilter(nextActive ? 'Entrevista Programada' : '')
+        return
+      }
+      if (key === 'recaudosPendientes') {
+        const nextActive = activeSummaryKey !== 'recaudosPendientes'
+        setOnlyRecaudosIncompletos(nextActive)
+        setOnlyEnProceso(false)
+        setEstadoFilter('')
+        return
+      }
+      if (key === 'admitidos') {
+        const nextActive = activeSummaryKey !== 'admitidos'
+        setOnlyEnProceso(false)
+        setOnlyRecaudosIncompletos(false)
+        setEstadoFilter(nextActive ? 'Admitido' : '')
+      }
+    },
+    [activeSummaryKey, setEstadoFilter],
   )
 
   const countByPrograma = useMemo(() => {
@@ -112,6 +160,12 @@ export function useAdmisionView(participantes, programaSeleccionado) {
       if (onlyEnProceso && !isEnProcesoAdmision(item.admision.estado)) {
         return false
       }
+      if (
+        onlyRecaudosIncompletos &&
+        (!isEnProcesoAdmision(item.admision.estado) || item._recaudos.isComplete)
+      ) {
+        return false
+      }
       if (estadoFilter && item.admision.estado !== estadoFilter) return false
       if (origenFilter && item.origenTitulo !== origenFilter) return false
 
@@ -121,16 +175,28 @@ export function useAdmisionView(participantes, programaSeleccionado) {
         item.tituloPregrado,
       ])
     })
-  }, [programList, onlyEnProceso, estadoFilter, origenFilter, searchQuery])
+  }, [
+    programList,
+    onlyEnProceso,
+    onlyRecaudosIncompletos,
+    estadoFilter,
+    origenFilter,
+    searchQuery,
+  ])
 
   const hasActiveFilters = Boolean(
-    searchQuery.trim() || estadoFilter || origenFilter || onlyEnProceso,
+    searchQuery.trim() ||
+      estadoFilter ||
+      origenFilter ||
+      onlyEnProceso ||
+      onlyRecaudosIncompletos,
   )
 
   const resetFilters = useCallback(() => {
     clearSearchDraft()
     setOrigenFilter('')
     setOnlyEnProceso(false)
+    setOnlyRecaudosIncompletos(false)
     setSearchParams(
       (prev) => {
         const next = new URLSearchParams(prev)
@@ -144,6 +210,7 @@ export function useAdmisionView(participantes, programaSeleccionado) {
 
   return {
     countByPrograma,
+    programList,
     programTotalCount: programList.length,
     searchQuery,
     setSearchQuery,
@@ -153,6 +220,8 @@ export function useAdmisionView(participantes, programaSeleccionado) {
     setOrigenFilter,
     onlyEnProceso,
     setOnlyEnProceso,
+    activeSummaryKey,
+    toggleSummaryFilter,
     summary,
     filteredList,
     hasActiveFilters,

@@ -60,9 +60,15 @@ export function AdmisionFormModal({
       return next
     })
     setErrors((prev) => {
-      if (!prev[key]) return prev
+      const errorKey =
+        key === 'cedulaPrefijo' || key === 'cedulaNumero'
+          ? 'cedula'
+          : key === 'telefonoCodigo' || key === 'telefonoNumero'
+            ? 'telefono'
+            : key
+      if (!prev[errorKey]) return prev
       const next = { ...prev }
-      delete next[key]
+      delete next[errorKey]
       return next
     })
   }
