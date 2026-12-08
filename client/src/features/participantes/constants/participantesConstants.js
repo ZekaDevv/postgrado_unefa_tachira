@@ -73,6 +73,7 @@ export const PROGRAMAS_POSTGRADO = [
 export const NOMBRES_PROGRAMAS = PROGRAMAS_POSTGRADO.map((p) => p.nombre)
 
 export const COHORTES_DISPONIBLES = [
+  '2026-II',
   '2026-I',
   '2025-II',
   '2025-I',

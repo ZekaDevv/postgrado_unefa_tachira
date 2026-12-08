@@ -4,99 +4,149 @@
     "titulo": "Analítica de aprendizaje y retención académica en aulas virtuales universitarias",
     "programa": "Doctorado en Innovaciones Educativas",
     "lineaInvestigacion": "Innovación y Tecnología Educativa",
-    "comiteProponente": "Comité Académico de Doctorado en Innovaciones Educativas",
     "disponible": true,
     "descripcion": "Diseño de modelos predictivos y tableros docentes para fortalecer el acompañamiento en entornos híbridos.",
-    "fechaPublicacion": "2026-09-14"
+    "fechaPublicacion": "2026-09-14",
+    "comiteProponente": "Comité Académico de Doctorado en Innovaciones Educativas"
   },
   {
     "id": "TEMA-002",
     "titulo": "Epistemología de la formación investigativa en currículos de cuarto nivel",
     "programa": "Doctorado en Innovaciones Educativas",
     "lineaInvestigacion": "Currículo, Didáctica y Gestión del Conocimiento",
-    "comiteProponente": "Comité Académico de Doctorado en Innovaciones Educativas",
     "disponible": true,
     "descripcion": "Evaluación curricular orientada al desarrollo de competencias científicas y producción arbitrada.",
-    "fechaPublicacion": "2026-09-21"
+    "fechaPublicacion": "2026-09-21",
+    "comiteProponente": "Comité Académico de Doctorado en Innovaciones Educativas"
   },
   {
     "id": "TEMA-003",
-    "titulo": "Gobernanza corporativa y resiliencia financiera en cadenas agroindustriales fronterizas",
-    "programa": "Doctorado en Ciencias Gerenciales",
-    "lineaInvestigacion": "Gerencia Estratégica y Desarrollo Organizacional",
-    "comiteProponente": "Comité Académico de Doctorado en Ciencias Gerenciales",
+    "titulo": "Inteligencia artificial generativa como mediadora didáctica en seminarios doctorales",
+    "programa": "Doctorado en Innovaciones Educativas",
+    "lineaInvestigacion": "Innovación y Tecnología Educativa",
     "disponible": true,
-    "descripcion": "Análisis estratégico de gestión de riesgos y sostenibilidad en organizaciones productivas del eje andino.",
-    "fechaPublicacion": "2026-09-10"
+    "descripcion": "Lineamientos éticos y pedagógicos para la integración crítica de asistentes digitales en investigación.",
+    "fechaPublicacion": "2026-10-15",
+    "comiteProponente": "Comité Académico de Doctorado en Innovaciones Educativas"
   },
   {
     "id": "TEMA-004",
-    "titulo": "Políticas públicas de seguridad alimentaria y logística territorial en zonas de frontera",
+    "titulo": "Gobernanza corporativa y resiliencia financiera en cadenas agroindustriales fronterizas",
     "programa": "Doctorado en Ciencias Gerenciales",
-    "lineaInvestigacion": "Seguridad, Defensa Integral y Políticas Públicas",
-    "comiteProponente": "Comité Académico de Doctorado en Ciencias Gerenciales",
-    "disponible": false,
-    "descripcion": "Modelo interinstitucional de articulación cívico-militar para el abastecimiento regional.",
-    "fechaPublicacion": "2026-08-28"
+    "lineaInvestigacion": "Gerencia Estratégica y Desarrollo Organizacional",
+    "disponible": true,
+    "descripcion": "Análisis estratégico de gestión de riesgos y sostenibilidad en organizaciones productivas del eje andino.",
+    "fechaPublicacion": "2026-09-10",
+    "comiteProponente": "Comité Académico de Doctorado en Ciencias Gerenciales"
   },
   {
     "id": "TEMA-005",
-    "titulo": "Tutela judicial efectiva y digitalización del procedimiento contencioso administrativo",
-    "programa": "Maestría en Ciencias Jurídicas",
-    "lineaInvestigacion": "Derecho Público y Constitucional",
-    "comiteProponente": "Comité Académico de Maestría en Ciencias Jurídicas",
-    "disponible": true,
-    "descripcion": "Estudio normativo y jurisprudencial sobre validez probatoria y celeridad procesal electrónica.",
-    "fechaPublicacion": "2026-10-02"
+    "titulo": "Políticas públicas de seguridad alimentaria y logística territorial en zonas de frontera",
+    "programa": "Doctorado en Ciencias Gerenciales",
+    "lineaInvestigacion": "Seguridad, Defensa Integral y Políticas Públicas",
+    "disponible": false,
+    "descripcion": "Modelo interinstitucional de articulación cívico-militar para el abastecimiento regional.",
+    "fechaPublicacion": "2026-08-28",
+    "comiteProponente": "Comité Académico de Doctorado en Ciencias Gerenciales"
   },
   {
     "id": "TEMA-006",
-    "titulo": "Régimen disciplinario y garantías del debido proceso en la administración pública regional",
-    "programa": "Maestría en Ciencias Jurídicas",
-    "lineaInvestigacion": "Derecho Administrativo y Militar",
-    "comiteProponente": "Comité Académico de Maestría en Ciencias Jurídicas",
+    "titulo": "Prospectiva estratégica para la transformación digital de entes públicos regionales",
+    "programa": "Doctorado en Ciencias Gerenciales",
+    "lineaInvestigacion": "Gerencia Estratégica y Desarrollo Organizacional",
     "disponible": true,
-    "descripcion": "Revisión dogmática de la potestad sancionatoria y motivación del acto administrativo.",
-    "fechaPublicacion": "2026-10-08"
+    "descripcion": "Arquitectura de capacidades organizacionales y control de gestión basado en indicadores.",
+    "fechaPublicacion": "2026-10-19",
+    "comiteProponente": "Comité Académico de Doctorado en Ciencias Gerenciales"
   },
   {
     "id": "TEMA-007",
-    "titulo": "Economía circular aplicada al aprovechamiento de residuos sólidos en municipios andinos",
-    "programa": "Maestría en Gerencia Ambiental",
-    "lineaInvestigacion": "Gestión y Saneamiento Ambiental",
-    "comiteProponente": "Comité Académico de Maestría en Gerencia Ambiental",
+    "titulo": "Tutela judicial efectiva y digitalización del procedimiento contencioso administrativo",
+    "programa": "Maestría en Ciencias Jurídicas",
+    "lineaInvestigacion": "Derecho Público y Constitucional",
     "disponible": true,
-    "descripcion": "Propuesta técnica de gestión integral de desechos con indicadores de desempeño ambiental.",
-    "fechaPublicacion": "2026-09-19"
+    "descripcion": "Estudio normativo y jurisprudencial sobre validez probatoria y celeridad procesal electrónica.",
+    "fechaPublicacion": "2026-10-02",
+    "comiteProponente": "Comité Académico de Maestría en Ciencias Jurídicas"
   },
   {
     "id": "TEMA-008",
-    "titulo": "Zonificación ambiental preventiva y gestión de riesgos hidrográficos en el Táchira",
-    "programa": "Maestría en Gerencia Ambiental",
-    "lineaInvestigacion": "Desarrollo Sustentable y Ordenamiento Territorial",
-    "comiteProponente": "Comité Académico de Maestría en Gerencia Ambiental",
+    "titulo": "Régimen disciplinario y garantías del debido proceso en la administración pública regional",
+    "programa": "Maestría en Ciencias Jurídicas",
+    "lineaInvestigacion": "Derecho Administrativo y Militar",
     "disponible": true,
-    "descripcion": "Instrumentos de ordenamiento territorial para mitigar vulnerabilidad socioambiental.",
-    "fechaPublicacion": "2026-10-12"
+    "descripcion": "Revisión dogmática de la potestad sancionatoria y motivación del acto administrativo.",
+    "fechaPublicacion": "2026-10-08",
+    "comiteProponente": "Comité Académico de Maestría en Ciencias Jurídicas"
   },
   {
     "id": "TEMA-009",
-    "titulo": "Evaluación por competencias y retención de talento técnico en instituciones públicas",
-    "programa": "Maestría en Gerencia de Recursos Humanos",
-    "lineaInvestigacion": "Gestión del Talento Humano",
-    "comiteProponente": "Comité Académico de Maestría en Gerencia de Recursos Humanos",
+    "titulo": "Contratación pública electrónica y control fiscal preventivo en municipios fronterizos",
+    "programa": "Maestría en Ciencias Jurídicas",
+    "lineaInvestigacion": "Derecho Público y Constitucional",
     "disponible": true,
-    "descripcion": "Diseño de sistemas de compensación no salarial y desarrollo de carrera organizacional.",
-    "fechaPublicacion": "2026-10-05"
+    "descripcion": "Análisis jurídico de transparencia, firma electrónica y responsabilidad administrativa.",
+    "fechaPublicacion": "2026-10-22",
+    "comiteProponente": "Comité Académico de Maestría en Ciencias Jurídicas"
   },
   {
     "id": "TEMA-010",
+    "titulo": "Economía circular aplicada al aprovechamiento de residuos sólidos en municipios andinos",
+    "programa": "Maestría en Gerencia Ambiental",
+    "lineaInvestigacion": "Gestión y Saneamiento Ambiental",
+    "disponible": true,
+    "descripcion": "Propuesta técnica de gestión integral de desechos con indicadores de desempeño ambiental.",
+    "fechaPublicacion": "2026-09-19",
+    "comiteProponente": "Comité Académico de Maestría en Gerencia Ambiental"
+  },
+  {
+    "id": "TEMA-011",
+    "titulo": "Zonificación ambiental preventiva y gestión de riesgos hidrográficos en el Táchira",
+    "programa": "Maestría en Gerencia Ambiental",
+    "lineaInvestigacion": "Desarrollo Sustentable y Ordenamiento Territorial",
+    "disponible": true,
+    "descripcion": "Instrumentos de ordenamiento territorial para mitigar vulnerabilidad socioambiental.",
+    "fechaPublicacion": "2026-10-12",
+    "comiteProponente": "Comité Académico de Maestría en Gerencia Ambiental"
+  },
+  {
+    "id": "TEMA-012",
+    "titulo": "Auditoría ambiental participativa para sistemas de tratamiento de aguas en agroindustrias",
+    "programa": "Maestría en Gerencia Ambiental",
+    "lineaInvestigacion": "Gestión y Saneamiento Ambiental",
+    "disponible": true,
+    "descripcion": "Protocolo de seguimiento de efluentes y ecoeficiencia en plantas procesadoras.",
+    "fechaPublicacion": "2026-10-27",
+    "comiteProponente": "Comité Académico de Maestría en Gerencia Ambiental"
+  },
+  {
+    "id": "TEMA-013",
+    "titulo": "Evaluación por competencias y retención de talento técnico en instituciones públicas",
+    "programa": "Maestría en Gerencia de Recursos Humanos",
+    "lineaInvestigacion": "Gestión del Talento Humano",
+    "disponible": true,
+    "descripcion": "Diseño de sistemas de compensación no salarial y desarrollo de carrera organizacional.",
+    "fechaPublicacion": "2026-10-05",
+    "comiteProponente": "Comité Académico de Maestría en Gerencia de Recursos Humanos"
+  },
+  {
+    "id": "TEMA-014",
     "titulo": "Liderazgo transformacional y bienestar psicosocial en equipos de trabajo híbridos",
     "programa": "Maestría en Gerencia de Recursos Humanos",
     "lineaInvestigacion": "Comportamiento Organizacional y Liderazgo",
-    "comiteProponente": "Comité Académico de Maestría en Gerencia de Recursos Humanos",
     "disponible": true,
     "descripcion": "Diagnóstico del clima organizacional y estrategias gerenciales de cohesión laboral.",
-    "fechaPublicacion": "2026-10-18"
+    "fechaPublicacion": "2026-10-18",
+    "comiteProponente": "Comité Académico de Maestría en Gerencia de Recursos Humanos"
+  },
+  {
+    "id": "TEMA-015",
+    "titulo": "Gestión del conocimiento y relevo generacional en empresas de manufactura regional",
+    "programa": "Maestría en Gerencia de Recursos Humanos",
+    "lineaInvestigacion": "Gestión del Talento Humano",
+    "disponible": true,
+    "descripcion": "Modelo de mentoría interna y documentación de competencias críticas.",
+    "fechaPublicacion": "2026-11-02",
+    "comiteProponente": "Comité Académico de Maestría en Gerencia de Recursos Humanos"
   }
 ]

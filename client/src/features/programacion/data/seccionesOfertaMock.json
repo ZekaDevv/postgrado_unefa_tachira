@@ -3,22 +3,22 @@
     "id": "OFE-001",
     "periodoId": "PER-2026-2",
     "cohorteId": "COH-001",
-    "codigoCohorte": "2026-I",
+    "codigoCohorte": "2026-II",
     "programaId": "DIE",
     "programaNombre": "Doctorado en Innovaciones Educativas",
     "nivelPrograma": "Doctorado",
     "termino": 1,
-    "codigoAsignatura": "DIE-101",
-    "nombreAsignatura": "Epistemología de las Innovaciones Educativas",
+    "codigoAsignatura": "DIE-801",
+    "nombreAsignatura": "Epistemología de la Investigación Educativa",
     "seccion": "01",
-    "unidadesCredito": 3,
+    "unidadesCredito": 4,
     "cupoMaximo": 25,
     "horarios": [
       {
         "dia": "Sábado",
         "horaInicio": "08:00",
         "horaFin": "12:00",
-        "aulaNumero": 3
+        "aulaNumero": 1
       }
     ],
     "docente": {
@@ -36,13 +36,13 @@
     "id": "OFE-002",
     "periodoId": "PER-2026-2",
     "cohorteId": "COH-001",
-    "codigoCohorte": "2026-I",
+    "codigoCohorte": "2026-II",
     "programaId": "DIE",
     "programaNombre": "Doctorado en Innovaciones Educativas",
     "nivelPrograma": "Doctorado",
     "termino": 1,
-    "codigoAsignatura": "DIE-102",
-    "nombreAsignatura": "Tecnologías Emergentes y Gestión Curricular",
+    "codigoAsignatura": "DIE-802",
+    "nombreAsignatura": "Seminario de Innovación y Tecnología Educativa",
     "seccion": "01",
     "unidadesCredito": 3,
     "cupoMaximo": 25,
@@ -50,41 +50,107 @@
       {
         "dia": "Sábado",
         "horaInicio": "13:00",
-        "horaFin": "16:00",
-        "aulaNumero": 5
+        "horaFin": "17:00",
+        "aulaNumero": 1
       }
     ],
     "docente": {
-      "docenteId": "PA-007",
-      "nombreCompleto": "Beatriz Eugenia Parra Sánchez",
-      "gradoAcademico": "Maestría",
+      "docenteId": "PA-014",
+      "nombreCompleto": "Ernesto Rafael Mendoza Quintero",
+      "gradoAcademico": "Postdoctorado",
       "propuestoPorComite": true
     },
-    "estado": "Ofertada",
-    "observaciones": "Revisar asignación docente según nivel doctoral del programa.",
-    "createdAt": "2026-08-25T10:15:00.000Z",
-    "updatedAt": "2026-09-10T11:00:00.000Z"
+    "estado": "En Curso",
+    "observaciones": "",
+    "createdAt": "2026-08-25T10:00:00.000Z",
+    "updatedAt": "2026-09-14T09:00:00.000Z"
   },
   {
     "id": "OFE-003",
     "periodoId": "PER-2026-2",
     "cohorteId": "COH-002",
     "codigoCohorte": "2025-II",
-    "programaId": "DCG",
-    "programaNombre": "Doctorado en Ciencias Gerenciales",
+    "programaId": "DIE",
+    "programaNombre": "Doctorado en Innovaciones Educativas",
     "nivelPrograma": "Doctorado",
     "termino": 3,
-    "codigoAsignatura": "DCG-301",
-    "nombreAsignatura": "Seminario de Investigación Doctoral III",
+    "codigoAsignatura": "DIE-803",
+    "nombreAsignatura": "Seminario de Tesis Doctoral I",
     "seccion": "01",
     "unidadesCredito": 4,
     "cupoMaximo": 20,
     "horarios": [
       {
         "dia": "Sábado",
+        "horaInicio": "08:00",
+        "horaFin": "12:00",
+        "aulaNumero": 2
+      }
+    ],
+    "docente": {
+      "docenteId": "PA-013",
+      "nombreCompleto": "Soraya Carolina Buitrago Roa",
+      "gradoAcademico": "Doctorado",
+      "propuestoPorComite": true
+    },
+    "estado": "En Curso",
+    "observaciones": "",
+    "createdAt": "2026-08-25T10:00:00.000Z",
+    "updatedAt": "2026-09-14T09:00:00.000Z"
+  },
+  {
+    "id": "OFE-004",
+    "periodoId": "PER-2026-2",
+    "cohorteId": "COH-002",
+    "codigoCohorte": "2025-II",
+    "programaId": "DIE",
+    "programaNombre": "Doctorado en Innovaciones Educativas",
+    "nivelPrograma": "Doctorado",
+    "termino": 3,
+    "codigoAsignatura": "DIE-804",
+    "nombreAsignatura": "Currículo, Didáctica y Gestión del Conocimiento",
+    "seccion": "01",
+    "unidadesCredito": 3,
+    "cupoMaximo": 20,
+    "horarios": [
+      {
+        "dia": "Sábado",
         "horaInicio": "13:00",
         "horaFin": "17:00",
-        "aulaNumero": 1
+        "aulaNumero": 2
+      }
+    ],
+    "docente": {
+      "docenteId": "PA-025",
+      "nombreCompleto": "Gladys Marina Escalona Labrador",
+      "gradoAcademico": "Postdoctorado",
+      "propuestoPorComite": true
+    },
+    "estado": "Ofertada",
+    "observaciones": "",
+    "createdAt": "2026-08-25T10:00:00.000Z",
+    "updatedAt": "2026-09-14T09:00:00.000Z"
+  },
+  {
+    "id": "OFE-005",
+    "periodoId": "PER-2026-2",
+    "cohorteId": "COH-003",
+    "codigoCohorte": "2026-I",
+    "programaId": "DCG",
+    "programaNombre": "Doctorado en Ciencias Gerenciales",
+    "nivelPrograma": "Doctorado",
+    "termino": 2,
+    "codigoAsignatura": "DCG-801",
+    "nombreAsignatura": "Pensamiento Gerencial Contemporáneo",
+    "seccion": "01",
+    "unidadesCredito": 4,
+    "cupoMaximo": 22,
+    "horarios": [
+      {
+        "dia": "Sábado",
+        "horaInicio": "08:00",
+        "horaFin": "12:00",
+        "aulaNumero": 3
       }
     ],
     "docente": {
@@ -95,29 +161,29 @@
     },
     "estado": "En Curso",
     "observaciones": "",
-    "createdAt": "2026-08-25T10:30:00.000Z",
+    "createdAt": "2026-08-25T10:00:00.000Z",
     "updatedAt": "2026-09-14T09:00:00.000Z"
   },
   {
-    "id": "OFE-004",
+    "id": "OFE-006",
     "periodoId": "PER-2026-2",
-    "cohorteId": "COH-002",
-    "codigoCohorte": "2025-II",
+    "cohorteId": "COH-003",
+    "codigoCohorte": "2026-I",
     "programaId": "DCG",
     "programaNombre": "Doctorado en Ciencias Gerenciales",
     "nivelPrograma": "Doctorado",
-    "termino": 3,
-    "codigoAsignatura": "DCG-302",
-    "nombreAsignatura": "Prospectiva y Pensamiento Estratégico Organizacional",
+    "termino": 2,
+    "codigoAsignatura": "DCG-802",
+    "nombreAsignatura": "Seminario de Gerencia Estratégica Avanzada",
     "seccion": "01",
     "unidadesCredito": 3,
-    "cupoMaximo": 20,
+    "cupoMaximo": 22,
     "horarios": [
       {
         "dia": "Sábado",
-        "horaInicio": "08:00",
-        "horaFin": "12:00",
-        "aulaNumero": 2
+        "horaInicio": "13:00",
+        "horaFin": "17:00",
+        "aulaNumero": 3
       }
     ],
     "docente": {
@@ -128,20 +194,86 @@
     },
     "estado": "En Curso",
     "observaciones": "",
-    "createdAt": "2026-08-25T10:45:00.000Z",
+    "createdAt": "2026-08-25T10:00:00.000Z",
     "updatedAt": "2026-09-14T09:00:00.000Z"
   },
   {
-    "id": "OFE-005",
+    "id": "OFE-007",
     "periodoId": "PER-2026-2",
-    "cohorteId": "COH-003",
-    "codigoCohorte": "2026-I",
+    "cohorteId": "COH-004",
+    "codigoCohorte": "2025-I",
+    "programaId": "DCG",
+    "programaNombre": "Doctorado en Ciencias Gerenciales",
+    "nivelPrograma": "Doctorado",
+    "termino": 4,
+    "codigoAsignatura": "DCG-803",
+    "nombreAsignatura": "Seminario de Tesis Doctoral II",
+    "seccion": "01",
+    "unidadesCredito": 4,
+    "cupoMaximo": 20,
+    "horarios": [
+      {
+        "dia": "Sábado",
+        "horaInicio": "08:00",
+        "horaFin": "12:00",
+        "aulaNumero": 4
+      }
+    ],
+    "docente": {
+      "docenteId": "PA-015",
+      "nombreCompleto": "Gerardo Enrique Moncada Peñaloza",
+      "gradoAcademico": "Postdoctorado",
+      "propuestoPorComite": true
+    },
+    "estado": "En Curso",
+    "observaciones": "",
+    "createdAt": "2026-08-25T10:00:00.000Z",
+    "updatedAt": "2026-09-14T09:00:00.000Z"
+  },
+  {
+    "id": "OFE-008",
+    "periodoId": "PER-2026-2",
+    "cohorteId": "COH-004",
+    "codigoCohorte": "2025-I",
+    "programaId": "DCG",
+    "programaNombre": "Doctorado en Ciencias Gerenciales",
+    "nivelPrograma": "Doctorado",
+    "termino": 4,
+    "codigoAsignatura": "DCG-804",
+    "nombreAsignatura": "Políticas Públicas y Seguridad Estratégica",
+    "seccion": "01",
+    "unidadesCredito": 3,
+    "cupoMaximo": 20,
+    "horarios": [
+      {
+        "dia": "Sábado",
+        "horaInicio": "13:00",
+        "horaFin": "17:00",
+        "aulaNumero": 4
+      }
+    ],
+    "docente": {
+      "docenteId": "PA-016",
+      "nombreCompleto": "Norka Patricia Villamizar Colmenares",
+      "gradoAcademico": "Doctorado",
+      "propuestoPorComite": true
+    },
+    "estado": "Ofertada",
+    "observaciones": "",
+    "createdAt": "2026-08-25T10:00:00.000Z",
+    "updatedAt": "2026-09-14T09:00:00.000Z"
+  },
+  {
+    "id": "OFE-009",
+    "periodoId": "PER-2026-2",
+    "cohorteId": "COH-005",
+    "codigoCohorte": "2026-II",
     "programaId": "MCJ",
     "programaNombre": "Maestría en Ciencias Jurídicas",
     "nivelPrograma": "Maestría",
     "termino": 1,
-    "codigoAsignatura": "MCJ-101",
-    "nombreAsignatura": "Teoría General del Derecho y Constitucionalismo",
+    "codigoAsignatura": "MCJ-701",
+    "nombreAsignatura": "Derecho Constitucional y Garantías Procesales",
     "seccion": "01",
     "unidadesCredito": 3,
     "cupoMaximo": 30,
@@ -150,7 +282,7 @@
         "dia": "Sábado",
         "horaInicio": "08:00",
         "horaFin": "11:00",
-        "aulaNumero": 4
+        "aulaNumero": 5
       }
     ],
     "docente": {
@@ -161,20 +293,20 @@
     },
     "estado": "En Curso",
     "observaciones": "",
-    "createdAt": "2026-08-26T09:00:00.000Z",
+    "createdAt": "2026-08-25T10:00:00.000Z",
     "updatedAt": "2026-09-14T09:00:00.000Z"
   },
   {
-    "id": "OFE-006",
+    "id": "OFE-010",
     "periodoId": "PER-2026-2",
-    "cohorteId": "COH-003",
-    "codigoCohorte": "2026-I",
+    "cohorteId": "COH-005",
+    "codigoCohorte": "2026-II",
     "programaId": "MCJ",
     "programaNombre": "Maestría en Ciencias Jurídicas",
     "nivelPrograma": "Maestría",
     "termino": 1,
-    "codigoAsignatura": "MCJ-102",
-    "nombreAsignatura": "Derecho Procesal Administrativo Avanzado",
+    "codigoAsignatura": "MCJ-702",
+    "nombreAsignatura": "Seminario de Investigación Jurídica",
     "seccion": "01",
     "unidadesCredito": 3,
     "cupoMaximo": 30,
@@ -183,64 +315,97 @@
         "dia": "Sábado",
         "horaInicio": "13:00",
         "horaFin": "16:00",
-        "aulaNumero": 4
+        "aulaNumero": 5
       }
     ],
     "docente": {
-      "docenteId": "PA-008",
-      "nombreCompleto": "Carlos Eduardo Ramírez Osorio",
-      "gradoAcademico": "Especialización",
+      "docenteId": "PA-017",
+      "nombreCompleto": "Oswaldo Vicente Casanova Duque",
+      "gradoAcademico": "Doctorado",
       "propuestoPorComite": true
     },
-    "estado": "Ofertada",
-    "observaciones": "Verificar disponibilidad del docente invitado antes del inicio de bloque.",
-    "createdAt": "2026-08-26T09:20:00.000Z",
-    "updatedAt": "2026-09-11T15:00:00.000Z"
+    "estado": "En Curso",
+    "observaciones": "",
+    "createdAt": "2026-08-25T10:00:00.000Z",
+    "updatedAt": "2026-09-14T09:00:00.000Z"
   },
   {
-    "id": "OFE-007",
+    "id": "OFE-011",
     "periodoId": "PER-2026-2",
-    "cohorteId": "COH-004",
-    "codigoCohorte": "2025-II",
-    "programaId": "MGRH",
-    "programaNombre": "Maestría en Gerencia de Recursos Humanos",
+    "cohorteId": "COH-006",
+    "codigoCohorte": "2025-I",
+    "programaId": "MCJ",
+    "programaNombre": "Maestría en Ciencias Jurídicas",
     "nivelPrograma": "Maestría",
-    "termino": 2,
-    "codigoAsignatura": "MGRH-201",
-    "nombreAsignatura": "Comportamiento y Cultura Organizacional",
+    "termino": 4,
+    "codigoAsignatura": "MCJ-703",
+    "nombreAsignatura": "Derecho Administrativo y Contencioso",
     "seccion": "01",
     "unidadesCredito": 3,
-    "cupoMaximo": 28,
+    "cupoMaximo": 26,
     "horarios": [
       {
         "dia": "Sábado",
-        "horaInicio": "10:00",
-        "horaFin": "13:00",
-        "aulaNumero": 2
+        "horaInicio": "08:00",
+        "horaFin": "11:00",
+        "aulaNumero": 6
       }
     ],
     "docente": {
-      "docenteId": "PA-004",
-      "nombreCompleto": "Rafael Antonio Zambrano Vivas",
+      "docenteId": "PA-018",
+      "nombreCompleto": "Tibisay Andreína Jaimes Pineda",
+      "gradoAcademico": "Maestría",
+      "propuestoPorComite": true
+    },
+    "estado": "En Curso",
+    "observaciones": "",
+    "createdAt": "2026-08-25T10:00:00.000Z",
+    "updatedAt": "2026-09-14T09:00:00.000Z"
+  },
+  {
+    "id": "OFE-012",
+    "periodoId": "PER-2026-2",
+    "cohorteId": "COH-006",
+    "codigoCohorte": "2025-I",
+    "programaId": "MCJ",
+    "programaNombre": "Maestría en Ciencias Jurídicas",
+    "nivelPrograma": "Maestría",
+    "termino": 4,
+    "codigoAsignatura": "MCJ-704",
+    "nombreAsignatura": "Seminario de Trabajo de Grado Jurídico",
+    "seccion": "01",
+    "unidadesCredito": 3,
+    "cupoMaximo": 26,
+    "horarios": [
+      {
+        "dia": "Sábado",
+        "horaInicio": "13:00",
+        "horaFin": "16:00",
+        "aulaNumero": 6
+      }
+    ],
+    "docente": {
+      "docenteId": "PA-019",
+      "nombreCompleto": "Fabián Alejandro Roa Sandoval",
       "gradoAcademico": "Doctorado",
       "propuestoPorComite": true
     },
     "estado": "Ofertada",
-    "observaciones": "Reprogramar bloque sabatino para evitar solapamiento con DCG-302.",
-    "createdAt": "2026-08-26T09:40:00.000Z",
-    "updatedAt": "2026-09-12T10:00:00.000Z"
+    "observaciones": "",
+    "createdAt": "2026-08-25T10:00:00.000Z",
+    "updatedAt": "2026-09-14T09:00:00.000Z"
   },
   {
-    "id": "OFE-008",
+    "id": "OFE-013",
     "periodoId": "PER-2026-2",
-    "cohorteId": "COH-005",
+    "cohorteId": "COH-007",
     "codigoCohorte": "2026-I",
     "programaId": "MGA",
     "programaNombre": "Maestría en Gerencia Ambiental",
     "nivelPrograma": "Maestría",
-    "termino": 1,
-    "codigoAsignatura": "MGA-101",
-    "nombreAsignatura": "Evaluación de Impacto y Auditoría Ambiental",
+    "termino": 2,
+    "codigoAsignatura": "MGA-701",
+    "nombreAsignatura": "Gestión Integral y Saneamiento Ambiental",
     "seccion": "01",
     "unidadesCredito": 3,
     "cupoMaximo": 25,
@@ -248,41 +413,8 @@
       {
         "dia": "Sábado",
         "horaInicio": "08:00",
-        "horaFin": "12:00",
-        "aulaNumero": null
-      }
-    ],
-    "docente": {
-      "docenteId": "PA-005",
-      "nombreCompleto": "Carmen Elena Vivas Chacón",
-      "gradoAcademico": "Maestría",
-      "propuestoPorComite": true
-    },
-    "estado": "Ofertada",
-    "observaciones": "Pendiente confirmación de número de aula disponible.",
-    "createdAt": "2026-08-27T08:30:00.000Z",
-    "updatedAt": "2026-09-12T14:00:00.000Z"
-  },
-  {
-    "id": "OFE-009",
-    "periodoId": "PER-2026-2",
-    "cohorteId": "COH-005",
-    "codigoCohorte": "2026-I",
-    "programaId": "MGA",
-    "programaNombre": "Maestría en Gerencia Ambiental",
-    "nivelPrograma": "Maestría",
-    "termino": 1,
-    "codigoAsignatura": "MGA-102",
-    "nombreAsignatura": "Legislación y Política Ambiental Venezolana",
-    "seccion": "01",
-    "unidadesCredito": 3,
-    "cupoMaximo": 25,
-    "horarios": [
-      {
-        "dia": "Sábado",
-        "horaInicio": "13:00",
-        "horaFin": "16:00",
-        "aulaNumero": 3
+        "horaFin": "11:00",
+        "aulaNumero": 7
       }
     ],
     "docente": {
@@ -293,29 +425,227 @@
     },
     "estado": "En Curso",
     "observaciones": "",
-    "createdAt": "2026-08-27T09:00:00.000Z",
+    "createdAt": "2026-08-25T10:00:00.000Z",
     "updatedAt": "2026-09-14T09:00:00.000Z"
   },
   {
-    "id": "OFE-010",
+    "id": "OFE-014",
     "periodoId": "PER-2026-2",
-    "cohorteId": "COH-004",
+    "cohorteId": "COH-007",
+    "codigoCohorte": "2026-I",
+    "programaId": "MGA",
+    "programaNombre": "Maestría en Gerencia Ambiental",
+    "nivelPrograma": "Maestría",
+    "termino": 2,
+    "codigoAsignatura": "MGA-702",
+    "nombreAsignatura": "Seminario de Evaluación de Impacto Ambiental",
+    "seccion": "01",
+    "unidadesCredito": 3,
+    "cupoMaximo": 25,
+    "horarios": [
+      {
+        "dia": "Sábado",
+        "horaInicio": "13:00",
+        "horaFin": "16:00",
+        "aulaNumero": 7
+      }
+    ],
+    "docente": {
+      "docenteId": "PA-020",
+      "nombreCompleto": "Álvaro Enrique Pacheco Durán",
+      "gradoAcademico": "Doctorado",
+      "propuestoPorComite": true
+    },
+    "estado": "En Curso",
+    "observaciones": "",
+    "createdAt": "2026-08-25T10:00:00.000Z",
+    "updatedAt": "2026-09-14T09:00:00.000Z"
+  },
+  {
+    "id": "OFE-015",
+    "periodoId": "PER-2026-2",
+    "cohorteId": "COH-008",
+    "codigoCohorte": "2025-II",
+    "programaId": "MGA",
+    "programaNombre": "Maestría en Gerencia Ambiental",
+    "nivelPrograma": "Maestría",
+    "termino": 3,
+    "codigoAsignatura": "MGA-703",
+    "nombreAsignatura": "Legislación y Política Ambiental Venezolana",
+    "seccion": "01",
+    "unidadesCredito": 3,
+    "cupoMaximo": 24,
+    "horarios": [
+      {
+        "dia": "Sábado",
+        "horaInicio": "08:00",
+        "horaFin": "11:00",
+        "aulaNumero": 8
+      }
+    ],
+    "docente": {
+      "docenteId": "PA-021",
+      "nombreCompleto": "Lilibeth del Valle Castellanos Mora",
+      "gradoAcademico": "Maestría",
+      "propuestoPorComite": true
+    },
+    "estado": "En Curso",
+    "observaciones": "",
+    "createdAt": "2026-08-25T10:00:00.000Z",
+    "updatedAt": "2026-09-14T09:00:00.000Z"
+  },
+  {
+    "id": "OFE-016",
+    "periodoId": "PER-2026-2",
+    "cohorteId": "COH-008",
+    "codigoCohorte": "2025-II",
+    "programaId": "MGA",
+    "programaNombre": "Maestría en Gerencia Ambiental",
+    "nivelPrograma": "Maestría",
+    "termino": 3,
+    "codigoAsignatura": "MGA-704",
+    "nombreAsignatura": "Ordenamiento Territorial y Cuencas Hidrográficas",
+    "seccion": "01",
+    "unidadesCredito": 3,
+    "cupoMaximo": 24,
+    "horarios": [
+      {
+        "dia": "Sábado",
+        "horaInicio": "13:00",
+        "horaFin": "16:00",
+        "aulaNumero": 8
+      }
+    ],
+    "docente": {
+      "docenteId": "PA-009",
+      "nombreCompleto": "Marisol Quintero Pernía",
+      "gradoAcademico": "Doctorado",
+      "propuestoPorComite": true
+    },
+    "estado": "Ofertada",
+    "observaciones": "",
+    "createdAt": "2026-08-25T10:00:00.000Z",
+    "updatedAt": "2026-09-14T09:00:00.000Z"
+  },
+  {
+    "id": "OFE-017",
+    "periodoId": "PER-2026-2",
+    "cohorteId": "COH-009",
+    "codigoCohorte": "2026-II",
+    "programaId": "MGRH",
+    "programaNombre": "Maestría en Gerencia de Recursos Humanos",
+    "nivelPrograma": "Maestría",
+    "termino": 1,
+    "codigoAsignatura": "MRH-701",
+    "nombreAsignatura": "Gestión Estratégica del Talento Humano",
+    "seccion": "01",
+    "unidadesCredito": 3,
+    "cupoMaximo": 28,
+    "horarios": [
+      {
+        "dia": "Sábado",
+        "horaInicio": "08:00",
+        "horaFin": "11:00",
+        "aulaNumero": 9
+      }
+    ],
+    "docente": {
+      "docenteId": "PA-007",
+      "nombreCompleto": "Beatriz Eugenia Parra Sánchez",
+      "gradoAcademico": "Maestría",
+      "propuestoPorComite": true
+    },
+    "estado": "En Curso",
+    "observaciones": "",
+    "createdAt": "2026-08-25T10:00:00.000Z",
+    "updatedAt": "2026-09-14T09:00:00.000Z"
+  },
+  {
+    "id": "OFE-018",
+    "periodoId": "PER-2026-2",
+    "cohorteId": "COH-009",
+    "codigoCohorte": "2026-II",
+    "programaId": "MGRH",
+    "programaNombre": "Maestría en Gerencia de Recursos Humanos",
+    "nivelPrograma": "Maestría",
+    "termino": 1,
+    "codigoAsignatura": "MRH-702",
+    "nombreAsignatura": "Seminario de Comportamiento Organizacional",
+    "seccion": "01",
+    "unidadesCredito": 3,
+    "cupoMaximo": 28,
+    "horarios": [
+      {
+        "dia": "Sábado",
+        "horaInicio": "13:00",
+        "horaFin": "16:00",
+        "aulaNumero": 9
+      }
+    ],
+    "docente": {
+      "docenteId": "PA-023",
+      "nombreCompleto": "Mireya Josefina Orozco Useche",
+      "gradoAcademico": "Doctorado",
+      "propuestoPorComite": true
+    },
+    "estado": "En Curso",
+    "observaciones": "",
+    "createdAt": "2026-08-25T10:00:00.000Z",
+    "updatedAt": "2026-09-14T09:00:00.000Z"
+  },
+  {
+    "id": "OFE-019",
+    "periodoId": "PER-2026-2",
+    "cohorteId": "COH-010",
     "codigoCohorte": "2025-II",
     "programaId": "MGRH",
     "programaNombre": "Maestría en Gerencia de Recursos Humanos",
     "nivelPrograma": "Maestría",
-    "termino": 2,
-    "codigoAsignatura": "MGRH-202",
-    "nombreAsignatura": "Compensación y Sistemas de Remuneración",
+    "termino": 3,
+    "codigoAsignatura": "MRH-703",
+    "nombreAsignatura": "Derecho Laboral y Seguridad Social",
+    "seccion": "01",
+    "unidadesCredito": 3,
+    "cupoMaximo": 26,
+    "horarios": [
+      {
+        "dia": "Sábado",
+        "horaInicio": "08:00",
+        "horaFin": "11:00",
+        "aulaNumero": 10
+      }
+    ],
+    "docente": {
+      "docenteId": "PA-024",
+      "nombreCompleto": "César Augusto Salgado Nieto",
+      "gradoAcademico": "Maestría",
+      "propuestoPorComite": true
+    },
+    "estado": "En Curso",
+    "observaciones": "",
+    "createdAt": "2026-08-25T10:00:00.000Z",
+    "updatedAt": "2026-09-14T09:00:00.000Z"
+  },
+  {
+    "id": "OFE-020",
+    "periodoId": "PER-2026-2",
+    "cohorteId": "COH-010",
+    "codigoCohorte": "2025-II",
+    "programaId": "MGRH",
+    "programaNombre": "Maestría en Gerencia de Recursos Humanos",
+    "nivelPrograma": "Maestría",
+    "termino": 3,
+    "codigoAsignatura": "MRH-704",
+    "nombreAsignatura": "Compensación y Evaluación del Desempeño",
     "seccion": "01",
     "unidadesCredito": 2,
-    "cupoMaximo": 28,
+    "cupoMaximo": 26,
     "horarios": [
       {
         "dia": "Sábado",
         "horaInicio": "14:00",
         "horaFin": "17:00",
-        "aulaNumero": 5
+        "aulaNumero": 10
       }
     ],
     "docente": {
@@ -326,13 +656,13 @@
     },
     "estado": "Suspendida",
     "observaciones": "Suspendida temporalmente por insuficiencia de quórum mínimo.",
-    "createdAt": "2026-08-27T09:30:00.000Z",
-    "updatedAt": "2026-09-15T16:20:00.000Z"
+    "createdAt": "2026-08-25T10:00:00.000Z",
+    "updatedAt": "2026-09-14T09:00:00.000Z"
   },
   {
-    "id": "OFE-011",
+    "id": "OFE-021",
     "periodoId": "PER-2026-1",
-    "cohorteId": "COH-007",
+    "cohorteId": "COH-011",
     "codigoCohorte": "2025-I",
     "programaId": "DIE",
     "programaNombre": "Doctorado en Innovaciones Educativas",
@@ -348,7 +678,7 @@
         "dia": "Sábado",
         "horaInicio": "08:00",
         "horaFin": "12:00",
-        "aulaNumero": 3
+        "aulaNumero": 1
       }
     ],
     "docente": {
@@ -359,13 +689,13 @@
     },
     "estado": "Cerrada",
     "observaciones": "",
-    "createdAt": "2026-01-20T09:00:00.000Z",
-    "updatedAt": "2026-05-22T15:00:00.000Z"
+    "createdAt": "2026-08-25T10:00:00.000Z",
+    "updatedAt": "2026-09-14T09:00:00.000Z"
   },
   {
-    "id": "OFE-012",
+    "id": "OFE-022",
     "periodoId": "PER-2026-1",
-    "cohorteId": "COH-008",
+    "cohorteId": "COH-012",
     "codigoCohorte": "2025-II",
     "programaId": "MCJ",
     "programaNombre": "Maestría en Ciencias Jurídicas",
@@ -381,7 +711,7 @@
         "dia": "Sábado",
         "horaInicio": "08:00",
         "horaFin": "11:00",
-        "aulaNumero": 4
+        "aulaNumero": 5
       }
     ],
     "docente": {
@@ -392,29 +722,29 @@
     },
     "estado": "Cerrada",
     "observaciones": "",
-    "createdAt": "2026-01-20T09:30:00.000Z",
-    "updatedAt": "2026-05-22T15:00:00.000Z"
+    "createdAt": "2026-08-25T10:00:00.000Z",
+    "updatedAt": "2026-09-14T09:00:00.000Z"
   },
   {
-    "id": "OFE-013",
+    "id": "OFE-023",
     "periodoId": "PER-2027-1",
-    "cohorteId": "COH-009",
+    "cohorteId": "COH-013",
     "codigoCohorte": "2027-I",
     "programaId": "DCG",
     "programaNombre": "Doctorado en Ciencias Gerenciales",
     "nivelPrograma": "Doctorado",
     "termino": 1,
-    "codigoAsignatura": "DCG-101",
-    "nombreAsignatura": "Epistemología de las Ciencias Gerenciales",
+    "codigoAsignatura": "DCG-801",
+    "nombreAsignatura": "Pensamiento Gerencial Contemporáneo",
     "seccion": "01",
-    "unidadesCredito": 3,
+    "unidadesCredito": 4,
     "cupoMaximo": 25,
     "horarios": [
       {
         "dia": "Sábado",
         "horaInicio": "08:00",
         "horaFin": "12:00",
-        "aulaNumero": 1
+        "aulaNumero": 3
       }
     ],
     "docente": {
@@ -425,7 +755,40 @@
     },
     "estado": "Ofertada",
     "observaciones": "",
-    "createdAt": "2026-11-15T10:00:00.000Z",
-    "updatedAt": "2026-11-20T11:45:00.000Z"
+    "createdAt": "2026-08-25T10:00:00.000Z",
+    "updatedAt": "2026-09-14T09:00:00.000Z"
+  },
+  {
+    "id": "OFE-024",
+    "periodoId": "PER-2027-1",
+    "cohorteId": "COH-014",
+    "codigoCohorte": "2027-I",
+    "programaId": "MGA",
+    "programaNombre": "Maestría en Gerencia Ambiental",
+    "nivelPrograma": "Maestría",
+    "termino": 1,
+    "codigoAsignatura": "MGA-701",
+    "nombreAsignatura": "Gestión Integral y Saneamiento Ambiental",
+    "seccion": "01",
+    "unidadesCredito": 3,
+    "cupoMaximo": 25,
+    "horarios": [
+      {
+        "dia": "Sábado",
+        "horaInicio": "08:00",
+        "horaFin": "11:00",
+        "aulaNumero": 7
+      }
+    ],
+    "docente": {
+      "docenteId": "PA-005",
+      "nombreCompleto": "Carmen Elena Vivas Chacón",
+      "gradoAcademico": "Maestría",
+      "propuestoPorComite": true
+    },
+    "estado": "Ofertada",
+    "observaciones": "",
+    "createdAt": "2026-08-25T10:00:00.000Z",
+    "updatedAt": "2026-09-14T09:00:00.000Z"
   }
 ]

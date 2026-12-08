@@ -16,19 +16,19 @@ import {
 } from '../utils/programacionNormalizer'
 
 const periodosStore = createLocalStore({
-  storageKey: 'unefa-postgrado-programacion-periodos-v3',
+  storageKey: 'unefa-postgrado-programacion-periodos-v4',
   initialData: periodosMock,
   normalize: normalizePeriodoRecord,
 })
 
 const cohortesStore = createLocalStore({
-  storageKey: 'unefa-postgrado-programacion-cohortes-v3',
+  storageKey: 'unefa-postgrado-programacion-cohortes-v4',
   initialData: cohortesMock,
   normalize: normalizeCohorteRecord,
 })
 
 const seccionesStore = createLocalStore({
-  storageKey: 'unefa-postgrado-programacion-secciones-v3',
+  storageKey: 'unefa-postgrado-programacion-secciones-v4',
   initialData: seccionesOfertaMock,
   normalize: normalizeSeccionRecord,
 })

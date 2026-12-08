@@ -42,8 +42,8 @@ export {
   validarGradoTutor,
 } from '../utils/investigacionSelectors'
 
-const STORAGE_KEY_EXPEDIENTES = 'unefa_postgrado_investigacion_v1'
-const STORAGE_KEY_TEMAS = 'unefa_postgrado_investigacion_temas_v1'
+const STORAGE_KEY_EXPEDIENTES = 'unefa_postgrado_investigacion_v2'
+const STORAGE_KEY_TEMAS = 'unefa_postgrado_investigacion_temas_v2'
 
 const expedientesStore = createLocalStore({
   storageKey: STORAGE_KEY_EXPEDIENTES,
