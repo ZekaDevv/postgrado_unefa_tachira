@@ -8,10 +8,15 @@ export const PROGRAMAS_EXPORT_COLUMNS = [
   { id: 'coordinador', label: 'Coordinador Designado', defaultChecked: true },
   { id: 'vigencia', label: 'Vigencia Designación', defaultChecked: true },
   { id: 'versionPlan', label: 'Plan de Estudios', defaultChecked: true },
-  { id: 'ucMinimas', label: 'UC Mínimas', defaultChecked: true, type: 'number' },
+  {
+    id: 'ucMinimas',
+    label: 'Unidades de Crédito Mínimas',
+    defaultChecked: true,
+    type: 'number',
+  },
   {
     id: 'permanenciaMaxAnios',
-    label: 'Permanencia Máx. (años)',
+    label: 'Permanencia Máxima (años)',
     defaultChecked: true,
     type: 'number',
   },

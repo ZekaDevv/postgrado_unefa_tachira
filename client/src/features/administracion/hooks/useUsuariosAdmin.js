@@ -137,6 +137,23 @@ export function useUsuariosAdmin() {
     [actor, actorRol],
   )
 
+  const saveMatrizPermisos = useCallback(
+    (nextMatriz, rolLabel) => {
+      permisosStore.setRecords(nextMatriz)
+      appendAuditLog({
+        usuario: actor,
+        rol: actorRol,
+        modulo: 'Usuarios y Permisos',
+        accion: 'Permisos',
+        entidad: rolLabel ? `Rol ${rolLabel}` : 'Matriz de Permisos',
+        detalle: rolLabel
+          ? `Actualización de permisos guardada para el rol ${rolLabel}.`
+          : 'Actualización guardada en la matriz de permisos del sistema.',
+      })
+    },
+    [actor, actorRol],
+  )
+
   const resetMatrizPermisos = useCallback(() => {
     permisosStore.setRecords(MATRIZ_PERMISOS_INICIAL)
     appendAuditLog({
@@ -157,6 +174,7 @@ export function useUsuariosAdmin() {
     updateUsuario,
     toggleUsuarioActivo,
     togglePermisoRol,
+    saveMatrizPermisos,
     resetMatrizPermisos,
   }
 }

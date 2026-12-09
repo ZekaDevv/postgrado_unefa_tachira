@@ -1,71 +1,61 @@
-import { Settings2, ShieldCheck } from 'lucide-react'
+import { Settings2 } from 'lucide-react'
 import { Button } from '../../../../components/ui/Button'
 import { Card } from '../../../../components/ui/Card'
 import { ROL_LABELS } from '../../constants/administracionConstants'
 
 export function EstadosProcesoGrid({ items, onConfigure }) {
   return (
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-      {items.map((proceso) => (
-        <Card key={proceso.id} className="flex flex-col justify-between p-4">
-          <div className="space-y-3">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <h2 className="font-serif text-lg font-semibold tracking-tight text-ink">
-                  {proceso.proceso}
-                </h2>
-                <p className="mt-0.5 text-xs text-ink-secondary">
-                  {proceso.descripcion}
-                </p>
-              </div>
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => onConfigure(proceso)}
-                className="shrink-0"
+    <Card className="overflow-hidden">
+      <div className="w-full overflow-x-auto">
+        <table className="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr className="border-b border-edge bg-surface-subtle text-xs font-semibold tracking-wider text-ink-secondary uppercase">
+              <th className="px-4 py-3 whitespace-nowrap">Proceso</th>
+              <th className="px-4 py-3">Estados Configurados</th>
+              <th className="px-4 py-3">Roles Autorizados</th>
+              <th className="px-4 py-3 text-right whitespace-nowrap">Acciones</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-edge">
+            {items.map((proceso) => (
+              <tr
+                key={proceso.id}
+                className="transition-colors hover:bg-surface-subtle/50"
               >
-                <Settings2 size={14} strokeWidth={1.75} aria-hidden="true" />
-                <span>Configurar</span>
-              </Button>
-            </div>
+                <td className="px-4 py-3.5 align-top whitespace-nowrap">
+                  <span className="font-medium text-ink">{proceso.proceso}</span>
+                </td>
 
-            <div>
-              <p className="mb-1.5 text-xs font-semibold tracking-wider text-ink-muted uppercase">
-                Estados válidos ({proceso.estados.length})
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {proceso.estados.map((estado) => (
-                  <span
-                    key={estado}
-                    className="inline-flex items-center rounded-[var(--radius-sm)] border border-edge bg-surface-subtle px-2.5 py-1 text-xs font-medium text-ink"
+                <td className="px-4 py-3.5 align-top">
+                  <p className="text-sm text-ink">
+                    {proceso.estados.join(' · ')}
+                  </p>
+                </td>
+
+                <td className="px-4 py-3.5 align-top">
+                  <p className="text-xs text-ink-secondary">
+                    {proceso.rolesAutorizados
+                      .map((rol) => ROL_LABELS[rol] ?? rol)
+                      .join(', ') || 'Sin asignar'}
+                  </p>
+                </td>
+
+                <td className="px-4 py-3.5 text-right align-top whitespace-nowrap">
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => onConfigure(proceso)}
+                    className="whitespace-nowrap"
                   >
-                    {estado}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-4 border-t border-edge pt-3">
-            <div className="flex items-center gap-1.5 text-xs font-medium text-ink-secondary">
-              <ShieldCheck
-                size={14}
-                strokeWidth={1.75}
-                aria-hidden="true"
-                className="shrink-0 text-accent"
-              />
-              <span>
-                Autorizados:{' '}
-                <span className="font-normal text-ink">
-                  {proceso.rolesAutorizados
-                    .map((rol) => ROL_LABELS[rol] ?? rol)
-                    .join(', ') || 'Sin asignar'}
-                </span>
-              </span>
-            </div>
-          </div>
-        </Card>
-      ))}
-    </div>
+                    <Settings2 size={14} strokeWidth={1.75} aria-hidden="true" />
+                    <span>Configurar</span>
+                  </Button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </Card>
   )
 }

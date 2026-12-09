@@ -1,4 +1,4 @@
-import { CheckCircle2, Clock, Pencil } from 'lucide-react'
+import { Pencil } from 'lucide-react'
 import { Button } from '../../../../components/ui/Button'
 import { Card } from '../../../../components/ui/Card'
 import { formatShortDate } from '../../utils/administracionNormalizer'
@@ -17,70 +17,63 @@ export function PeriodosTable({ items, onEdit }) {
 
   return (
     <Card className="overflow-hidden">
-      <div className="overflow-x-auto">
+      <div className="w-full overflow-x-auto">
         <table className="w-full border-collapse text-left text-sm">
           <thead>
-            <tr className="border-b border-edge bg-surface-subtle/60 text-xs font-semibold tracking-wider text-ink-secondary uppercase">
+            <tr className="border-b border-edge bg-surface-subtle text-xs font-semibold tracking-wider text-ink-secondary uppercase">
+              <th className="px-4 py-3 whitespace-nowrap">Código</th>
               <th className="px-4 py-3">Período y Cohorte</th>
-              <th className="px-4 py-3">Fechas Académicas</th>
-              <th className="px-4 py-3">Calendario</th>
-              <th className="px-4 py-3">Estado</th>
-              <th className="px-4 py-3 text-right">Acciones</th>
+              <th className="px-4 py-3 whitespace-nowrap">Fechas Académicas</th>
+              <th className="px-4 py-3 whitespace-nowrap">Calendario</th>
+              <th className="px-4 py-3 whitespace-nowrap">Estado</th>
+              <th className="px-4 py-3 text-right whitespace-nowrap">Acciones</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-edge">
             {items.map((periodo) => (
               <tr
                 key={periodo.id}
-                className="transition-colors hover:bg-surface-subtle/40"
+                className="transition-colors hover:bg-surface-subtle/50"
               >
-                <td className="px-4 py-3.5 align-top">
-                  <div className="flex items-start gap-2.5">
-                    <span className="mt-0.5 inline-flex shrink-0 rounded-[var(--radius-sm)] border border-edge-strong bg-surface-subtle px-2 py-0.5 font-mono text-xs font-semibold text-ink tabular-nums">
-                      {periodo.codigo}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="font-medium text-ink">{periodo.nombre}</p>
-                      <p className="mt-0.5 text-xs text-ink-muted">
-                        {periodo.cohorte}
-                        {periodo.observaciones
-                          ? ` · ${periodo.observaciones}`
-                          : ''}
-                      </p>
-                    </div>
-                  </div>
+                <td className="px-4 py-3.5 align-middle whitespace-nowrap">
+                  <span className="font-mono text-xs font-semibold text-ink tabular-nums">
+                    {periodo.codigo}
+                  </span>
                 </td>
 
-                <td className="px-4 py-3.5 align-top tabular-nums">
-                  <p className="font-medium text-ink">
-                    {formatShortDate(periodo.fechaInicio)} —{' '}
-                    {formatShortDate(periodo.fechaFin)}
+                <td className="px-4 py-3.5 align-middle">
+                  <p className="font-medium text-ink">{periodo.nombre}</p>
+                  <p className="mt-0.5 text-xs text-ink-muted">
+                    {periodo.cohorte}
                   </p>
                 </td>
 
-                <td className="px-4 py-3.5 align-top">
-                  {periodo.calendarioAprobado ? (
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-success">
-                      <CheckCircle2
-                        size={14}
-                        strokeWidth={1.75}
-                        aria-hidden="true"
-                      />
-                      <span>Aprobado</span>
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-warning">
-                      <Clock size={14} strokeWidth={1.75} aria-hidden="true" />
-                      <span>Pendiente de aprobación</span>
-                    </span>
-                  )}
+                <td className="px-4 py-3.5 align-middle whitespace-nowrap tabular-nums">
+                  <span className="text-ink">
+                    {formatShortDate(periodo.fechaInicio)} —{' '}
+                    {formatShortDate(periodo.fechaFin)}
+                  </span>
                 </td>
 
-                <td className="px-4 py-3.5 align-top">
+                <td className="px-4 py-3.5 align-middle whitespace-nowrap">
+                  <span
+                    className={
+                      periodo.calendarioAprobado
+                        ? 'text-xs font-medium text-ink'
+                        : 'text-xs font-medium text-warning'
+                    }
+                  >
+                    {periodo.calendarioAprobado
+                      ? 'Aprobado'
+                      : 'Pendiente de aprobación'}
+                  </span>
+                </td>
+
+                <td className="px-4 py-3.5 align-middle whitespace-nowrap">
                   <EstadoPeriodoBadge estado={periodo.estado} />
                 </td>
 
-                <td className="px-4 py-3.5 text-right align-top">
+                <td className="px-4 py-3.5 text-right align-middle whitespace-nowrap">
                   <Button
                     variant="ghost"
                     size="icon"

@@ -1,8 +1,6 @@
 import { useState } from 'react'
-import { FileDown, ShieldCheck, UserPlus, Users } from 'lucide-react'
+import { FileDown, Plus } from 'lucide-react'
 import { Button } from '../../../components/ui/Button'
-import { CollapsibleSummary } from '../../../components/ui/CollapsibleSummary'
-import { cn } from '../../../utils/cn'
 import { ExportarAdministracionModal } from '../components/shared/ExportarAdministracionModal'
 import { SectionTabs } from '../components/shared/SectionTabs'
 import { MatrizPermisosTable } from '../components/usuarios/MatrizPermisosTable'
@@ -26,7 +24,7 @@ export function UsuariosPermisosPage() {
     addUsuario,
     updateUsuario,
     toggleUsuarioActivo,
-    togglePermisoRol,
+    saveMatrizPermisos,
     resetMatrizPermisos,
   } = useUsuariosAdmin()
 
@@ -45,7 +43,6 @@ export function UsuariosPermisosPage() {
     resetFilters,
   } = useUsuariosPermisosView(usuarios)
 
-  const [isSummaryOpen, setIsSummaryOpen] = useState(true)
   const [viewingId, setViewingId] = useState(null)
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [editingId, setEditingId] = useState(null)
@@ -61,14 +58,12 @@ export function UsuariosPermisosPage() {
   const tabs = [
     {
       id: 'usuarios',
-      label: 'Directorio de Usuarios',
-      icon: Users,
+      label: 'Usuarios',
       count: usuarios.length,
     },
     {
       id: 'permisos',
-      label: 'Matriz de Permisos por Rol',
-      icon: ShieldCheck,
+      label: 'Roles y Permisos',
       count: summary.rolesConfigurados,
     },
   ]
@@ -79,7 +74,7 @@ export function UsuariosPermisosPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-[1440px] space-y-4">
+    <div className="mx-auto w-full max-w-[1440px] space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <h1 className="font-serif text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
           Usuarios y Permisos
@@ -108,61 +103,13 @@ export function UsuariosPermisosPage() {
                 }}
                 className="shrink-0"
               >
-                <UserPlus size={16} strokeWidth={1.75} aria-hidden="true" />
-                <span>Registrar Usuario</span>
+                <Plus size={16} strokeWidth={1.75} aria-hidden="true" />
+                <span>Nuevo Usuario</span>
               </Button>
             </>
           )}
         </div>
       </div>
-
-      <CollapsibleSummary
-        panelId="admin-usuarios-resumen"
-        ariaLabel="Resumen de usuarios y roles autorizados"
-        title="Resumen de seguridad y accesos"
-        collapsedText={`Total: ${summary.total} · Activos: ${summary.activos} · Inactivos: ${summary.inactivos} · Roles: ${summary.rolesConfigurados}`}
-        isOpen={isSummaryOpen}
-        onToggle={() => setIsSummaryOpen((prev) => !prev)}
-      >
-        <div className="px-4 py-3">
-          <p className="text-xs font-medium text-ink-muted">Cuentas Activas</p>
-          <p className="mt-0.5 text-xl font-bold tracking-tight text-success tabular-nums">
-            {summary.activos}{' '}
-            <span className="text-xs font-normal text-ink-muted">
-              de {summary.total} registradas
-            </span>
-          </p>
-        </div>
-        <div className="px-4 py-3">
-          <p className="text-xs font-medium text-ink-muted">
-            Roles Configurados
-          </p>
-          <p className="mt-0.5 text-xl font-bold tracking-tight text-ink tabular-nums">
-            {summary.rolesConfigurados}
-          </p>
-        </div>
-        <div className="px-4 py-3">
-          <p className="text-xs font-medium text-ink-muted">
-            Coordinadores Activos
-          </p>
-          <p className="mt-0.5 text-xl font-bold tracking-tight text-info tabular-nums">
-            {summary.coordinadores}
-          </p>
-        </div>
-        <div className="px-4 py-3">
-          <p className="text-xs font-medium text-ink-muted">
-            Cuentas Inactivas
-          </p>
-          <p
-            className={cn(
-              'mt-0.5 text-xl font-bold tracking-tight tabular-nums',
-              summary.inactivos > 0 ? 'text-warning' : 'text-ink',
-            )}
-          >
-            {summary.inactivos}
-          </p>
-        </div>
-      </CollapsibleSummary>
 
       <SectionTabs
         tabs={tabs}
@@ -172,7 +119,7 @@ export function UsuariosPermisosPage() {
       />
 
       {activeTab === 'usuarios' && (
-        <>
+        <div className="space-y-4">
           <UsuariosFiltersBar
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
@@ -194,13 +141,13 @@ export function UsuariosPermisosPage() {
             onEdit={handleOpenEdit}
             onToggleActivo={toggleUsuarioActivo}
           />
-        </>
+        </div>
       )}
 
       {activeTab === 'permisos' && (
         <MatrizPermisosTable
           matrizPermisos={matrizPermisos}
-          onTogglePermiso={togglePermisoRol}
+          onSaveMatriz={saveMatrizPermisos}
           onResetMatriz={resetMatrizPermisos}
         />
       )}
@@ -240,7 +187,6 @@ export function UsuariosPermisosPage() {
         isOpen={isExportOpen}
         onClose={() => setIsExportOpen(false)}
         title="Exportar Directorio de Usuarios"
-        description={`${filteredUsuarios.length} cuentas autorizadas según filtros actuales.`}
         columnsConfig={USUARIOS_EXPORT_COLUMNS}
         registros={filteredUsuarios}
         extractValue={extractUsuarioExportValue}

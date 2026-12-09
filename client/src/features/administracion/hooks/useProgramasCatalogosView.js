@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react'
 import { normalizeSearchText } from '../../../utils/search'
 
-export function useProgramasCatalogosView(programas, periodos, estadosProceso) {
+export function useProgramasCatalogosView(programas, periodos) {
   const [activeTab, setActiveTab] = useState('programas')
+  const [activeCatalogo, setActiveCatalogo] = useState('periodos')
   const [searchQuery, setSearchQuery] = useState('')
   const [nivelFilter, setNivelFilter] = useState('TODOS')
   const [estadoFilter, setEstadoFilter] = useState('TODOS')
@@ -35,28 +36,6 @@ export function useProgramasCatalogosView(programas, periodos, estadosProceso) {
     })
   }, [periodos, searchQuery])
 
-  const summary = useMemo(() => {
-    const programasActivos = programas.filter((p) => p.estado === 'Activo').length
-    const periodoActivo = periodos.find((p) => p.estado === 'Activo')?.codigo ?? '—'
-    const totalEstadosConfig = estadosProceso.reduce(
-      (acc, proc) => acc + proc.estados.length,
-      0,
-    )
-    const coordinacionesVigentes = programas.filter(
-      (p) => p.estado === 'Activo' && Boolean(p.coordinador),
-    ).length
-
-    return {
-      totalProgramas: programas.length,
-      programasActivos,
-      totalPeriodos: periodos.length,
-      periodoActivo,
-      totalProcesos: estadosProceso.length,
-      totalEstadosConfig,
-      coordinacionesVigentes,
-    }
-  }, [programas, periodos, estadosProceso])
-
   const hasActiveFilters =
     searchQuery.trim() !== '' ||
     nivelFilter !== 'TODOS' ||
@@ -71,6 +50,8 @@ export function useProgramasCatalogosView(programas, periodos, estadosProceso) {
   return {
     activeTab,
     setActiveTab,
+    activeCatalogo,
+    setActiveCatalogo,
     searchQuery,
     setSearchQuery,
     nivelFilter,
@@ -79,7 +60,6 @@ export function useProgramasCatalogosView(programas, periodos, estadosProceso) {
     setEstadoFilter,
     filteredProgramas,
     filteredPeriodos,
-    summary,
     hasActiveFilters,
     resetFilters,
   }

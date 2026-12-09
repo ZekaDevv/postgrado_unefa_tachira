@@ -1,61 +1,5 @@
-import { Badge } from '../../../../components/ui/Badge'
+import { cn } from '../../../../utils/cn'
 import { ROL_LABELS } from '../../constants/administracionConstants'
-
-const NIVEL_STYLES = {
-  Doctorado: 'border-brand/25 bg-brand/10 text-brand',
-  Maestría: 'border-accent/25 bg-accent-subtle text-accent',
-  Especialización: 'border-info/25 bg-info-bg text-info',
-  'Especialización Técnica': 'border-info/25 bg-info-bg text-info',
-  Diplomado: 'border-edge-strong bg-surface-subtle text-ink-secondary',
-}
-
-const PERIODO_STYLES = {
-  Activo: {
-    className: 'border-success/25 bg-success-bg text-success',
-    dotClassName: 'bg-success',
-  },
-  Planificado: {
-    className: 'border-info/25 bg-info-bg text-info',
-    dotClassName: 'bg-info',
-  },
-  Cerrado: {
-    className: 'border-edge-strong bg-surface-subtle text-ink-secondary',
-    dotClassName: 'bg-ink-muted',
-  },
-}
-
-const ROL_STYLES = {
-  ADMINISTRADOR: 'border-brand/25 bg-brand/10 text-brand',
-  DECANO: 'border-accent/25 bg-accent-subtle text-accent',
-  JEFE_POSTGRADO: 'border-info/25 bg-info-bg text-info',
-  JEFE_ACADEMICO: 'border-info/25 bg-info-bg text-info',
-  JEFE_GESTION_EDUCATIVA: 'border-success/25 bg-success-bg text-success',
-  COORDINADOR_PROGRAMA: 'border-edge-strong bg-surface-subtle text-ink-secondary',
-}
-
-const ACCION_STYLES = {
-  Creación: 'border-success/25 bg-success-bg text-success',
-  Actualización: 'border-info/25 bg-info-bg text-info',
-  'Cambio de Estado': 'border-warning/30 bg-warning-bg text-warning',
-  Permisos: 'border-accent/25 bg-accent-subtle text-accent',
-  Respaldo: 'border-brand/25 bg-brand/10 text-brand',
-  Restauración: 'border-warning/30 bg-warning-bg text-warning',
-}
-
-const RESULTADO_STYLES = {
-  Exitoso: {
-    className: 'border-success/25 bg-success-bg text-success',
-    dotClassName: 'bg-success',
-  },
-  Advertencia: {
-    className: 'border-warning/30 bg-warning-bg text-warning',
-    dotClassName: 'bg-warning',
-  },
-  Denegado: {
-    className: 'border-danger/25 bg-danger-bg text-danger',
-    dotClassName: 'bg-danger',
-  },
-}
 
 export function EstadoActivoBadge({
   activo,
@@ -63,72 +7,87 @@ export function EstadoActivoBadge({
   inactivoLabel = 'Inactivo',
 }) {
   return (
-    <Badge
-      dotClassName={activo ? 'bg-success' : 'bg-ink-muted'}
-      className={
-        activo
-          ? 'border-success/25 bg-success-bg text-success'
-          : 'border-edge-strong bg-surface-subtle text-ink-secondary'
-      }
+    <span
+      className={cn(
+        'inline-flex items-center gap-1.5 text-xs font-medium whitespace-nowrap',
+        activo ? 'text-ink' : 'text-ink-muted',
+      )}
     >
-      {activo ? activoLabel : inactivoLabel}
-    </Badge>
+      <span
+        aria-hidden="true"
+        className={cn(
+          'h-1.5 w-1.5 shrink-0 rounded-full',
+          activo ? 'bg-brand' : 'bg-edge-strong',
+        )}
+      />
+      <span>{activo ? activoLabel : inactivoLabel}</span>
+    </span>
   )
 }
 
 export function NivelProgramaBadge({ nivel }) {
-  return (
-    <Badge
-      className={
-        NIVEL_STYLES[nivel] ??
-        'border-edge-strong bg-surface-subtle text-ink-secondary'
-      }
-    >
-      {nivel}
-    </Badge>
-  )
+  return <span className="text-sm text-ink whitespace-nowrap">{nivel}</span>
 }
 
 export function EstadoPeriodoBadge({ estado }) {
-  const style = PERIODO_STYLES[estado] ?? PERIODO_STYLES.Cerrado
+  const isActivo = estado === 'Activo'
+  const isCerrado = estado === 'Cerrado'
   return (
-    <Badge dotClassName={style.dotClassName} className={style.className}>
-      {estado}
-    </Badge>
+    <span
+      className={cn(
+        'inline-flex items-center gap-1.5 text-xs font-medium whitespace-nowrap',
+        isCerrado ? 'text-ink-muted' : 'text-ink',
+      )}
+    >
+      <span
+        aria-hidden="true"
+        className={cn(
+          'h-1.5 w-1.5 shrink-0 rounded-full',
+          isActivo ? 'bg-brand' : 'bg-edge-strong',
+        )}
+      />
+      <span>{estado}</span>
+    </span>
   )
 }
 
 export function RolUsuarioBadge({ rol }) {
   return (
-    <Badge
-      className={
-        ROL_STYLES[rol] ??
-        'border-edge-strong bg-surface-subtle text-ink-secondary'
-      }
-    >
-      {ROL_LABELS[rol] ?? rol}
-    </Badge>
+    <span className="text-sm text-ink">{ROL_LABELS[rol] ?? rol}</span>
   )
 }
 
 export function AccionAuditoriaBadge({ accion }) {
-  return (
-    <Badge
-      className={
-        ACCION_STYLES[accion] ??
-        'border-edge-strong bg-surface-subtle text-ink-secondary'
-      }
-    >
-      {accion}
-    </Badge>
-  )
+  return <span className="text-sm text-ink whitespace-nowrap">{accion}</span>
 }
 
 export function ResultadoAuditoriaBadge({ resultado }) {
-  const style = RESULTADO_STYLES[resultado] ?? RESULTADO_STYLES.Exitoso
+  const toneClass =
+    resultado === 'Denegado'
+      ? 'text-danger'
+      : resultado === 'Advertencia'
+        ? 'text-warning'
+        : 'text-ink'
+
+  const dotClass =
+    resultado === 'Denegado'
+      ? 'bg-danger'
+      : resultado === 'Advertencia'
+        ? 'bg-warning'
+        : 'bg-brand'
+
   return (
-    <Badge dotClassName={style.dotClassName} className={style.className}>
-      {resultado}
-    </Badge>
+    <span
+      className={cn(
+        'inline-flex items-center gap-1.5 text-xs font-medium whitespace-nowrap',
+        toneClass,
+      )}
+    >
+      <span
+        aria-hidden="true"
+        className={cn('h-1.5 w-1.5 shrink-0 rounded-full', dotClass)}
+      />
+      <span>{resultado}</span>
+    </span>
   )
 }

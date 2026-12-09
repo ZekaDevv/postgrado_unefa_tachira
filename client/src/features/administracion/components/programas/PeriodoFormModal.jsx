@@ -56,17 +56,12 @@ export function PeriodoFormModal({
       className="max-h-[90dvh]"
     >
       <Modal.Header>
-        <div>
-          <h2
-            id={titleId}
-            className="font-serif text-xl font-semibold tracking-tight text-ink"
-          >
-            {isEditing ? 'Editar Período Académico' : 'Registrar Período y Cohorte'}
-          </h2>
-          <p className="mt-0.5 text-xs text-ink-secondary">
-            Define código, cohorte asociada, calendario y vigencia operativa.
-          </p>
-        </div>
+        <h2
+          id={titleId}
+          className="font-serif text-xl font-semibold tracking-tight text-ink"
+        >
+          {isEditing ? 'Editar Período Académico' : 'Registrar Período y Cohorte'}
+        </h2>
         <Modal.CloseButton
           ref={closeRef}
           onClick={onClose}
@@ -85,7 +80,7 @@ export function PeriodoFormModal({
                 id="per-codigo"
                 value={form.codigo}
                 onChange={(e) => handleChange('codigo', e.target.value)}
-                placeholder="Ej. 2027-2"
+                placeholder="2027-2"
                 error={Boolean(errors.codigo)}
                 className="font-mono"
               />
@@ -100,7 +95,7 @@ export function PeriodoFormModal({
                 id="per-nombre"
                 value={form.nombre}
                 onChange={(e) => handleChange('nombre', e.target.value)}
-                placeholder="Ej. Segundo Período Académico 2027"
+                placeholder="Segundo Período Académico 2027"
                 error={Boolean(errors.nombre)}
               />
               <FieldError message={errors.nombre} />
@@ -116,7 +111,7 @@ export function PeriodoFormModal({
                 id="per-cohorte"
                 value={form.cohorte}
                 onChange={(e) => handleChange('cohorte', e.target.value)}
-                placeholder="Ej. Cohorte 2027-II"
+                placeholder="Cohorte 2027-II"
                 error={Boolean(errors.cohorte)}
               />
               <FieldError message={errors.cohorte} />

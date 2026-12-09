@@ -1,18 +1,11 @@
 import { useState } from 'react'
-import {
-  BookOpen,
-  CalendarRange,
-  FileDown,
-  ListChecks,
-  Plus,
-} from 'lucide-react'
+import { FileDown, Plus } from 'lucide-react'
 import { Button } from '../../../components/ui/Button'
+import { CatalogosSistemaSection } from '../components/programas/CatalogosSistemaSection'
 import { EstadoProcesoModal } from '../components/programas/EstadoProcesoModal'
-import { EstadosProcesoGrid } from '../components/programas/EstadosProcesoGrid'
 import { PeriodoFormModal } from '../components/programas/PeriodoFormModal'
-import { PeriodosTable } from '../components/programas/PeriodosTable'
+import { ProgramaDetalleModal } from '../components/programas/ProgramaDetalleModal'
 import { ProgramaFormModal } from '../components/programas/ProgramaFormModal'
-import { ProgramasCatalogosSummary } from '../components/programas/ProgramasCatalogosSummary'
 import { ProgramasFiltersBar } from '../components/programas/ProgramasFiltersBar'
 import { ProgramasTable } from '../components/programas/ProgramasTable'
 import { ExportarAdministracionModal } from '../components/shared/ExportarAdministracionModal'
@@ -40,6 +33,8 @@ export function ProgramasCatalogosPage() {
   const {
     activeTab,
     setActiveTab,
+    activeCatalogo,
+    setActiveCatalogo,
     searchQuery,
     setSearchQuery,
     nivelFilter,
@@ -48,12 +43,11 @@ export function ProgramasCatalogosPage() {
     setEstadoFilter,
     filteredProgramas,
     filteredPeriodos,
-    summary,
     hasActiveFilters,
     resetFilters,
-  } = useProgramasCatalogosView(programas, periodos, estadosProceso)
+  } = useProgramasCatalogosView(programas, periodos)
 
-  const [isSummaryOpen, setIsSummaryOpen] = useState(true)
+  const [viewingProgramaId, setViewingProgramaId] = useState(null)
   const [isProgramaFormOpen, setIsProgramaFormOpen] = useState(false)
   const [editingProgramaId, setEditingProgramaId] = useState(null)
   const [isPeriodoFormOpen, setIsPeriodoFormOpen] = useState(false)
@@ -61,6 +55,9 @@ export function ProgramasCatalogosPage() {
   const [editingProcesoId, setEditingProcesoId] = useState(null)
   const [isExportOpen, setIsExportOpen] = useState(false)
 
+  const viewingPrograma = viewingProgramaId
+    ? (programas.find((p) => p.id === viewingProgramaId) ?? null)
+    : null
   const editingPrograma = editingProgramaId
     ? (programas.find((p) => p.id === editingProgramaId) ?? null)
     : null
@@ -74,36 +71,18 @@ export function ProgramasCatalogosPage() {
   const tabs = [
     {
       id: 'programas',
-      label: 'Programas',
-      icon: BookOpen,
+      label: 'Programas Académicos',
       count: programas.length,
     },
     {
-      id: 'periodos',
-      label: 'Períodos y Cohortes',
-      icon: CalendarRange,
-      count: periodos.length,
-    },
-    {
-      id: 'estados',
-      label: 'Estados de Proceso',
-      icon: ListChecks,
-      count: estadosProceso.length,
+      id: 'catalogos',
+      label: 'Catálogos del Sistema',
+      count: periodos.length + estadosProceso.length,
     },
   ]
 
-  const handleOpenNew = () => {
-    if (activeTab === 'periodos') {
-      setEditingPeriodoId(null)
-      setIsPeriodoFormOpen(true)
-    } else {
-      setEditingProgramaId(null)
-      setIsProgramaFormOpen(true)
-    }
-  }
-
   return (
-    <div className="mx-auto w-full max-w-[1440px] space-y-4">
+    <div className="mx-auto w-full max-w-[1440px] space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <h1 className="font-serif text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
           Programas y Catálogos
@@ -111,41 +90,48 @@ export function ProgramasCatalogosPage() {
 
         <div className="flex flex-wrap items-center gap-2">
           {activeTab === 'programas' && (
-            <Button
-              variant="secondary"
-              size="md"
-              onClick={() => setIsExportOpen(true)}
-              disabled={filteredProgramas.length === 0}
-              className="shrink-0"
-            >
-              <FileDown size={16} strokeWidth={1.75} aria-hidden="true" />
-              <span>Exportar Catálogo</span>
-            </Button>
+            <>
+              <Button
+                variant="secondary"
+                size="md"
+                onClick={() => setIsExportOpen(true)}
+                disabled={filteredProgramas.length === 0}
+                className="shrink-0"
+              >
+                <FileDown size={16} strokeWidth={1.75} aria-hidden="true" />
+                <span>Exportar Catálogo</span>
+              </Button>
+              <Button
+                variant="primary"
+                size="md"
+                onClick={() => {
+                  setEditingProgramaId(null)
+                  setIsProgramaFormOpen(true)
+                }}
+                className="shrink-0"
+              >
+                <Plus size={16} strokeWidth={1.75} aria-hidden="true" />
+                <span>Nuevo Programa</span>
+              </Button>
+            </>
           )}
 
-          {activeTab !== 'estados' && (
+          {activeTab === 'catalogos' && activeCatalogo === 'periodos' && (
             <Button
               variant="primary"
               size="md"
-              onClick={handleOpenNew}
+              onClick={() => {
+                setEditingPeriodoId(null)
+                setIsPeriodoFormOpen(true)
+              }}
               className="shrink-0"
             >
               <Plus size={16} strokeWidth={1.75} aria-hidden="true" />
-              <span>
-                {activeTab === 'periodos'
-                  ? 'Registrar Período'
-                  : 'Registrar Programa'}
-              </span>
+              <span>Nuevo Período</span>
             </Button>
           )}
         </div>
       </div>
-
-      <ProgramasCatalogosSummary
-        summary={summary}
-        isOpen={isSummaryOpen}
-        onToggle={() => setIsSummaryOpen((prev) => !prev)}
-      />
 
       <SectionTabs
         tabs={tabs}
@@ -157,57 +143,71 @@ export function ProgramasCatalogosPage() {
         ariaLabel="Secciones de programas y catálogos"
       />
 
-      {activeTab !== 'estados' && (
-        <ProgramasFiltersBar
+      {activeTab === 'programas' && (
+        <div className="space-y-4">
+          <ProgramasFiltersBar
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            nivelFilter={nivelFilter}
+            onNivelChange={setNivelFilter}
+            estadoFilter={estadoFilter}
+            onEstadoChange={setEstadoFilter}
+            filteredCount={filteredProgramas.length}
+            totalCount={programas.length}
+            hasActiveFilters={hasActiveFilters}
+            onResetFilters={resetFilters}
+            showCatalogSelects
+          />
+
+          <ProgramasTable
+            items={filteredProgramas}
+            hasActiveFilters={hasActiveFilters}
+            onResetFilters={resetFilters}
+            onView={setViewingProgramaId}
+            onEdit={(item) => {
+              setEditingProgramaId(item.id)
+              setIsProgramaFormOpen(true)
+            }}
+            onToggleEstado={toggleProgramaEstado}
+          />
+        </div>
+      )}
+
+      {activeTab === 'catalogos' && (
+        <CatalogosSistemaSection
+          activeCatalogo={activeCatalogo}
+          onSelectCatalogo={(id) => {
+            setActiveCatalogo(id)
+            resetFilters()
+          }}
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
           nivelFilter={nivelFilter}
           onNivelChange={setNivelFilter}
           estadoFilter={estadoFilter}
           onEstadoChange={setEstadoFilter}
-          filteredCount={
-            activeTab === 'programas'
-              ? filteredProgramas.length
-              : filteredPeriodos.length
-          }
-          totalCount={
-            activeTab === 'programas' ? programas.length : periodos.length
-          }
+          filteredPeriodos={filteredPeriodos}
+          totalPeriodos={periodos.length}
+          estadosProceso={estadosProceso}
           hasActiveFilters={hasActiveFilters}
           onResetFilters={resetFilters}
-          showCatalogSelects={activeTab === 'programas'}
-        />
-      )}
-
-      {activeTab === 'programas' && (
-        <ProgramasTable
-          items={filteredProgramas}
-          hasActiveFilters={hasActiveFilters}
-          onResetFilters={resetFilters}
-          onEdit={(item) => {
-            setEditingProgramaId(item.id)
-            setIsProgramaFormOpen(true)
-          }}
-          onToggleEstado={toggleProgramaEstado}
-        />
-      )}
-
-      {activeTab === 'periodos' && (
-        <PeriodosTable
-          items={filteredPeriodos}
-          onEdit={(item) => {
+          onEditPeriodo={(item) => {
             setEditingPeriodoId(item.id)
             setIsPeriodoFormOpen(true)
           }}
+          onConfigureProceso={(item) => setEditingProcesoId(item.id)}
         />
       )}
 
-      {activeTab === 'estados' && (
-        <EstadosProcesoGrid
-          items={estadosProceso}
-          onConfigure={(item) => setEditingProcesoId(item.id)}
-        />
-      )}
+      <ProgramaDetalleModal
+        programa={viewingPrograma}
+        onClose={() => setViewingProgramaId(null)}
+        onEdit={(item) => {
+          setViewingProgramaId(null)
+          setEditingProgramaId(item.id)
+          setIsProgramaFormOpen(true)
+        }}
+      />
 
       {isProgramaFormOpen && (
         <ProgramaFormModal
@@ -267,7 +267,6 @@ export function ProgramasCatalogosPage() {
         isOpen={isExportOpen}
         onClose={() => setIsExportOpen(false)}
         title="Exportar Catálogo de Programas"
-        description={`${filteredProgramas.length} programas seleccionados según filtros actuales.`}
         columnsConfig={PROGRAMAS_EXPORT_COLUMNS}
         registros={filteredProgramas}
         extractValue={extractProgramaExportValue}

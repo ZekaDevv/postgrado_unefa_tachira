@@ -1,16 +1,10 @@
 import { Eye, RotateCcw } from 'lucide-react'
 import { Button } from '../../../../components/ui/Button'
 import { Card } from '../../../../components/ui/Card'
-import { PersonAvatar } from '../../../../components/ui/PersonAvatar'
-import { ROL_LABELS } from '../../constants/administracionConstants'
-import {
-  AccionAuditoriaBadge,
-  ResultadoAuditoriaBadge,
-} from '../shared/AdministracionBadges'
+import { cn } from '../../../../utils/cn'
 
 export function AuditoriaTable({
   items,
-  userPhotoMap = new Map(),
   hasActiveFilters,
   onResetFilters,
   onView,
@@ -38,81 +32,77 @@ export function AuditoriaTable({
 
   return (
     <Card className="overflow-hidden">
-      <div className="overflow-x-auto">
+      <div className="w-full overflow-x-auto">
         <table className="w-full border-collapse text-left text-sm">
           <thead>
-            <tr className="border-b border-edge bg-surface-subtle/60 text-xs font-semibold tracking-wider text-ink-secondary uppercase">
-              <th className="px-4 py-3">Fecha y Ref.</th>
-              <th className="px-4 py-3">Usuario y Rol</th>
-              <th className="px-4 py-3">Módulo y Acción</th>
-              <th className="px-4 py-3">Registro y Detalle</th>
-              <th className="px-4 py-3">Resultado</th>
-              <th className="px-4 py-3 text-right">Detalle</th>
+            <tr className="border-b border-edge bg-surface-subtle text-xs font-semibold tracking-wider text-ink-secondary uppercase">
+              <th className="px-4 py-3 whitespace-nowrap">Fecha y Hora</th>
+              <th className="px-4 py-3 whitespace-nowrap">Usuario</th>
+              <th className="px-4 py-3 whitespace-nowrap">Módulo</th>
+              <th className="px-4 py-3 whitespace-nowrap">Acción</th>
+              <th className="px-4 py-3">Detalle</th>
+              <th className="px-4 py-3 text-right whitespace-nowrap">Acciones</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-edge">
-            {items.map((evento) => (
-              <tr
-                key={evento.id}
-                className="transition-colors hover:bg-surface-subtle/40"
-              >
-                <td className="px-4 py-3.5 align-top font-mono text-xs tabular-nums">
-                  <p className="font-semibold text-ink">{evento.fechaHora}</p>
-                  <p className="mt-0.5 text-ink-muted">{evento.id}</p>
-                </td>
+            {items.map((evento) => {
+              const isAlert =
+                evento.resultado === 'Denegado' ||
+                evento.resultado === 'Advertencia'
+              return (
+                <tr
+                  key={evento.id}
+                  className="transition-colors hover:bg-surface-subtle/50"
+                >
+                  <td className="px-4 py-3.5 align-top font-mono text-xs text-ink whitespace-nowrap tabular-nums">
+                    {evento.fechaHora}
+                  </td>
 
-                <td className="px-4 py-3.5 align-top">
-                  <div className="flex items-start gap-2.5">
-                    <PersonAvatar
-                      src={userPhotoMap.get(evento.usuario)?.fotoUrl}
-                      name={
-                        userPhotoMap.get(evento.usuario)?.nombre ||
-                        evento.usuario
-                      }
-                      size="xs"
-                    />
-                    <div className="min-w-0">
-                      <p className="font-mono text-xs font-semibold text-ink">
-                        @{evento.usuario}
-                      </p>
-                      <p className="mt-0.5 text-xs text-ink-muted">
-                        {ROL_LABELS[evento.rol] ?? evento.rol}
-                      </p>
-                    </div>
-                  </div>
-                </td>
+                  <td className="px-4 py-3.5 align-top font-mono text-xs font-semibold text-ink whitespace-nowrap">
+                    @{evento.usuario}
+                  </td>
 
-                <td className="px-4 py-3.5 align-top">
-                  <p className="text-xs font-medium text-ink">{evento.modulo}</p>
-                  <div className="mt-1">
-                    <AccionAuditoriaBadge accion={evento.accion} />
-                  </div>
-                </td>
+                  <td className="px-4 py-3.5 align-top text-ink whitespace-nowrap">
+                    {evento.modulo}
+                  </td>
 
-                <td className="max-w-sm px-4 py-3.5 align-top">
-                  <p className="font-medium text-ink">{evento.entidad}</p>
-                  <p className="mt-0.5 line-clamp-2 text-xs text-ink-secondary">
-                    {evento.detalle}
-                  </p>
-                </td>
+                  <td className="px-4 py-3.5 align-top whitespace-nowrap">
+                    <span className="text-ink">{evento.accion}</span>
+                    {isAlert && (
+                      <span
+                        className={cn(
+                          'ml-2 text-xs font-medium',
+                          evento.resultado === 'Denegado'
+                            ? 'text-danger'
+                            : 'text-warning',
+                        )}
+                      >
+                        ({evento.resultado})
+                      </span>
+                    )}
+                  </td>
 
-                <td className="px-4 py-3.5 align-top">
-                  <ResultadoAuditoriaBadge resultado={evento.resultado} />
-                </td>
+                  <td className="max-w-md px-4 py-3.5 align-top">
+                    <p className="font-medium text-ink">{evento.entidad}</p>
+                    <p className="mt-0.5 line-clamp-2 text-xs text-ink-secondary">
+                      {evento.detalle}
+                    </p>
+                  </td>
 
-                <td className="px-4 py-3.5 text-right align-top">
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => onView(evento.id)}
-                    title="Ver detalle del evento"
-                    aria-label={`Ver detalle del evento ${evento.id}`}
-                  >
-                    <Eye size={15} strokeWidth={1.75} aria-hidden="true" />
-                  </Button>
-                </td>
-              </tr>
-            ))}
+                  <td className="px-4 py-3.5 text-right align-top whitespace-nowrap">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => onView(evento.id)}
+                      title="Ver detalle del evento"
+                      aria-label={`Ver detalle del evento ${evento.id}`}
+                    >
+                      <Eye size={15} strokeWidth={1.75} aria-hidden="true" />
+                    </Button>
+                  </td>
+                </tr>
+              )
+            })}
           </tbody>
         </table>
       </div>

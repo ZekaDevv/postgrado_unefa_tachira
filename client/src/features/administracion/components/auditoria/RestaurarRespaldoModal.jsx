@@ -1,5 +1,5 @@
 import { useId, useRef } from 'react'
-import { AlertTriangle, RotateCcw } from 'lucide-react'
+import { RotateCcw } from 'lucide-react'
 import { Button } from '../../../../components/ui/Button'
 import { Modal } from '../../../../components/ui/Modal'
 
@@ -22,22 +22,12 @@ export function RestaurarRespaldoModal({
       size="lg"
     >
       <Modal.Header>
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-warning-bg text-warning">
-            <AlertTriangle size={18} strokeWidth={1.75} aria-hidden="true" />
-          </span>
-          <div>
-            <h2
-              id={titleId}
-              className="font-serif text-xl font-semibold tracking-tight text-ink"
-            >
-              Confirmar Restauración Controlada
-            </h2>
-            <p className="mt-0.5 text-xs text-ink-secondary">
-              Esta operación sobrescribirá los registros locales incluidos en el archivo.
-            </p>
-          </div>
-        </div>
+        <h2
+          id={titleId}
+          className="font-serif text-xl font-semibold tracking-tight text-ink"
+        >
+          Confirmar Restauración
+        </h2>
         <Modal.CloseButton
           ref={closeRef}
           onClick={onClose}
@@ -45,41 +35,43 @@ export function RestaurarRespaldoModal({
         />
       </Modal.Header>
 
-      <Modal.Body className="space-y-3">
+      <Modal.Body className="space-y-4">
         <div className="rounded-[var(--radius-md)] border border-edge bg-surface-subtle/40 p-3.5 text-sm">
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <p className="text-xs font-medium text-ink-muted">Archivo</p>
-              <p className="mt-0.5 font-mono text-xs font-semibold text-ink">
+              <p className="text-xs font-semibold tracking-wider text-ink-secondary uppercase">
+                Archivo
+              </p>
+              <p className="mt-1 font-mono text-xs font-semibold text-ink">
                 {candidate.fileName}
               </p>
             </div>
             <div>
-              <p className="text-xs font-medium text-ink-muted">Alcance</p>
-              <p className="mt-0.5 text-xs font-semibold text-ink">
+              <p className="text-xs font-semibold tracking-wider text-ink-secondary uppercase">
+                Tipo de Respaldo
+              </p>
+              <p className="mt-1 text-xs font-semibold text-ink">
                 {candidate.metadata.alcance}
               </p>
             </div>
             <div>
-              <p className="text-xs font-medium text-ink-muted">Generado por</p>
-              <p className="mt-0.5 font-mono text-xs text-ink">
+              <p className="text-xs font-semibold tracking-wider text-ink-secondary uppercase">
+                Responsable
+              </p>
+              <p className="mt-1 font-mono text-xs text-ink">
                 @{candidate.metadata.generatedBy}
               </p>
             </div>
             <div>
-              <p className="text-xs font-medium text-ink-muted">
-                Conjuntos de datos
+              <p className="text-xs font-semibold tracking-wider text-ink-secondary uppercase">
+                Conjuntos de Datos
               </p>
-              <p className="mt-0.5 font-mono text-xs font-semibold text-ink tabular-nums">
-                {candidate.metadata.keys.length} módulos / catálogos
+              <p className="mt-1 font-mono text-xs font-semibold text-ink tabular-nums">
+                {candidate.metadata.keys.length} conjuntos
               </p>
             </div>
           </div>
         </div>
-
-        <p className="text-xs text-ink-secondary">
-          Tras aplicar la restauración, el sistema recargará los catálogos desde el respaldo seleccionado y dejará constancia automática en el historial de auditoría.
-        </p>
       </Modal.Body>
 
       <Modal.Footer className="gap-2">

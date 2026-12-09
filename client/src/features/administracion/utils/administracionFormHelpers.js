@@ -67,7 +67,7 @@ export function validateProgramaForm(form, existingProgramas = [], editingId = n
 
   const uc = Number(form.ucMinimas)
   if (!Number.isFinite(uc) || uc < 6 || uc > 120) {
-    errors.ucMinimas = 'Ingresa un valor válido entre 6 y 120 UC.'
+    errors.ucMinimas = 'Ingresa un valor válido entre 6 y 120 unidades de crédito.'
   }
 
   const permanencia = Number(form.permanenciaMaxAnios)
@@ -118,7 +118,7 @@ export function validatePeriodoForm(form, existingPeriodos = [], editingId = nul
   const codigo = form.codigo.trim()
 
   if (!codigo) {
-    errors.codigo = 'Ingresa el código del período (ej. 2027-2).'
+    errors.codigo = 'Ingresa el código del período (por ejemplo, 2027-2).'
   } else {
     const duplicated = existingPeriodos.some(
       (item) =>
@@ -164,6 +164,7 @@ export function buildUsuarioFormState(usuario, defaultPrograma = 'DIE') {
       correo: '',
       rol: 'COORDINADOR_PROGRAMA',
       programaAsignado: defaultPrograma,
+      contrasena: '',
       activo: true,
     }
   }
@@ -180,6 +181,7 @@ export function buildUsuarioFormState(usuario, defaultPrograma = 'DIE') {
     correo: usuario.correo ?? '',
     rol: usuario.rol ?? 'COORDINADOR_PROGRAMA',
     programaAsignado: usuario.programaAsignado ?? defaultPrograma,
+    contrasena: '',
     activo: usuario.activo !== false,
   }
 }
@@ -219,6 +221,10 @@ export function validateUsuarioForm(form, existingUsuarios = [], editingId = nul
 
   if (!form.correo.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.correo.trim())) {
     errors.correo = 'Ingresa un correo electrónico institucional válido.'
+  }
+
+  if (form.contrasena && form.contrasena.trim().length < 6) {
+    errors.contrasena = 'La contraseña debe tener al menos 6 caracteres.'
   }
 
   return errors

@@ -4,7 +4,6 @@ import { FieldError } from '../../../../components/ui/FieldError'
 import { Input } from '../../../../components/ui/Input'
 import { Label } from '../../../../components/ui/Label'
 import { Modal } from '../../../../components/ui/Modal'
-import { PhotoUploadField } from '../../../../components/ui/PhotoUploadField'
 import { Select } from '../../../../components/ui/Select'
 import { ROLES_SISTEMA } from '../../constants/administracionConstants'
 import {
@@ -61,17 +60,12 @@ export function UsuarioFormModal({
       className="max-h-[90dvh]"
     >
       <Modal.Header>
-        <div>
-          <h2
-            id={titleId}
-            className="font-serif text-xl font-semibold tracking-tight text-ink"
-          >
-            {isEditing ? 'Editar Usuario Autorizado' : 'Registrar Usuario Autorizado'}
-          </h2>
-          <p className="mt-0.5 text-xs text-ink-secondary">
-            Asigna credenciales institucionales, rol de acceso y alcance operativo.
-          </p>
-        </div>
+        <h2
+          id={titleId}
+          className="font-serif text-xl font-semibold tracking-tight text-ink"
+        >
+          {isEditing ? 'Editar Usuario' : 'Nuevo Usuario'}
+        </h2>
         <Modal.CloseButton
           ref={closeRef}
           onClick={onClose}
@@ -79,15 +73,12 @@ export function UsuarioFormModal({
         />
       </Modal.Header>
 
-      <form onSubmit={handleSubmit} noValidate className="flex min-h-0 flex-1 flex-col">
+      <form
+        onSubmit={handleSubmit}
+        noValidate
+        className="flex min-h-0 flex-1 flex-col"
+      >
         <Modal.Body className="space-y-4">
-          <PhotoUploadField
-            value={form.fotoUrl}
-            name={`${form.nombres} ${form.apellidos}`.trim()}
-            onChange={(dataUrl) => handleChange('fotoUrl', dataUrl)}
-            label="Fotografía del usuario"
-          />
-
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <Label htmlFor="usr-nombres" required>
@@ -97,7 +88,7 @@ export function UsuarioFormModal({
                 id="usr-nombres"
                 value={form.nombres}
                 onChange={(e) => handleChange('nombres', e.target.value)}
-                placeholder="Ej. María Fernanda"
+                placeholder="Nombres completos"
                 error={Boolean(errors.nombres)}
               />
               <FieldError message={errors.nombres} />
@@ -111,7 +102,7 @@ export function UsuarioFormModal({
                 id="usr-apellidos"
                 value={form.apellidos}
                 onChange={(e) => handleChange('apellidos', e.target.value)}
-                placeholder="Ej. Ramírez Colmenares"
+                placeholder="Apellidos completos"
                 error={Boolean(errors.apellidos)}
               />
               <FieldError message={errors.apellidos} />
@@ -159,7 +150,7 @@ export function UsuarioFormModal({
                 id="usr-username"
                 value={form.usuario}
                 onChange={(e) => handleChange('usuario', e.target.value)}
-                placeholder="Ej. m.ramirez"
+                placeholder="nombre.apellido"
                 error={Boolean(errors.usuario)}
                 disabled={usuario?.usuario === 'sistema'}
                 className="font-mono lowercase"
@@ -177,7 +168,7 @@ export function UsuarioFormModal({
                 id="usr-cargo"
                 value={form.cargo}
                 onChange={(e) => handleChange('cargo', e.target.value)}
-                placeholder="Ej. Coordinadora de Maestría"
+                placeholder="Cargo institucional"
                 error={Boolean(errors.cargo)}
               />
               <FieldError message={errors.cargo} />
@@ -250,13 +241,31 @@ export function UsuarioFormModal({
             )}
           </div>
 
+          <div>
+            <Label htmlFor="usr-password">
+              {isEditing
+                ? 'Restablecer contraseña (opcional)'
+                : 'Contraseña inicial (opcional)'}
+            </Label>
+            <Input
+              id="usr-password"
+              type="password"
+              autoComplete="new-password"
+              value={form.contrasena}
+              onChange={(e) => handleChange('contrasena', e.target.value)}
+              placeholder="Mínimo 6 caracteres"
+              error={Boolean(errors.contrasena)}
+            />
+            <FieldError message={errors.contrasena} />
+          </div>
+
           {usuario?.usuario !== 'sistema' && (
             <label className="flex cursor-pointer items-center gap-2.5 rounded-[var(--radius-md)] border border-edge bg-surface-subtle/40 px-3.5 py-2.5 text-sm text-ink">
               <input
                 type="checkbox"
                 checked={form.activo}
                 onChange={(e) => handleChange('activo', e.target.checked)}
-                className="h-4 w-4 rounded-[var(--radius-xs)] border-edge-strong accent-accent"
+                className="h-4 w-4 rounded-[var(--radius-xs)] border-edge-strong accent-brand"
               />
               <span>Cuenta activa con acceso habilitado al sistema</span>
             </label>
