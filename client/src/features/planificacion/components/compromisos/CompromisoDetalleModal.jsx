@@ -12,6 +12,7 @@ import { FieldError } from '../../../../components/ui/FieldError'
 import { Input } from '../../../../components/ui/Input'
 import { Label } from '../../../../components/ui/Label'
 import { Modal } from '../../../../components/ui/Modal'
+import { PersonAvatar } from '../../../../components/ui/PersonAvatar'
 import { Textarea } from '../../../../components/ui/Textarea'
 import { getEffectiveCompromisoEstado } from '../../utils/planificacionSelectors'
 import { EstadoCompromisoBadge } from '../shared/PlanificacionBadges'
@@ -90,31 +91,43 @@ export function CompromisoDetalleModal({
       </Modal.Header>
 
       <Modal.Body className="space-y-4">
-        <dl className="grid grid-cols-1 gap-3 rounded-[var(--radius-lg)] border border-edge bg-surface-subtle/50 p-4 text-sm sm:grid-cols-3">
-          <div>
-            <dt className="inline-flex items-center gap-1.5 text-xs text-ink-muted">
+        <div className="flex items-center gap-4 rounded-[var(--radius-lg)] border border-edge bg-surface-subtle/50 p-4">
+          <PersonAvatar
+            src={compromiso.responsableFotoUrl}
+            name={compromiso.responsable}
+            variant="carnet"
+            size="md"
+          />
+          <div className="min-w-0 flex-1 space-y-1">
+            <p className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-ink uppercase">
               <UserCheck size={13} strokeWidth={1.75} aria-hidden="true" />
-              <span>Responsable</span>
-            </dt>
-            <dd className="mt-0.5 text-xs font-medium text-ink">
+              <span>Persona Responsable</span>
+            </p>
+            <p className="text-base font-semibold text-ink">
               {compromiso.responsable}
-            </dd>
+            </p>
+            {compromiso.responsableCargo && (
+              <p className="text-xs text-ink">{compromiso.responsableCargo}</p>
+            )}
           </div>
+        </div>
+
+        <dl className="grid grid-cols-1 gap-3 rounded-[var(--radius-lg)] border border-edge p-4 text-sm sm:grid-cols-2">
           <div>
-            <dt className="inline-flex items-center gap-1.5 text-xs text-ink-muted">
+            <dt className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink">
               <CalendarClock size={13} strokeWidth={1.75} aria-hidden="true" />
               <span>Fecha prevista</span>
             </dt>
-            <dd className="mt-0.5 font-mono text-xs font-medium text-ink tabular-nums">
+            <dd className="mt-1 font-mono text-xs font-medium text-ink tabular-nums">
               {compromiso.fechaPrevista}
             </dd>
           </div>
           <div>
-            <dt className="inline-flex items-center gap-1.5 text-xs text-ink-muted">
+            <dt className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink">
               <FileCheck2 size={13} strokeWidth={1.75} aria-hidden="true" />
               <span>Cumplimiento</span>
             </dt>
-            <dd className="mt-0.5 font-mono text-xs font-medium text-ink tabular-nums">
+            <dd className="mt-1 font-mono text-xs font-medium text-ink tabular-nums">
               {compromiso.fechaCumplimiento ?? 'Pendiente'}
             </dd>
           </div>

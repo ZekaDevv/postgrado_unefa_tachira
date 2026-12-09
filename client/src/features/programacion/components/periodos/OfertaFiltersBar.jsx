@@ -1,4 +1,4 @@
-import { AlertTriangle, LayoutGrid, RotateCcw, Table2 } from 'lucide-react'
+import { AlertTriangle, RotateCcw } from 'lucide-react'
 import { SearchInput } from '../../../../components/ui/SearchInput'
 import { Select } from '../../../../components/ui/Select'
 import { cn } from '../../../../utils/cn'
@@ -7,96 +7,68 @@ import {
   TERMINOS_CATALOGO,
 } from '../../constants/programacionConstants'
 
-function FilterSelectField({ id, label, value, onChange, children }) {
-  return (
-    <div>
-      <label
-        htmlFor={id}
-        className="mb-1 block text-xs font-semibold tracking-wider text-ink-secondary uppercase"
-      >
-        {label}
-      </label>
-      <Select id={id} value={value} onChange={(e) => onChange(e.target.value)}>
-        {children}
-      </Select>
-    </div>
-  )
-}
-
 export function OfertaFiltersBar({
-  programas,
-  cohortesPeriodo,
-  aulasOptions,
+  cohortesPrograma,
   filters,
   setters,
   alertasCount,
-  ofertaViewMode,
-  onChangeViewMode,
-  filteredCount,
-  totalCount,
   hasActiveFilters,
   onResetFilters,
 }) {
   return (
     <section
-      aria-label="Filtros de oferta académica"
-      className="space-y-3 rounded-[var(--radius-lg)] border border-edge bg-surface p-3.5 shadow-xs"
+      aria-label="Filtros de oferta de secciones"
+      className="rounded-[var(--radius-lg)] border border-edge bg-surface p-3.5"
     >
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
-        <div className="md:col-span-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
+        <div className="sm:col-span-2 lg:col-span-4">
           <label
             htmlFor="ofe-search"
-            className="mb-1 block text-xs font-semibold tracking-wider text-ink-secondary uppercase"
+            className="mb-1 block text-xs font-semibold text-ink-secondary"
           >
-            Buscar asignatura, docente o aula
+            Asignatura, docente o aula
           </label>
           <SearchInput
             id="ofe-search"
             value={filters.searchQuery}
             onChange={(e) => setters.setSearchQuery(e.target.value)}
             onClear={() => setters.setSearchQuery('')}
-            placeholder="Ej. DIE-101, Zambrano o Aula 3"
+            placeholder="Buscar por código, asignatura, docente o aula"
           />
         </div>
 
-        <div className="md:col-span-3">
-          <FilterSelectField
-            id="ofe-filter-programa"
-            label="Programa"
-            value={filters.programaFilter}
-            onChange={setters.handleProgramaFilterChange}
+        <div className="lg:col-span-2">
+          <label
+            htmlFor="ofe-filter-cohorte"
+            className="mb-1 block text-xs font-semibold text-ink-secondary"
           >
-            <option value="">Todos los programas</option>
-            {programas.map((prog) => (
-              <option key={prog.id} value={prog.id}>
-                {prog.id} — {prog.nombre}
-              </option>
-            ))}
-          </FilterSelectField>
-        </div>
-
-        <div className="md:col-span-2">
-          <FilterSelectField
+            Cohorte
+          </label>
+          <Select
             id="ofe-filter-cohorte"
-            label="Cohorte del período"
             value={filters.cohorteFilter}
-            onChange={setters.setCohorteFilter}
+            onChange={(e) => setters.setCohorteFilter(e.target.value)}
           >
-            <option value="">Todas ({cohortesPeriodo.length})</option>
-            {cohortesPeriodo.map((coh) => (
+            <option value="">Todas</option>
+            {cohortesPrograma.map((coh) => (
               <option key={coh.id} value={coh.id}>
-                {coh.programaId} · {coh.codigoCohorte} (T{coh.termino})
+                Cohorte {coh.codigoCohorte} · Término {coh.termino}
               </option>
             ))}
-          </FilterSelectField>
+          </Select>
         </div>
 
-        <div className="md:col-span-1">
-          <FilterSelectField
+        <div className="lg:col-span-2">
+          <label
+            htmlFor="ofe-filter-termino"
+            className="mb-1 block text-xs font-semibold text-ink-secondary"
+          >
+            Término
+          </label>
+          <Select
             id="ofe-filter-termino"
-            label="Término"
             value={filters.terminoFilter}
-            onChange={setters.setTerminoFilter}
+            onChange={(e) => setters.setTerminoFilter(e.target.value)}
           >
             <option value="">Todos</option>
             {TERMINOS_CATALOGO.map((t) => (
@@ -104,32 +76,20 @@ export function OfertaFiltersBar({
                 Término {t}
               </option>
             ))}
-          </FilterSelectField>
+          </Select>
         </div>
 
-        <div className="md:col-span-2">
-          <FilterSelectField
-            id="ofe-filter-aula"
-            label="Aula (Sábados)"
-            value={filters.aulaFilter}
-            onChange={setters.setAulaFilter}
+        <div className="lg:col-span-2">
+          <label
+            htmlFor="ofe-filter-estado"
+            className="mb-1 block text-xs font-semibold text-ink-secondary"
           >
-            <option value="">Todas las aulas</option>
-            {aulasOptions.map((num) => (
-              <option key={num} value={String(num)}>
-                Aula {num}
-              </option>
-            ))}
-            <option value="sin_aula">Sin aula asignada</option>
-          </FilterSelectField>
-        </div>
-
-        <div className="md:col-span-1">
-          <FilterSelectField
+            Estado
+          </label>
+          <Select
             id="ofe-filter-estado"
-            label="Estado"
             value={filters.estadoFilter}
-            onChange={setters.setEstadoFilter}
+            onChange={(e) => setters.setEstadoFilter(e.target.value)}
           >
             <option value="">Todos</option>
             {ESTADOS_SECCION.map((st) => (
@@ -137,78 +97,35 @@ export function OfertaFiltersBar({
                 {st}
               </option>
             ))}
-          </FilterSelectField>
+          </Select>
         </div>
-      </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-edge/70 pt-2.5 text-xs text-ink-muted">
-        <span className="tabular-nums">
-          Mostrando <strong className="text-ink">{filteredCount}</strong> de{' '}
-          <strong className="text-ink">{totalCount}</strong> secciones
-        </span>
-
-        <div className="flex flex-wrap items-center gap-2.5">
-          <div
-            role="group"
-            aria-label="Modo de visualización de oferta"
-            className="inline-flex rounded-[var(--radius-md)] border border-edge bg-surface-subtle/50 p-0.5"
-          >
-            <button
-              type="button"
-              onClick={() => onChangeViewMode('tabla')}
-              aria-pressed={ofertaViewMode === 'tabla'}
-              className={cn(
-                'inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] px-2.5 py-1 text-xs font-medium transition-colors',
-                ofertaViewMode === 'tabla'
-                  ? 'bg-surface text-ink shadow-xs'
-                  : 'text-ink-secondary hover:text-ink',
-              )}
-            >
-              <Table2 size={13} strokeWidth={1.75} aria-hidden="true" />
-              <span>Tabla General</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => onChangeViewMode('agrupada')}
-              aria-pressed={ofertaViewMode === 'agrupada'}
-              className={cn(
-                'inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] px-2.5 py-1 text-xs font-medium transition-colors',
-                ofertaViewMode === 'agrupada'
-                  ? 'bg-surface text-ink shadow-xs'
-                  : 'text-ink-secondary hover:text-ink',
-              )}
-            >
-              <LayoutGrid size={13} strokeWidth={1.75} aria-hidden="true" />
-              <span>Por Programa y Cohorte</span>
-            </button>
-          </div>
-
+        <div className="flex flex-wrap items-center gap-2 lg:col-span-2 lg:justify-end">
           <button
             type="button"
             onClick={() => setters.setOnlyAlertas((prev) => !prev)}
             aria-pressed={filters.onlyAlertas}
             className={cn(
-              'inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border px-2.5 py-1 text-xs font-medium transition-colors',
+              'inline-flex h-10 items-center gap-1.5 rounded-[var(--radius-md)] border px-3 text-xs font-semibold whitespace-nowrap transition-colors',
               filters.onlyAlertas
-                ? 'border-warning-border bg-warning-bg text-warning'
-                : 'border-edge bg-surface-subtle/60 text-ink-secondary hover:bg-surface-subtle hover:text-ink',
+                ? 'border-warning bg-warning-bg text-warning'
+                : 'border-edge-strong bg-surface text-ink-secondary hover:bg-surface-subtle hover:text-ink',
             )}
           >
-            <AlertTriangle size={13} strokeWidth={1.75} aria-hidden="true" />
-            <span>Alertas de Oferta</span>
-            <span className="font-mono font-semibold tabular-nums">
-              ({alertasCount})
-            </span>
+            <AlertTriangle size={14} strokeWidth={1.75} aria-hidden="true" />
+            <span>Con observaciones</span>
+            <span className="font-mono tabular-nums">({alertasCount})</span>
           </button>
 
           {hasActiveFilters && (
             <button
               type="button"
               onClick={onResetFilters}
-              className="inline-flex items-center gap-1.5 font-medium text-accent transition-colors hover:text-accent-hover"
+              aria-label="Limpiar filtros"
+              className="inline-flex h-10 items-center gap-1 px-2 text-xs font-medium text-accent hover:text-accent-hover"
             >
               <RotateCcw size={13} strokeWidth={1.75} aria-hidden="true" />
-              <span>Limpiar filtros</span>
+              <span>Limpiar</span>
             </button>
           )}
         </div>

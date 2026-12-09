@@ -6,11 +6,10 @@ import {
   sortActividades,
 } from '../utils/planificacionSelectors'
 
-export function useCalendarioView(actividades) {
+export function useCalendarioView(actividades, programaSeleccionado) {
   const [viewMode, setViewMode] = useState('agenda')
   const [searchQuery, setSearchQuery] = useState('')
   const [categoriaFilter, setCategoriaFilter] = useState('')
-  const [programaFilter, setProgramaFilter] = useState('')
   const [periodoFilter, setPeriodoFilter] = useState('')
   const [estadoFilter, setEstadoFilter] = useState('')
 
@@ -19,16 +18,29 @@ export function useCalendarioView(actividades) {
     return { year: now.getFullYear(), month: now.getMonth() }
   })
 
+  const countByPrograma = useMemo(() => {
+    const map = new Map()
+    for (const item of actividades) {
+      map.set(item.programa, (map.get(item.programa) ?? 0) + 1)
+    }
+    return map
+  }, [actividades])
+
+  const programActividades = useMemo(() => {
+    if (!programaSeleccionado) return []
+    return actividades.filter((item) => item.programa === programaSeleccionado)
+  }, [actividades, programaSeleccionado])
+
   const enriched = useMemo(() => {
-    return sortActividades(actividades).map((item) => ({
+    return sortActividades(programActividades).map((item) => ({
       ...item,
       _estadoEfectivo: getEffectiveActividadEstado(item),
     }))
-  }, [actividades])
+  }, [programActividades])
 
   const summary = useMemo(
-    () => computeCalendarioStats(actividades),
-    [actividades],
+    () => computeCalendarioStats(programActividades),
+    [programActividades],
   )
 
   const filteredActividades = useMemo(() => {
@@ -36,7 +48,6 @@ export function useCalendarioView(actividades) {
 
     return enriched.filter((item) => {
       if (categoriaFilter && item.categoria !== categoriaFilter) return false
-      if (programaFilter && item.programa !== programaFilter) return false
       if (periodoFilter && item.periodo !== periodoFilter) return false
       if (estadoFilter && item._estadoEfectivo !== estadoFilter) return false
       if (!query) return true
@@ -49,27 +60,15 @@ export function useCalendarioView(actividades) {
         normalizeSearchText(item.descripcion).includes(query)
       )
     })
-  }, [
-    enriched,
-    searchQuery,
-    categoriaFilter,
-    programaFilter,
-    periodoFilter,
-    estadoFilter,
-  ])
+  }, [enriched, searchQuery, categoriaFilter, periodoFilter, estadoFilter])
 
   const hasActiveFilters = Boolean(
-    searchQuery.trim() ||
-      categoriaFilter ||
-      programaFilter ||
-      periodoFilter ||
-      estadoFilter,
+    searchQuery.trim() || categoriaFilter || periodoFilter || estadoFilter,
   )
 
   const resetFilters = () => {
     setSearchQuery('')
     setCategoriaFilter('')
-    setProgramaFilter('')
     setPeriodoFilter('')
     setEstadoFilter('')
   }
@@ -96,14 +95,14 @@ export function useCalendarioView(actividades) {
   }
 
   return {
+    countByPrograma,
+    programTotalCount: programActividades.length,
     viewMode,
     setViewMode,
     searchQuery,
     setSearchQuery,
     categoriaFilter,
     setCategoriaFilter,
-    programaFilter,
-    setProgramaFilter,
     periodoFilter,
     setPeriodoFilter,
     estadoFilter,

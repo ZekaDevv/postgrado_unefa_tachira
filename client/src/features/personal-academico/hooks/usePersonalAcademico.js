@@ -1,6 +1,10 @@
 import { useCallback, useMemo, useState, useSyncExternalStore } from 'react'
 import { createLocalStore } from '../../../utils/createLocalStore'
 import { generateSequentialId } from '../../../utils/personFormatters'
+import {
+  COMITES_INICIALES,
+  PROGRAMAS_POSTGRADO,
+} from '../constants/personalAcademicoConstants'
 import personalAcademicoMock from '../data/personalAcademicoMock.json'
 import { normalizePersonalRecord } from '../utils/personalAcademicoNormalizer'
 import {
@@ -9,14 +13,17 @@ import {
 } from '../utils/personalAcademicoSelectors'
 
 export {
+  CARGOS_COMITE_ART56,
   CODIGOS_AREA_VENEZUELA,
   CONDICIONES_VINCULACION,
   GRADOS_ACADEMICOS,
+  JERARQUIA_GRADOS_ACADEMICOS,
   LINEAS_INVESTIGACION_UNEFA,
   PROCEDENCIAS,
   PROGRAMAS_POSTGRADO,
   RECAUDOS_EXTERNOS,
   ROLES_ACADEMICOS,
+  UNIDADES_CURRICULARES_CATALOGO,
 } from '../constants/personalAcademicoConstants'
 
 export {
@@ -24,10 +31,14 @@ export {
   formatVinculacion,
   getApellidosYNombres,
   getNombreCompleto,
+  getProgramaNivel,
   getRecaudosResumen,
+  getTrabajosDocenteInvestigacion,
+  isGradoAptoParaPrograma,
 } from '../utils/personalAcademicoSelectors'
 
-const STORAGE_KEY = 'unefa-postgrado-personal-academico-v4'
+const STORAGE_KEY = 'unefa-postgrado-personal-academico-v7'
+const STORAGE_KEY_COMITES = 'unefa-postgrado-comites-academicos-v3'
 
 const personalStore = createLocalStore({
   storageKey: STORAGE_KEY,
@@ -35,11 +46,41 @@ const personalStore = createLocalStore({
   normalize: normalizePersonalRecord,
 })
 
+function buildInitialComitesList() {
+  return PROGRAMAS_POSTGRADO.map((programa) => ({
+    programa,
+    coordinadorId: COMITES_INICIALES[programa]?.coordinadorId ?? '',
+    principal1Id: COMITES_INICIALES[programa]?.principal1Id ?? '',
+    principal2Id: COMITES_INICIALES[programa]?.principal2Id ?? '',
+  }))
+}
+
+function normalizeComiteItem(item) {
+  return {
+    programa: String(item?.programa ?? '').trim(),
+    coordinadorId: String(item?.coordinadorId ?? '').trim(),
+    principal1Id: String(item?.principal1Id ?? '').trim(),
+    principal2Id: String(item?.principal2Id ?? '').trim(),
+  }
+}
+
+const comitesStore = createLocalStore({
+  storageKey: STORAGE_KEY_COMITES,
+  initialData: buildInitialComitesList(),
+  normalize: normalizeComiteItem,
+})
+
 export function usePersonalAcademico() {
   const personal = useSyncExternalStore(
     personalStore.subscribe,
     personalStore.getSnapshot,
     personalStore.getSnapshot,
+  )
+
+  const comites = useSyncExternalStore(
+    comitesStore.subscribe,
+    comitesStore.getSnapshot,
+    comitesStore.getSnapshot,
   )
 
   const [searchQuery, setSearchQuery] = useState('')
@@ -98,6 +139,55 @@ export function usePersonalAcademico() {
     )
   }, [])
 
+  const assignUnidadCurricular = useCallback((personalId, unidad) => {
+    personalStore.setRecords((records) =>
+      records.map((item) => {
+        if (item.id !== personalId) return item
+        const alreadyExists = item.unidadesCurriculares.some(
+          (u) =>
+            (u.codigo && unidad.codigo && u.codigo === unidad.codigo) ||
+            u.nombre.toLowerCase() === unidad.nombre.toLowerCase(),
+        )
+        if (alreadyExists) return item
+        const nextUnidad = {
+          id: unidad.codigo || `UC-${Date.now()}`,
+          codigo: unidad.codigo ?? '',
+          nombre: unidad.nombre,
+          programa: unidad.programa ?? '',
+          periodo: unidad.periodo ?? '2026-II',
+        }
+        return {
+          ...item,
+          unidadesCurriculares: [...item.unidadesCurriculares, nextUnidad],
+        }
+      }),
+    )
+  }, [])
+
+  const removeUnidadCurricular = useCallback((personalId, unidadId) => {
+    personalStore.setRecords((records) =>
+      records.map((item) => {
+        if (item.id !== personalId) return item
+        return {
+          ...item,
+          unidadesCurriculares: item.unidadesCurriculares.filter(
+            (u) => u.id !== unidadId,
+          ),
+        }
+      }),
+    )
+  }, [])
+
+  const updateComitePrograma = useCallback((programa, payload) => {
+    comitesStore.setRecords((records) =>
+      records.map((comite) =>
+        comite.programa === programa
+          ? normalizeComiteItem({ ...comite, ...payload, programa })
+          : comite,
+      ),
+    )
+  }, [])
+
   const resetFilters = useCallback(() => {
     setSearchQuery('')
     setGradoFilter('')
@@ -112,6 +202,7 @@ export function usePersonalAcademico() {
   return {
     personal,
     filteredPersonal,
+    comites,
     stats,
     searchQuery,
     setSearchQuery,
@@ -127,5 +218,8 @@ export function usePersonalAcademico() {
     updatePersonal,
     toggleDisponibilidad,
     toggleEstado: toggleDisponibilidad,
+    assignUnidadCurricular,
+    removeUnidadCurricular,
+    updateComitePrograma,
   }
 }

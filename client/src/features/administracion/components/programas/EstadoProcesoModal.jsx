@@ -74,17 +74,12 @@ export function EstadoProcesoModal({ proceso, onClose, onSave }) {
       className="max-h-[90dvh]"
     >
       <Modal.Header>
-        <div>
-          <h2
-            id={titleId}
-            className="font-serif text-xl font-semibold tracking-tight text-ink"
-          >
-            Configurar Estados · {proceso?.proceso}
-          </h2>
-          <p className="mt-0.5 text-xs text-ink-secondary">
-            Administra los estados válidos y qué roles pueden actualizarlos.
-          </p>
-        </div>
+        <h2
+          id={titleId}
+          className="font-serif text-xl font-semibold tracking-tight text-ink"
+        >
+          Configurar Estados · {proceso?.proceso}
+        </h2>
         <Modal.CloseButton
           ref={closeRef}
           onClick={onClose}
@@ -107,7 +102,7 @@ export function EstadoProcesoModal({ proceso, onClose, onSave }) {
                     handleAddEstado()
                   }
                 }}
-                placeholder="Ej. En Validación de Comité"
+                placeholder="En Validación de Comité"
               />
               <Button
                 type="button"

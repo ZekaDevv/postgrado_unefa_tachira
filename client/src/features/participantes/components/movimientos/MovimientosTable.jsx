@@ -1,5 +1,6 @@
 import { Eye } from 'lucide-react'
 import { Button } from '../../../../components/ui/Button'
+import { PersonAvatar } from '../../../../components/ui/PersonAvatar'
 import { getApellidosYNombres } from '../../utils/participantesSelectors'
 import {
   EstadoSolicitudBadge,
@@ -51,15 +52,24 @@ export function MovimientosTable({ items, onViewMovimiento }) {
                   </td>
 
                   <td className="px-4 py-3 align-top">
-                    <p className="font-medium text-ink">
-                      {getApellidosYNombres(participante)}
-                    </p>
-                    <p className="mt-0.5 font-mono text-xs text-ink-muted tabular-nums">
-                      {participante.cedula}
-                    </p>
-                    <p className="mt-0.5 max-w-[230px] truncate text-xs text-ink-secondary">
-                      {participante.programa}
-                    </p>
+                    <div className="flex items-start gap-2.5">
+                      <PersonAvatar
+                        src={participante.fotoUrl}
+                        name={`${participante.nombres} ${participante.apellidos}`}
+                        size="sm"
+                      />
+                      <div className="min-w-0">
+                        <p className="font-medium text-ink">
+                          {getApellidosYNombres(participante)}
+                        </p>
+                        <p className="mt-0.5 font-mono text-xs text-ink-muted tabular-nums">
+                          {participante.cedula}
+                        </p>
+                        <p className="mt-0.5 max-w-[230px] truncate text-xs text-ink-secondary">
+                          {participante.programa}
+                        </p>
+                      </div>
+                    </div>
                   </td>
 
                   <td className="px-4 py-3 align-top">

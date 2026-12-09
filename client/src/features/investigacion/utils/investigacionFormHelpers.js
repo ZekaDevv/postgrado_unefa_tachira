@@ -10,11 +10,17 @@ import {
   validarGradoTutor,
 } from './investigacionSelectors'
 
-export function buildInitialExpedienteForm(expediente, temaBanco = null) {
+export function buildInitialExpedienteForm(
+  expediente,
+  temaBanco = null,
+  defaultPrograma = '',
+) {
   if (!expediente) {
     const programaObjetivo = temaBanco
       ? getProgramaInvestigacionConfig(temaBanco.programa)
-      : PROGRAMAS_INVESTIGACION[0]
+      : defaultPrograma
+        ? getProgramaInvestigacionConfig(defaultPrograma)
+        : PROGRAMAS_INVESTIGACION[0]
     return {
       participanteId: '',
       participanteExpediente: '',

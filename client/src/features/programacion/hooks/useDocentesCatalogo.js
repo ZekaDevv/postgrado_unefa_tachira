@@ -18,12 +18,15 @@ export function useDocentesCatalogo() {
       .map((item) => ({
         id: item.id,
         cedula: item.cedula,
+        nombres: item.nombres ?? '',
+        apellidos: item.apellidos ?? '',
         nombreCompleto: getNombreCompleto(item),
         apellidosYNombres: getApellidosYNombres(item),
         gradoAcademico: item.gradoAcademico,
         tituloProfesional: item.tituloProfesional,
         disponible: Boolean(item.disponible),
         procedencia: item.procedencia,
+        fotoUrl: item.fotoUrl ?? '',
         programas: Array.isArray(item.programas) ? [...item.programas] : [],
       }))
       .sort((a, b) => a.apellidosYNombres.localeCompare(b.apellidosYNombres, 'es'))

@@ -48,7 +48,7 @@ export function useCatalogosAdmin() {
           modulo: 'Programas y Catálogos',
           accion: 'Creación',
           entidad: `Programa ${created.codigo}`,
-          detalle: `Registro del programa "${created.nombre}" (${created.nivel}, ${created.ucMinimas} UC).`,
+          detalle: `Registro del programa "${created.nombre}" (${created.nivel}, ${created.ucMinimas} unidades de crédito).`,
         })
       }
       return created

@@ -1,14 +1,44 @@
 import { normalizeVenezuelanPhonePrefix } from '../../../utils/personFormatters'
 import { EMPTY_RECAUDOS_EXTERNOS } from '../constants/personalAcademicoConstants'
 
+function normalizeUnidadCurricular(unidad, index) {
+  if (typeof unidad === 'string') {
+    const nombre = unidad.trim()
+    if (!nombre) return null
+    return {
+      id: `UC-${index + 1}`,
+      codigo: '',
+      nombre,
+      programa: '',
+      periodo: '2026-II',
+    }
+  }
+  if (!unidad || typeof unidad !== 'object') return null
+  const nombre = String(unidad.nombre ?? '').trim()
+  if (!nombre) return null
+  return {
+    id: String(unidad.id ?? `${unidad.codigo ?? 'UC'}-${index + 1}`).trim(),
+    codigo: String(unidad.codigo ?? '').trim(),
+    nombre,
+    programa: String(unidad.programa ?? '').trim(),
+    periodo: String(unidad.periodo ?? '2026-II').trim(),
+  }
+}
+
 export function normalizePersonalRecord(record) {
   const isExterno = record.procedencia === 'Externo'
+  const unidadesRaw = Array.isArray(record.unidadesCurriculares)
+    ? record.unidadesCurriculares
+        .map(normalizeUnidadCurricular)
+        .filter(Boolean)
+    : []
 
   return {
     id: String(record.id ?? ''),
     cedula: String(record.cedula ?? '').trim(),
     nombres: String(record.nombres ?? '').trim(),
     apellidos: String(record.apellidos ?? '').trim(),
+    fotoUrl: String(record.fotoUrl ?? record.foto ?? '').trim(),
     telefono: normalizeVenezuelanPhonePrefix(record.telefono),
     correo: String(record.correo ?? '').trim(),
     gradoAcademico: record.gradoAcademico ?? 'Doctorado',
@@ -38,6 +68,7 @@ export function normalizePersonalRecord(record) {
           .map((item) => String(item).trim())
           .filter(Boolean)
       : [],
+    unidadesCurriculares: unidadesRaw,
     tutoriasActivas: Number.isFinite(Number(record.tutoriasActivas))
       ? Math.max(0, Number(record.tutoriasActivas))
       : 0,

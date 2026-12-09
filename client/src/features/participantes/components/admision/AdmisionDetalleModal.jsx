@@ -11,17 +11,13 @@ import { Button } from '../../../../components/ui/Button'
 import { Modal } from '../../../../components/ui/Modal'
 import { ProgressBar } from '../../../../components/ui/ProgressBar'
 import {
-  getApellidosYNombres,
   getRecaudosAdmisionResumen,
   getRecaudosRequeridosPorOrigen,
 } from '../../utils/participantesSelectors'
 import { ChecklistToggleItem } from '../shared/ChecklistToggleItem'
-import {
-  EstadoAdmisionBadge,
-  IdiomaBadge,
-  OrigenTituloBadge,
-} from '../shared/ParticipanteBadges'
+import { IdiomaBadge } from '../shared/ParticipanteBadges'
 import { AdmisionDecisionSection } from './AdmisionDecisionSection'
+import { AdmisionDetalleHeader } from './AdmisionDetalleHeader'
 
 export function AdmisionDetalleModal({
   participante,
@@ -55,43 +51,12 @@ export function AdmisionDetalleModal({
       initialFocusRef={closeButtonRef}
       size="3xl"
     >
-      <Modal.Header className="py-4.5">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
-            <span className="font-mono font-medium tracking-wide text-ink tabular-nums">
-              {participante.expediente}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span className="font-mono text-ink-secondary tabular-nums">
-              {participante.cedula}
-            </span>
-            <span aria-hidden="true">·</span>
-            <EstadoAdmisionBadge estado={admision.estado} />
-            <OrigenTituloBadge origen={participante.origenTitulo} />
-          </div>
-
-          <h2
-            id={titleId}
-            className="mt-1.5 font-serif text-xl font-semibold tracking-tight text-ink"
-          >
-            {getApellidosYNombres(participante)}
-          </h2>
-
-          <p className="mt-0.5 text-sm text-ink-secondary">
-            {participante.programa}{' '}
-            <span className="text-ink-muted">
-              · Cohorte {participante.cohorte} · Período{' '}
-              {participante.periodoIngreso}
-            </span>
-          </p>
-        </div>
-
-        <Modal.CloseButton
-          ref={closeButtonRef}
-          onClick={onClose}
-          ariaLabel="Cerrar ficha de admisión"
-        />
-      </Modal.Header>
+      <AdmisionDetalleHeader
+        titleId={titleId}
+        closeButtonRef={closeButtonRef}
+        onClose={onClose}
+        participante={participante}
+      />
 
       <Modal.Body className="space-y-5">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -119,15 +84,12 @@ export function AdmisionDetalleModal({
 
           <div className="rounded-[var(--radius-lg)] border border-edge bg-surface-subtle/50 p-3">
             <p className="text-xs font-medium text-ink-muted">
-              Evaluación Baremo
+              Evaluación Baremo (a entrevista)
             </p>
             <p className="mt-1 text-lg font-bold tracking-tight text-ink tabular-nums">
               {admision.puntajeBaremo !== null
                 ? `${admision.puntajeBaremo} pts`
                 : 'Pendiente'}
-            </p>
-            <p className="mt-1.5 text-[11px] text-ink-muted">
-              Credenciales académicas
             </p>
           </div>
 

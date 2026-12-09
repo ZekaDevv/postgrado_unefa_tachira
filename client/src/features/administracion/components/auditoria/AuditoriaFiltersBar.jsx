@@ -1,11 +1,11 @@
 import { RotateCcw } from 'lucide-react'
 import { Button } from '../../../../components/ui/Button'
 import { Card } from '../../../../components/ui/Card'
+import { Input } from '../../../../components/ui/Input'
 import { SearchInput } from '../../../../components/ui/SearchInput'
 import { Select } from '../../../../components/ui/Select'
 import {
   MODULOS_AUDITORIA,
-  RESULTADOS_AUDITORIA,
   TIPOS_ACCION_AUDITORIA,
 } from '../../constants/administracionConstants'
 
@@ -16,8 +16,8 @@ export function AuditoriaFiltersBar({
   onModuloChange,
   accionFilter,
   onAccionChange,
-  resultadoFilter,
-  onResultadoChange,
+  fechaFilter,
+  onFechaChange,
   filteredCount,
   totalCount,
   hasActiveFilters,
@@ -31,8 +31,8 @@ export function AuditoriaFiltersBar({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             onClear={() => onSearchChange('')}
-            placeholder="Buscar por usuario, entidad, referencia o detalle del cambio..."
-            aria-label="Buscar en el historial de auditoría"
+            placeholder="Buscar por usuario, módulo, entidad o detalle..."
+            aria-label="Buscar en el registro de auditoría"
           />
         </div>
 
@@ -65,19 +65,13 @@ export function AuditoriaFiltersBar({
             ))}
           </Select>
 
-          <Select
-            value={resultadoFilter}
-            onChange={(e) => onResultadoChange(e.target.value)}
-            aria-label="Filtrar por resultado"
-            className="w-full sm:w-36"
-          >
-            <option value="TODOS">Todos los resultados</option>
-            {RESULTADOS_AUDITORIA.map((res) => (
-              <option key={res} value={res}>
-                {res}
-              </option>
-            ))}
-          </Select>
+          <Input
+            type="date"
+            value={fechaFilter}
+            onChange={(e) => onFechaChange(e.target.value)}
+            aria-label="Filtrar por fecha"
+            className="w-full font-mono text-xs tabular-nums sm:w-40"
+          />
 
           {hasActiveFilters && (
             <Button

@@ -1,7 +1,11 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { CalendarDays, CalendarPlus, FileDown, List } from 'lucide-react'
 import { Button } from '../../../components/ui/Button'
 import { CollapsibleSummary } from '../../../components/ui/CollapsibleSummary'
+import {
+  ProgramScopeBar,
+  ProgramScopeGrid,
+} from '../../../components/ui/ProgramScopeSelector'
 import { cn } from '../../../utils/cn'
 import { ActividadDetalleModal } from '../components/calendario/ActividadDetalleModal'
 import { ActividadFormModal } from '../components/calendario/ActividadFormModal'
@@ -12,6 +16,11 @@ import { ExportarPlanificacionModal } from '../components/shared/ExportarPlanifi
 import { useCalendarioView } from '../hooks/useCalendarioView'
 import { useCalendarioMaestro } from '../hooks/usePlanificacion'
 import {
+  PLANIFICACION_SCOPE_OPTIONS,
+  buildPlanificacionScopeGroups,
+  usePlanificacionProgramaScope,
+} from '../hooks/usePlanificacionProgramaScope'
+import {
   CALENDARIO_EXPORT_COLUMNS,
   extractCalendarioExportValue,
 } from '../utils/planificacionExportConfigs'
@@ -19,13 +28,36 @@ import {
 export function CalendarioMaestroPage() {
   const { actividades, addActividad, updateActividad, cambiarEstadoActividad } =
     useCalendarioMaestro()
-  const view = useCalendarioView(actividades)
+  const {
+    programaSeleccionado,
+    programaLabel,
+    programaBadge,
+    seleccionarPrograma,
+    limpiarPrograma,
+  } = usePlanificacionProgramaScope()
+
+  const view = useCalendarioView(actividades, programaSeleccionado)
 
   const [isSummaryOpen, setIsSummaryOpen] = useState(true)
   const [viewingId, setViewingId] = useState(null)
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [editingId, setEditingId] = useState(null)
   const [isExportOpen, setIsExportOpen] = useState(false)
+
+  const scopeGroups = useMemo(
+    () => buildPlanificacionScopeGroups(view.countByPrograma, 'actividades'),
+    [view.countByPrograma],
+  )
+
+  if (!programaSeleccionado) {
+    return (
+      <ProgramScopeGrid
+        title="Calendario Maestro"
+        groups={scopeGroups}
+        onSelect={seleccionarPrograma}
+      />
+    )
+  }
 
   const viewingActividad = viewingId
     ? (actividades.find((item) => item.id === viewingId) ?? null)
@@ -56,13 +88,10 @@ export function CalendarioMaestroPage() {
 
   return (
     <div className="mx-auto w-full max-w-[1440px] space-y-4">
-      {/* Encabezado */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="font-serif text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-            Calendario Maestro
-          </h1>
-        </div>
+        <h1 className="font-serif text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+          Calendario Maestro
+        </h1>
 
         <div className="flex flex-wrap items-center gap-2">
           <div
@@ -117,14 +146,28 @@ export function CalendarioMaestroPage() {
         </div>
       </div>
 
-      {/* Resumen estadístico */}
+      <ProgramScopeBar
+        badgeLabel={programaBadge}
+        selectedValue={programaSeleccionado}
+        selectedLabel={programaLabel}
+        options={PLANIFICACION_SCOPE_OPTIONS}
+        onSelect={(prog) => {
+          seleccionarPrograma(prog)
+          view.resetFilters()
+        }}
+        onClear={() => {
+          limpiarPrograma()
+          view.resetFilters()
+        }}
+      />
+
       <CollapsibleSummary
         panelId="calendario-resumen-panel"
-        ariaLabel="Resumen del calendario maestro"
-        title="Resumen de planificación"
+        ariaLabel="Resumen del calendario maestro del programa"
+        title={`Resumen de planificación · ${programaLabel}`}
         isOpen={isSummaryOpen}
         onToggle={() => setIsSummaryOpen((prev) => !prev)}
-        collapsedText={`Total: ${view.summary.total} · Próximas 7 días: ${view.summary.proximas7Dias} · Vencidas: ${view.summary.vencidas} · Cumplidas: ${view.summary.cumplidas}`}
+        collapsedText={`Total: ${view.summary.total} · Próximos 7 días: ${view.summary.proximas7Dias} · Vencidas: ${view.summary.vencidas} · Cumplidas: ${view.summary.cumplidas}`}
       >
         <div className="px-4 py-3">
           <p className="text-xs font-medium text-ink-muted">
@@ -161,25 +204,21 @@ export function CalendarioMaestroPage() {
         </div>
       </CollapsibleSummary>
 
-      {/* Filtros */}
       <CalendarioFiltersBar
         searchQuery={view.searchQuery}
         onSearchChange={view.setSearchQuery}
         categoriaFilter={view.categoriaFilter}
         onCategoriaChange={view.setCategoriaFilter}
-        programaFilter={view.programaFilter}
-        onProgramaChange={view.setProgramaFilter}
         periodoFilter={view.periodoFilter}
         onPeriodoChange={view.setPeriodoFilter}
         estadoFilter={view.estadoFilter}
         onEstadoChange={view.setEstadoFilter}
         filteredCount={view.filteredActividades.length}
-        totalCount={actividades.length}
+        totalCount={view.programTotalCount}
         hasActiveFilters={view.hasActiveFilters}
         onReset={view.resetFilters}
       />
 
-      {/* Vista Agenda o Grilla Mensual */}
       {view.viewMode === 'agenda' ? (
         <CalendarioAgendaTable
           actividades={view.filteredActividades}
@@ -200,7 +239,6 @@ export function CalendarioMaestroPage() {
         />
       )}
 
-      {/* Modales */}
       {viewingActividad && (
         <ActividadDetalleModal
           key={viewingActividad.id}
@@ -216,8 +254,9 @@ export function CalendarioMaestroPage() {
 
       {isFormOpen && (
         <ActividadFormModal
-          key={editingId ?? 'nueva-actividad'}
+          key={editingId ?? `nueva-actividad-${programaSeleccionado}`}
           actividad={editingActividad}
+          defaultPrograma={programaSeleccionado}
           onClose={() => {
             setIsFormOpen(false)
             setEditingId(null)
@@ -230,14 +269,14 @@ export function CalendarioMaestroPage() {
         isOpen={isExportOpen}
         onClose={() => setIsExportOpen(false)}
         title="Exportar Calendario Maestro"
-        description={`Se exportarán ${view.filteredActividades.length} actividades según los filtros activos.`}
+        description={`Se exportarán ${view.filteredActividades.length} actividades de ${programaLabel}.`}
         columnsConfig={CALENDARIO_EXPORT_COLUMNS}
         registros={view.filteredActividades}
         extractValue={extractCalendarioExportValue}
         filePrefix="calendario-maestro"
         sheetName="Calendario Maestro"
-        printTitle="Calendario Maestro — UNEFA Táchira"
-        printSubtitle="Programación de Actividades Académicas y Administrativas"
+        printTitle={`Calendario Maestro — ${programaLabel}`}
+        printSubtitle="UNEFA Núcleo Táchira · Programación de Actividades"
       />
     </div>
   )

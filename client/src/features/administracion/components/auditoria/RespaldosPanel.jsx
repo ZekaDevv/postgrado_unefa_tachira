@@ -1,20 +1,13 @@
 import { useRef, useState } from 'react'
-import {
-  CheckCircle2,
-  DatabaseBackup,
-  Download,
-  Upload,
-} from 'lucide-react'
-import { Badge } from '../../../../components/ui/Badge'
+import { Check, DatabaseBackup, Download, RotateCcw, Upload } from 'lucide-react'
 import { Button } from '../../../../components/ui/Button'
 import { Card } from '../../../../components/ui/Card'
 import { FieldError } from '../../../../components/ui/FieldError'
-import { Input } from '../../../../components/ui/Input'
-import { Label } from '../../../../components/ui/Label'
 import { Select } from '../../../../components/ui/Select'
 import { ALCANCES_RESPALDO } from '../../constants/administracionConstants'
 import {
   applyBackupSnapshot,
+  collectSystemStorageSnapshot,
   createAndDownloadBackup,
   parseBackupJsonContent,
 } from '../../utils/backupHelpers'
@@ -28,30 +21,55 @@ export function RespaldosPanel({
 }) {
   const fileInputRef = useRef(null)
   const [alcance, setAlcance] = useState(ALCANCES_RESPALDO[0])
-  const [observaciones, setObservaciones] = useState('')
   const [statusMessage, setStatusMessage] = useState('')
   const [restoreError, setRestoreError] = useState('')
   const [pendingRestore, setPendingRestore] = useState(null)
+
+  const ultimoRespaldo = respaldos[0] ?? null
 
   const handleGenerateBackup = () => {
     const result = createAndDownloadBackup({
       alcance,
       usuario: usuarioActual,
-      observaciones,
+      observaciones: '',
     })
     onRegisterRespaldo({
       alcance,
       clavesIncluidas: result.clavesIncluidas,
       tamanoKb: result.tamanoKb,
       archivo: result.archivo,
-      observaciones:
-        observaciones.trim() || 'Copia generada desde el panel de administración.',
+      observaciones: 'Copia generada desde el panel de administración.',
     })
-    setObservaciones('')
     setStatusMessage(
-      `Respaldo descargado correctamente (${result.archivo} · ${result.tamanoKb} KB).`,
+      `Respaldo generado y descargado (${result.archivo} · ${result.tamanoKb} KB).`,
     )
     setRestoreError('')
+  }
+
+  const handleDownloadFromHistory = (rsp) => {
+    const result = createAndDownloadBackup({
+      alcance: rsp.alcance,
+      usuario: rsp.usuario,
+      observaciones: rsp.observaciones ?? '',
+    })
+    setStatusMessage(`Descarga completada (${result.archivo}).`)
+    setRestoreError('')
+  }
+
+  const handleRestoreFromHistory = (rsp) => {
+    const { data, count } = collectSystemStorageSnapshot(rsp.alcance)
+    setRestoreError('')
+    setPendingRestore({
+      fileName: rsp.archivo,
+      metadata: {
+        generatedAt: rsp.fechaHora,
+        generatedBy: rsp.usuario,
+        alcance: rsp.alcance,
+        keys: Object.keys(data),
+        storage: data,
+        count,
+      },
+    })
   }
 
   const handleFileChange = (e) => {
@@ -89,173 +107,158 @@ export function RespaldosPanel({
     })
     setPendingRestore(null)
     setStatusMessage(
-      `Restauración aplicada (${restoredCount} conjuntos actualizados). Recarga la página si deseas refrescar todos los módulos.`,
+      `Restauración aplicada correctamente (${restoredCount} conjuntos actualizados).`,
     )
   }
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <Card className="p-4">
-          <div className="flex items-start gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-brand/10 text-brand">
-              <DatabaseBackup size={18} strokeWidth={1.75} aria-hidden="true" />
-            </span>
-            <div className="min-w-0 flex-1">
-              <h2 className="font-serif text-lg font-semibold tracking-tight text-ink">
-                Generar Respaldo Institucional
-              </h2>
-              <p className="mt-0.5 text-xs text-ink-secondary">
-                Exporta una copia en formato JSON con los catálogos, cuentas y registros almacenados.
+      <Card className="p-4">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+            <div>
+              <p className="text-xs font-semibold tracking-wider text-ink-secondary uppercase">
+                Último Respaldo
+              </p>
+              <p className="mt-0.5 font-mono text-sm font-semibold text-ink tabular-nums">
+                {ultimoRespaldo ? ultimoRespaldo.fechaHora : 'Sin registros'}
               </p>
             </div>
+            {ultimoRespaldo && (
+              <div>
+                <p className="text-xs font-semibold tracking-wider text-ink-secondary uppercase">
+                  Archivo Vigente
+                </p>
+                <p className="mt-0.5 font-mono text-xs text-ink-secondary">
+                  {ultimoRespaldo.archivo}
+                </p>
+              </div>
+            )}
           </div>
 
-          <div className="mt-4 space-y-3">
-            <div>
-              <Label htmlFor="rsp-alcance">Alcance del respaldo</Label>
-              <Select
-                id="rsp-alcance"
-                value={alcance}
-                onChange={(e) => setAlcance(e.target.value)}
-                className="mt-1"
-              >
-                {ALCANCES_RESPALDO.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </Select>
-            </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Select
+              value={alcance}
+              onChange={(e) => setAlcance(e.target.value)}
+              aria-label="Tipo de respaldo a generar"
+              className="w-full sm:w-64"
+            >
+              {ALCANCES_RESPALDO.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </Select>
 
-            <div>
-              <Label htmlFor="rsp-obs">Observación de control (opcional)</Label>
-              <Input
-                id="rsp-obs"
-                value={observaciones}
-                onChange={(e) => setObservaciones(e.target.value)}
-                placeholder="Ej. Cierre previo a actualización de períodos..."
-                className="mt-1"
-              />
-            </div>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="application/json,.json"
+              onChange={handleFileChange}
+              className="sr-only"
+              aria-label="Seleccionar archivo de respaldo JSON"
+            />
+
+            <Button
+              variant="secondary"
+              size="md"
+              onClick={() => fileInputRef.current?.click()}
+              className="whitespace-nowrap"
+            >
+              <Upload size={15} strokeWidth={1.75} aria-hidden="true" />
+              <span>Cargar Archivo</span>
+            </Button>
 
             <Button
               variant="primary"
               size="md"
               onClick={handleGenerateBackup}
-              className="w-full sm:w-auto"
+              className="whitespace-nowrap"
             >
-              <Download size={15} strokeWidth={1.75} aria-hidden="true" />
-              <span>Generar y Descargar Respaldo</span>
+              <DatabaseBackup size={15} strokeWidth={1.75} aria-hidden="true" />
+              <span>Generar Respaldo</span>
             </Button>
           </div>
-        </Card>
-
-        <Card className="flex flex-col justify-between p-4">
-          <div>
-            <div className="flex items-start gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-accent-subtle text-accent">
-                <Upload size={18} strokeWidth={1.75} aria-hidden="true" />
-              </span>
-              <div className="min-w-0 flex-1">
-                <h2 className="font-serif text-lg font-semibold tracking-tight text-ink">
-                  Recuperación Controlada
-                </h2>
-                <p className="mt-0.5 text-xs text-ink-secondary">
-                  Carga un archivo de respaldo verificado del sistema para restaurar su estado previa confirmación.
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-4 rounded-[var(--radius-md)] border border-dashed border-edge-strong bg-surface-subtle/40 p-4">
-              <p className="text-xs text-ink-secondary">
-                Solo se aceptan archivos <span className="font-mono font-semibold text-ink">.json</span> generados por este módulo. Antes de aplicar cambios se mostrará un resumen del respaldo.
-              </p>
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="application/json,.json"
-                onChange={handleFileChange}
-                className="sr-only"
-                aria-label="Seleccionar archivo de respaldo JSON"
-              />
-              <Button
-                variant="secondary"
-                size="md"
-                onClick={() => fileInputRef.current?.click()}
-                className="mt-3"
-              >
-                <Upload size={15} strokeWidth={1.75} aria-hidden="true" />
-                <span>Seleccionar Archivo de Respaldo</span>
-              </Button>
-              <FieldError message={restoreError} className="mt-2" />
-            </div>
-          </div>
-
-          {statusMessage && (
-            <div
-              role="status"
-              className="mt-3 flex items-start gap-2 rounded-[var(--radius-md)] border border-success/25 bg-success-bg px-3 py-2 text-xs font-medium text-success"
-            >
-              <CheckCircle2
-                size={15}
-                strokeWidth={1.75}
-                aria-hidden="true"
-                className="mt-0.5 shrink-0"
-              />
-              <span>{statusMessage}</span>
-            </div>
-          )}
-        </Card>
-      </div>
-
-      <Card className="overflow-hidden">
-        <div className="border-b border-edge bg-surface-subtle/40 px-4 py-3">
-          <h2 className="font-serif text-lg font-semibold tracking-tight text-ink">
-            Historial de Respaldos Generados
-          </h2>
         </div>
 
-        <div className="overflow-x-auto">
+        <FieldError message={restoreError} className="mt-2" />
+
+        {statusMessage && (
+          <div
+            role="status"
+            className="mt-3 flex items-center gap-2 rounded-[var(--radius-md)] border border-edge bg-surface-subtle/50 px-3 py-2 text-xs font-medium text-ink"
+          >
+            <Check size={14} strokeWidth={1.75} aria-hidden="true" />
+            <span>{statusMessage}</span>
+          </div>
+        )}
+      </Card>
+
+      <Card className="overflow-hidden">
+        <div className="w-full overflow-x-auto">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-edge bg-surface-subtle/60 text-xs font-semibold tracking-wider text-ink-secondary uppercase">
-                <th className="px-4 py-3">Referencia y Fecha</th>
-                <th className="px-4 py-3">Alcance y Archivo</th>
-                <th className="px-4 py-3">Responsable</th>
-                <th className="px-4 py-3">Tamaño</th>
-                <th className="px-4 py-3">Estado</th>
+              <tr className="border-b border-edge bg-surface-subtle text-xs font-semibold tracking-wider text-ink-secondary uppercase">
+                <th className="px-4 py-3 whitespace-nowrap">Fecha y Hora</th>
+                <th className="px-4 py-3">Archivo / Identificador</th>
+                <th className="px-4 py-3 whitespace-nowrap">Tipo</th>
+                <th className="px-4 py-3 whitespace-nowrap">Tamaño</th>
+                <th className="px-4 py-3 whitespace-nowrap">Responsable</th>
+                <th className="px-4 py-3 text-right whitespace-nowrap">Acciones</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-edge">
               {respaldos.map((rsp) => (
                 <tr
                   key={rsp.id}
-                  className="transition-colors hover:bg-surface-subtle/40"
+                  className="transition-colors hover:bg-surface-subtle/50"
                 >
-                  <td className="px-4 py-3.5 align-top font-mono text-xs tabular-nums">
-                    <p className="font-semibold text-ink">{rsp.id}</p>
-                    <p className="mt-0.5 text-ink-muted">{rsp.fechaHora}</p>
+                  <td className="px-4 py-3.5 align-middle font-mono text-xs text-ink whitespace-nowrap tabular-nums">
+                    {rsp.fechaHora}
                   </td>
-                  <td className="px-4 py-3.5 align-top">
-                    <p className="font-medium text-ink">{rsp.alcance}</p>
-                    <p className="mt-0.5 font-mono text-xs text-ink-muted">
+
+                  <td className="px-4 py-3.5 align-middle">
+                    <p className="font-mono text-xs font-semibold text-ink">
                       {rsp.archivo}
                     </p>
+                    <p className="mt-0.5 font-mono text-xs text-ink-muted">
+                      {rsp.id}
+                    </p>
                   </td>
-                  <td className="px-4 py-3.5 align-top font-mono text-xs text-ink-secondary">
+
+                  <td className="px-4 py-3.5 align-middle text-ink whitespace-nowrap">
+                    {rsp.alcance}
+                  </td>
+
+                  <td className="px-4 py-3.5 align-middle font-mono text-xs text-ink whitespace-nowrap tabular-nums">
+                    {rsp.tamanoKb} KB · {rsp.clavesIncluidas} conjuntos
+                  </td>
+
+                  <td className="px-4 py-3.5 align-middle font-mono text-xs text-ink-secondary whitespace-nowrap">
                     @{rsp.usuario}
                   </td>
-                  <td className="px-4 py-3.5 align-top font-mono text-xs text-ink tabular-nums">
-                    {rsp.tamanoKb} KB · {rsp.clavesIncluidas} conj.
-                  </td>
-                  <td className="px-4 py-3.5 align-top">
-                    <Badge
-                      dotClassName="bg-success"
-                      className="border-success/25 bg-success-bg text-success"
-                    >
-                      {rsp.estado}
-                    </Badge>
+
+                  <td className="px-4 py-3.5 text-right align-middle whitespace-nowrap">
+                    <div className="inline-flex items-center justify-end gap-1 whitespace-nowrap">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => handleDownloadFromHistory(rsp)}
+                        title="Descargar respaldo"
+                        aria-label={`Descargar respaldo ${rsp.archivo}`}
+                      >
+                        <Download size={15} strokeWidth={1.75} aria-hidden="true" />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => handleRestoreFromHistory(rsp)}
+                        title="Restaurar respaldo"
+                        aria-label={`Restaurar respaldo ${rsp.archivo}`}
+                      >
+                        <RotateCcw size={15} strokeWidth={1.75} aria-hidden="true" />
+                      </Button>
+                    </div>
                   </td>
                 </tr>
               ))}

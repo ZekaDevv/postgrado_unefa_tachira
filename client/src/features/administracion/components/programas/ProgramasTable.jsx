@@ -1,7 +1,6 @@
-import { Pencil, Power, RotateCcw } from 'lucide-react'
+import { Eye, Pencil, Power, RotateCcw } from 'lucide-react'
 import { Button } from '../../../../components/ui/Button'
 import { Card } from '../../../../components/ui/Card'
-import { formatShortDate } from '../../utils/administracionNormalizer'
 import {
   EstadoActivoBadge,
   NivelProgramaBadge,
@@ -11,6 +10,7 @@ export function ProgramasTable({
   items,
   hasActiveFilters,
   onResetFilters,
+  onView,
   onEdit,
   onToggleEstado,
 }) {
@@ -37,71 +37,62 @@ export function ProgramasTable({
 
   return (
     <Card className="overflow-hidden">
-      <div className="overflow-x-auto">
+      <div className="w-full overflow-x-auto">
         <table className="w-full border-collapse text-left text-sm">
           <thead>
-            <tr className="border-b border-edge bg-surface-subtle/60 text-xs font-semibold tracking-wider text-ink-secondary uppercase">
-              <th className="px-4 py-3">Programa</th>
-              <th className="px-4 py-3">Nivel</th>
-              <th className="px-4 py-3">Coordinador y Vigencia</th>
-              <th className="px-4 py-3">Plan y Requisitos</th>
-              <th className="px-4 py-3">Estado</th>
-              <th className="px-4 py-3 text-right">Acciones</th>
+            <tr className="border-b border-edge bg-surface-subtle text-xs font-semibold tracking-wider text-ink-secondary uppercase">
+              <th className="px-4 py-3 whitespace-nowrap">Código</th>
+              <th className="px-4 py-3">Nombre del Programa</th>
+              <th className="px-4 py-3 whitespace-nowrap">Nivel</th>
+              <th className="px-4 py-3 whitespace-nowrap">
+                Duración y Créditos
+              </th>
+              <th className="px-4 py-3 whitespace-nowrap">Estado</th>
+              <th className="px-4 py-3 text-right whitespace-nowrap">Acciones</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-edge">
             {items.map((programa) => (
               <tr
                 key={programa.id}
-                className="transition-colors hover:bg-surface-subtle/40"
+                className="transition-colors hover:bg-surface-subtle/50"
               >
-                <td className="px-4 py-3.5 align-top">
-                  <div className="flex items-start gap-2.5">
-                    <span className="mt-0.5 inline-flex shrink-0 rounded-[var(--radius-sm)] border border-edge-strong bg-surface-subtle px-2 py-0.5 font-mono text-xs font-semibold text-ink">
-                      {programa.codigo}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="font-medium text-ink">{programa.nombre}</p>
-                      {programa.observaciones && (
-                        <p className="mt-0.5 line-clamp-1 text-xs text-ink-muted">
-                          {programa.observaciones}
-                        </p>
-                      )}
-                    </div>
-                  </div>
+                <td className="px-4 py-3.5 align-middle whitespace-nowrap">
+                  <span className="font-mono text-xs font-semibold text-ink">
+                    {programa.codigo}
+                  </span>
                 </td>
 
-                <td className="px-4 py-3.5 align-top">
+                <td className="px-4 py-3.5 align-middle">
+                  <p className="font-medium text-ink">{programa.nombre}</p>
+                </td>
+
+                <td className="px-4 py-3.5 align-middle whitespace-nowrap">
                   <NivelProgramaBadge nivel={programa.nivel} />
                 </td>
 
-                <td className="px-4 py-3.5 align-top">
-                  <p className="font-medium text-ink">
-                    {programa.coordinador || 'Por designar'}
-                  </p>
-                  <p className="mt-0.5 text-xs text-ink-muted tabular-nums">
-                    {programa.vigenciaInicio || programa.vigenciaFin
-                      ? `${formatShortDate(programa.vigenciaInicio)} — ${formatShortDate(programa.vigenciaFin)}`
-                      : 'Vigencia sin definir'}
-                  </p>
+                <td className="px-4 py-3.5 align-middle whitespace-nowrap tabular-nums">
+                  <span className="text-ink">
+                    {programa.permanenciaMaxAnios} años · {programa.ucMinimas}{' '}
+                    créditos
+                  </span>
                 </td>
 
-                <td className="px-4 py-3.5 align-top">
-                  <p className="font-medium text-ink">
-                    {programa.versionPlan || '—'}
-                  </p>
-                  <p className="mt-0.5 text-xs text-ink-muted tabular-nums">
-                    {programa.ucMinimas} UC mínimas · Máx.{' '}
-                    {programa.permanenciaMaxAnios} años
-                  </p>
-                </td>
-
-                <td className="px-4 py-3.5 align-top">
+                <td className="px-4 py-3.5 align-middle whitespace-nowrap">
                   <EstadoActivoBadge activo={programa.estado === 'Activo'} />
                 </td>
 
-                <td className="px-4 py-3.5 text-right align-top">
-                  <div className="inline-flex items-center justify-end gap-1">
+                <td className="px-4 py-3.5 text-right align-middle whitespace-nowrap">
+                  <div className="inline-flex items-center justify-end gap-1 whitespace-nowrap">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => onView(programa.id)}
+                      title="Ver detalles del programa"
+                      aria-label={`Ver detalles de ${programa.nombre}`}
+                    >
+                      <Eye size={15} strokeWidth={1.75} aria-hidden="true" />
+                    </Button>
                     <Button
                       variant="ghost"
                       size="icon"

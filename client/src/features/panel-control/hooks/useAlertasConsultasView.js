@@ -1,93 +1,101 @@
 import { useCallback, useMemo, useState } from 'react'
 import {
-  computeConteosAlertas,
-  generarAlertasNormativas,
-} from '../utils/alertasEngine'
-import {
-  buildPerfilesParticipantes360,
-  computeConteosConsulta360,
-  filtrarPerfiles360,
-} from '../utils/consulta360Builders'
+  buildProgramasSelectorCards,
+  buscarEnPrograma,
+  computeAlertasPorPrograma,
+} from '../utils/panelControlSelectors'
 import { usePanelControlData } from './usePanelControlData'
+import { useProgramaSeleccionado } from './useProgramaSeleccionado'
 
 export function useAlertasConsultasView() {
-  const {
-    participantes,
-    personalAcademico,
-    investigaciones,
-    atendidasMap,
-    toggleAlertaAtendida,
-  } = usePanelControlData()
+  const { participantes, personalAcademico, investigaciones } =
+    usePanelControlData()
+  const { programaSeleccionado, seleccionarPrograma, limpiarPrograma } =
+    useProgramaSeleccionado()
 
-  const [severidadFilter, setSeveridadFilter] = useState('todas')
+  const [activeTab, setActiveTab] = useState('plazos')
   const [searchQuery, setSearchQuery] = useState('')
-  const [quickFilter, setQuickFilter] = useState('todos')
-  const [mostrarTodosPerfiles, setMostrarTodosPerfiles] = useState(false)
+  const [selectedId, setSelectedId] = useState(null)
 
-  const alertas = useMemo(
+  const selectorCards = useMemo(
+    () => buildProgramasSelectorCards({ participantes }),
+    [participantes],
+  )
+
+  const alertasPorTab = useMemo(
     () =>
-      generarAlertasNormativas({
-        participantes,
-        personalAcademico,
-        investigaciones,
-        atendidasMap,
-      }),
-    [participantes, personalAcademico, investigaciones, atendidasMap],
+      computeAlertasPorPrograma(
+        { participantes, personalAcademico, investigaciones },
+        programaSeleccionado,
+      ),
+    [participantes, personalAcademico, investigaciones, programaSeleccionado],
   )
 
-  const conteosAlertas = useMemo(() => computeConteosAlertas(alertas), [alertas])
+  const conteosTab = useMemo(
+    () => ({
+      plazos: alertasPorTab.plazos.length,
+      permanencia: alertasPorTab.permanencia.length,
+      tutoria: alertasPorTab.tutoria.length,
+    }),
+    [alertasPorTab],
+  )
 
-  const alertasFiltradas = useMemo(() => {
-    if (severidadFilter === 'todas') return alertas
-    return alertas.filter((item) => item.severidad === severidadFilter)
-  }, [alertas, severidadFilter])
+  const alertasVisibles = alertasPorTab[activeTab] ?? []
 
-  const perfiles360 = useMemo(
+  const resultadosBusqueda = useMemo(
     () =>
-      buildPerfilesParticipantes360({
-        participantes,
-        personalAcademico,
-        investigaciones,
-        alertas,
-      }),
-    [participantes, personalAcademico, investigaciones, alertas],
+      buscarEnPrograma(
+        searchQuery,
+        { participantes, personalAcademico, investigaciones },
+        programaSeleccionado,
+      ),
+    [
+      searchQuery,
+      participantes,
+      personalAcademico,
+      investigaciones,
+      programaSeleccionado,
+    ],
   )
 
-  const conteosConsulta360 = useMemo(
-    () => computeConteosConsulta360(perfiles360),
-    [perfiles360],
+  const fichaSeleccionada = useMemo(() => {
+    if (resultadosBusqueda.length === 0) return null
+    if (selectedId) {
+      const match = resultadosBusqueda.find((item) => item.id === selectedId)
+      if (match) return match
+    }
+    return resultadosBusqueda[0]
+  }, [resultadosBusqueda, selectedId])
+
+  const handleSelectPrograma = useCallback(
+    (nombre) => {
+      setSearchQuery('')
+      setSelectedId(null)
+      setActiveTab('plazos')
+      seleccionarPrograma(nombre)
+    },
+    [seleccionarPrograma],
   )
 
-  const perfilesFiltrados = useMemo(
-    () => filtrarPerfiles360(perfiles360, { searchQuery, quickFilter }),
-    [perfiles360, searchQuery, quickFilter],
-  )
-
-  const clearSearch = useCallback(() => {
+  const handleClearSearch = useCallback(() => {
     setSearchQuery('')
-  }, [])
-
-  const consultarPorCedula = useCallback((cedula) => {
-    if (!cedula || cedula === '—') return
-    setQuickFilter('todos')
-    setSearchQuery(cedula)
+    setSelectedId(null)
   }, [])
 
   return {
-    severidadFilter,
-    setSeveridadFilter,
-    conteosAlertas,
-    alertasFiltradas,
-    toggleAlertaAtendida,
+    programaSeleccionado,
+    seleccionarPrograma: handleSelectPrograma,
+    limpiarPrograma,
+    selectorCards,
+    activeTab,
+    setActiveTab,
+    conteosTab,
+    alertasVisibles,
     searchQuery,
     setSearchQuery,
-    clearSearch,
-    quickFilter,
-    setQuickFilter,
-    conteosConsulta360,
-    perfilesFiltrados,
-    mostrarTodosPerfiles,
-    setMostrarTodosPerfiles,
-    consultarPorCedula,
+    handleClearSearch,
+    resultadosBusqueda,
+    fichaSeleccionada,
+    setSelectedId,
   }
 }

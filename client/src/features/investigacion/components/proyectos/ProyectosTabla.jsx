@@ -1,4 +1,6 @@
 import { Button } from '../../../../components/ui/Button'
+import { PersonAvatar } from '../../../../components/ui/PersonAvatar'
+import { cn } from '../../../../utils/cn'
 import {
   getApellidosYNombres,
   getNombreCompleto,
@@ -17,35 +19,20 @@ function formatTutor(tutor) {
   return tutor.gradoAcademico ? `${tutor.gradoAcademico} · ${nombre}` : nombre
 }
 
-function formatConsignacion(proyecto) {
-  const paginas = Number(proyecto?.paginas ?? 0)
-  const ejemplares = Number(proyecto?.ejemplaresConsignados ?? 0)
-  if (ejemplares <= 0 && !proyecto?.fechaConsignacionProyecto) {
-    return 'Sin consignar'
-  }
-  const pagText = paginas === 1 ? '1 página' : `${paginas} páginas`
-  const ejemText =
-    ejemplares === 1
-      ? '1 ejemplar anillado'
-      : `${ejemplares} ejemplares anillados`
-  return `${pagText} · ${ejemText}`
-}
-
-function FichaDato({ label, children, mono = false }) {
+function FichaCampo({ label, children, mono = false }) {
   return (
     <div>
-      <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
+      <p className="text-xs font-semibold tracking-wider text-ink-muted uppercase">
         {label}
       </p>
-      <div
-        className={
-          mono
-            ? 'mt-0.5 font-mono text-xs text-ink tabular-nums'
-            : 'mt-0.5 text-sm text-ink'
-        }
+      <p
+        className={cn(
+          'mt-0.5 text-sm text-ink',
+          mono && 'font-mono tabular-nums',
+        )}
       >
         {children}
-      </div>
+      </p>
     </div>
   )
 }
@@ -62,11 +49,11 @@ export function ProyectosTabla({
 }) {
   return (
     <section
-      aria-label="Fichas administrativas de proyectos de investigación"
+      aria-label="Listado de proyectos de investigación"
       className="space-y-3"
     >
       {items.length === 0 ? (
-        <div className="flex flex-col items-center justify-center border border-edge bg-surface px-6 py-12 text-center">
+        <div className="flex flex-col items-center justify-center rounded-[var(--radius-lg)] border border-edge bg-surface px-6 py-12 text-center">
           <p className="text-sm font-medium text-ink">
             No se encontraron proyectos con los filtros aplicados.
           </p>
@@ -88,121 +75,111 @@ export function ProyectosTabla({
           const puedeConsignar =
             item.estado === 'Tema Aprobado' ||
             item.estado === 'Proyecto en Desarrollo'
+          const esConsignado = item.estado === 'Proyecto Consignado'
 
           return (
             <article
               key={item.id}
-              className="border border-edge bg-surface p-4 transition-colors duration-150 hover:border-edge-strong sm:p-5"
+              className="rounded-[var(--radius-lg)] border border-edge bg-surface p-4 transition-colors duration-150 hover:border-edge-strong"
             >
-              <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-                <div className="space-y-3 lg:col-span-3">
-                  <FichaDato label="Cédula" mono>
-                    {item.participante?.cedula || '—'}
-                  </FichaDato>
-                  <FichaDato label="Participante">
-                    <span className="font-semibold text-ink">
-                      {participanteNombre}
-                    </span>
-                  </FichaDato>
-                  <FichaDato label="Programa Académico">
-                    <span className="text-xs text-ink-secondary">
-                      {item.programa}
-                    </span>
-                  </FichaDato>
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:items-stretch">
+                <div className="flex flex-col justify-between gap-3 rounded-[var(--radius-md)] bg-surface-subtle/45 p-3.5">
+                  <div className="flex items-start gap-3">
+                    <PersonAvatar
+                      src={item.participante?.fotoUrl}
+                      name={`${item.participante?.nombres ?? ''} ${item.participante?.apellidos ?? ''}`.trim()}
+                      variant="carnet"
+                      size="sm"
+                    />
+                    <div className="min-w-0 space-y-2">
+                      <FichaCampo label="Participante">
+                        <span className="font-semibold">
+                          {participanteNombre}
+                        </span>
+                      </FichaCampo>
+                      <FichaCampo label="Cédula" mono>
+                        {item.participante?.cedula || '—'}
+                      </FichaCampo>
+                    </div>
+                  </div>
+                  <FichaCampo label="Programa académico">
+                    {item.programa}
+                  </FichaCampo>
                 </div>
 
-                <div className="space-y-3 lg:col-span-4 lg:border-l lg:border-edge lg:pl-5">
-                  <FichaDato label="Título del Proyecto">
-                    <span className="leading-snug font-medium text-ink">
+                <div className="flex flex-col justify-between gap-3 rounded-[var(--radius-md)] bg-surface-subtle/45 p-3.5">
+                  <FichaCampo label="Título del proyecto">
+                    <span className="leading-snug font-medium">
                       {item.titulo}
                     </span>
-                  </FichaDato>
-                  <FichaDato label="Línea de Investigación">
-                    <span className="text-xs text-ink-secondary">
-                      {item.lineaInvestigacion}
-                    </span>
-                  </FichaDato>
-                  <FichaDato label="Modalidad">
-                    <span className="text-xs text-ink-secondary">
-                      {item.modalidadMetodologica || 'Investigación de Campo'}
-                    </span>
-                  </FichaDato>
+                  </FichaCampo>
+                  <FichaCampo label="Línea de investigación">
+                    {item.lineaInvestigacion}
+                  </FichaCampo>
                 </div>
 
-                <div className="space-y-3 lg:col-span-3 lg:border-l lg:border-edge lg:pl-5">
-                  <FichaDato label="Tutor Asignado">
-                    <span className="text-xs text-ink">
-                      {formatTutor(item.tutor)}
-                    </span>
-                  </FichaDato>
-                  <FichaDato label="Etapa Actual">
-                    <span className="text-xs font-semibold text-ink">
+                <div className="flex flex-col justify-between gap-3 rounded-[var(--radius-md)] bg-surface-subtle/45 p-3.5">
+                  <FichaCampo label="Tutor asignado">
+                    {formatTutor(item.tutor)}
+                  </FichaCampo>
+                  <FichaCampo label="Etapa actual">
+                    <span
+                      className={cn(
+                        'font-semibold',
+                        esConsignado ? 'text-accent' : 'text-ink',
+                      )}
+                    >
                       {ETAPA_FORMAL_MAP[item.estado] ?? item.estado}
                     </span>
-                  </FichaDato>
-                  <FichaDato label="Consignación">
-                    <span className="text-xs text-ink-secondary tabular-nums">
-                      {formatConsignacion(item.proyecto)}
-                    </span>
-                  </FichaDato>
+                  </FichaCampo>
                 </div>
+              </div>
 
-                <div className="flex flex-col justify-between gap-2 border-t border-edge pt-3 lg:col-span-2 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-5">
-                  <div className="flex flex-col gap-1.5">
-                    <p className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
-                      Acciones
-                    </p>
-                    <Button
-                      type="button"
-                      variant="secondary"
-                      size="sm"
-                      onClick={() => onView(item.id)}
-                      className="w-full justify-start"
-                    >
-                      Ver ficha
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="secondary"
-                      size="sm"
-                      onClick={() => onEdit(item)}
-                      className="w-full justify-start"
-                    >
-                      Editar
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="secondary"
-                      size="sm"
-                      onClick={() => onCambiarTutor(item)}
-                      className="w-full justify-start"
-                    >
-                      Cambiar tutor
-                    </Button>
-                    {puedeAprobarTema && (
-                      <Button
-                        type="button"
-                        variant="primary"
-                        size="sm"
-                        onClick={() => onAprobarTema(item)}
-                        className="w-full justify-start"
-                      >
-                        Aprobar tema
-                      </Button>
-                    )}
-                    {puedeConsignar && (
-                      <Button
-                        type="button"
-                        variant="primary"
-                        size="sm"
-                        onClick={() => onConsignarProyecto(item)}
-                        className="w-full justify-start"
-                      >
-                        Consignar proyecto
-                      </Button>
-                    )}
-                  </div>
-                </div>
+              <div className="mt-3 flex flex-wrap items-center justify-end gap-2 border-t border-edge pt-3">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => onView(item.id)}
+                >
+                  Ver ficha
+                </Button>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => onEdit(item)}
+                >
+                  Editar
+                </Button>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => onCambiarTutor(item)}
+                >
+                  Cambiar tutor
+                </Button>
+                {puedeAprobarTema && (
+                  <Button
+                    type="button"
+                    variant="primary"
+                    size="sm"
+                    onClick={() => onAprobarTema(item)}
+                  >
+                    Aprobar tema
+                  </Button>
+                )}
+                {puedeConsignar && (
+                  <Button
+                    type="button"
+                    variant="primary"
+                    size="sm"
+                    onClick={() => onConsignarProyecto(item)}
+                  >
+                    Consignar proyecto
+                  </Button>
+                )}
               </div>
             </article>
           )

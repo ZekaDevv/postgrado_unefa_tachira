@@ -3,21 +3,20 @@ import { SearchInput } from '../../../../components/ui/SearchInput'
 import { Select } from '../../../../components/ui/Select'
 import {
   ESTADOS_ADMISION,
-  NOMBRES_PROGRAMAS,
   ORIGENES_TITULO,
 } from '../../constants/participantesConstants'
 
 export function AdmisionFiltersBar({
   searchQuery,
   onSearchChange,
-  programaFilter,
-  onProgramaChange,
   estadoFilter,
   onEstadoChange,
   origenFilter,
   onOrigenChange,
   filteredCount,
   totalCount,
+  selectedCount = 0,
+  onClearSelection,
   hasActiveFilters,
   onResetFilters,
 }) {
@@ -27,7 +26,7 @@ export function AdmisionFiltersBar({
       className="rounded-[var(--radius-lg)] border border-edge bg-surface p-3.5 shadow-xs"
     >
       <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
-        <div className="md:col-span-4">
+        <div className="md:col-span-6">
           <label
             htmlFor="adm-search"
             className="mb-1 block text-xs font-semibold tracking-wider text-ink-secondary uppercase"
@@ -43,28 +42,7 @@ export function AdmisionFiltersBar({
           />
         </div>
 
-        <div className="md:col-span-4">
-          <label
-            htmlFor="adm-filter-programa"
-            className="mb-1 block text-xs font-semibold tracking-wider text-ink-secondary uppercase"
-          >
-            Programa de Postgrado
-          </label>
-          <Select
-            id="adm-filter-programa"
-            value={programaFilter}
-            onChange={(e) => onProgramaChange(e.target.value)}
-          >
-            <option value="">Todos los programas</option>
-            {NOMBRES_PROGRAMAS.map((programa) => (
-              <option key={programa} value={programa}>
-                {programa}
-              </option>
-            ))}
-          </Select>
-        </div>
-
-        <div className="md:col-span-2">
+        <div className="md:col-span-3">
           <label
             htmlFor="adm-filter-estado"
             className="mb-1 block text-xs font-semibold tracking-wider text-ink-secondary uppercase"
@@ -85,7 +63,7 @@ export function AdmisionFiltersBar({
           </Select>
         </div>
 
-        <div className="md:col-span-2">
+        <div className="md:col-span-3">
           <label
             htmlFor="adm-filter-origen"
             className="mb-1 block text-xs font-semibold tracking-wider text-ink-secondary uppercase"
@@ -103,8 +81,8 @@ export function AdmisionFiltersBar({
                 {origen === 'UNEFA'
                   ? 'Egresado UNEFA'
                   : origen === 'Extranjero'
-                    ? 'Univ. Extranjera'
-                    : 'Univ. Nacional'}
+                    ? 'Universidad Extranjera'
+                    : 'Universidad Nacional'}
               </option>
             ))}
           </Select>
@@ -112,10 +90,33 @@ export function AdmisionFiltersBar({
       </div>
 
       <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-edge/70 pt-2 text-xs text-ink-muted">
-        <span className="tabular-nums">
-          Mostrando <strong className="text-ink">{filteredCount}</strong> de{' '}
-          <strong className="text-ink">{totalCount}</strong> registros
-        </span>
+        <div className="flex flex-wrap items-center gap-3 tabular-nums">
+          <span>
+            Mostrando <strong className="text-ink">{filteredCount}</strong> de{' '}
+            <strong className="text-ink">{totalCount}</strong> registros del
+            programa
+          </span>
+          {selectedCount > 0 && (
+            <>
+              <span aria-hidden="true" className="text-edge-strong">
+                |
+              </span>
+              <span className="font-medium text-accent">
+                {selectedCount}{' '}
+                {selectedCount === 1 ? 'seleccionado' : 'seleccionados'}
+              </span>
+              {onClearSelection && (
+                <button
+                  type="button"
+                  onClick={onClearSelection}
+                  className="text-xs text-ink-muted underline hover:text-ink"
+                >
+                  Deseleccionar todos
+                </button>
+              )}
+            </>
+          )}
+        </div>
 
         {hasActiveFilters && (
           <button

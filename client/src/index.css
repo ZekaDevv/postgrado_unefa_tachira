@@ -35,6 +35,11 @@
   --royal-800: #1e40af;
   --royal-900: #1e3a8a;
 
+  /* --- Layer 1: National Tricolor Accent (Ultra-thin institutional trim) --- */
+  --tricolor-yellow: #eab308;
+  --tricolor-blue: #1d4ed8;
+  --tricolor-red: #dc2626;
+
   /* --- Layer 2: Semantic Surface & Text Tokens (Light Default) --- */
   --bg-canvas: #f8fafc;
   --bg-surface: #ffffff;
@@ -47,11 +52,11 @@
   --bg-sidebar-active-subtle: rgb(147 197 253 / 0.15);
 
   --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
+  --text-secondary: #0f172a;
+  --text-muted: #0f172a;
   --text-inverse: #ffffff;
-  --text-sidebar: #e2e8f0;
-  --text-sidebar-muted: #94a3b8;
+  --text-sidebar: #ffffff;
+  --text-sidebar-muted: #ffffff;
   --text-sidebar-active: #ffffff;
   --color-sidebar-accent: #60a5fa;
   --color-sidebar-sun: #fcd34d;
@@ -125,11 +130,11 @@
   --bg-sidebar-active-subtle: rgb(255 255 255 / 0.08);
 
   --text-primary: #f4f4f5;
-  --text-secondary: #a1a1aa;
-  --text-muted: #8e8e98;
+  --text-secondary: #f4f4f5;
+  --text-muted: #f4f4f5;
   --text-inverse: #09090b;
-  --text-sidebar: #e4e4e7;
-  --text-sidebar-muted: #8e8e98;
+  --text-sidebar: #f4f4f5;
+  --text-sidebar-muted: #f4f4f5;
   --text-sidebar-active: #ffffff;
   --color-sidebar-accent: #60a5fa;
   --color-sidebar-sun: #fcd34d;
@@ -186,8 +191,8 @@
   --bg-sidebar-active: #2264b6;
 
   --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #949393;
+  --text-secondary: #0f172a;
+  --text-muted: #0f172a;
   --text-inverse: #ffffff;
 
   --color-brand: #0c76e3;
@@ -300,6 +305,11 @@
   --color-navy-800: var(--navy-800);
   --color-navy-900: var(--navy-900);
   --color-navy-950: var(--navy-950);
+
+  /* National Tricolor Accent */
+  --color-tricolor-yellow: var(--tricolor-yellow);
+  --color-tricolor-blue: var(--tricolor-blue);
+  --color-tricolor-red: var(--tricolor-red);
 
   /* Radii */
   --radius-xs: var(--radius-xs);

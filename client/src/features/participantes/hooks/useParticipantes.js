@@ -27,7 +27,7 @@ export {
   puedeReingresar,
 } from '../utils/participantesSelectors'
 
-const STORAGE_KEY = 'unefa-postgrado-participantes-v3'
+const STORAGE_KEY = 'unefa-postgrado-participantes-v5'
 
 const participantesStore = createLocalStore({
   storageKey: STORAGE_KEY,

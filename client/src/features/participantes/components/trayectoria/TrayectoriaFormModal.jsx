@@ -1,6 +1,7 @@
 import { useId, useRef, useState } from 'react'
 import { Button } from '../../../../components/ui/Button'
 import { Modal } from '../../../../components/ui/Modal'
+import { PhotoUploadField } from '../../../../components/ui/PhotoUploadField'
 import {
   getApellidosYNombres,
   getProgramaConfig,
@@ -97,6 +98,13 @@ export function TrayectoriaFormModal({ participante, onClose, onSave }) {
         noValidate
       >
         <Modal.Body className="space-y-5">
+          <PhotoUploadField
+            value={form.fotoUrl}
+            name={`${participante.nombres} ${participante.apellidos}`.trim()}
+            onChange={(dataUrl) => updateField('fotoUrl', dataUrl)}
+            label="Fotografía del participante"
+          />
+
           <TrayectoriaRendimientoFields
             form={form}
             errors={errors}

@@ -11,22 +11,43 @@ const ESTADO_MOV_ORDER = {
   Rechazado: 3,
 }
 
-export function useMovimientosEgresoView(participantes) {
+export function useMovimientosEgresoView(participantes, programaSeleccionado) {
   const [activeTab, setActiveTab] = useState('movimientos')
 
   const [movSearch, setMovSearch] = useState('')
   const [movTipoFilter, setMovTipoFilter] = useState('')
   const [movEstadoFilter, setMovEstadoFilter] = useState('')
-  const [movProgramaFilter, setMovProgramaFilter] = useState('')
 
   const [egrSearch, setEgrSearch] = useState('')
-  const [egrProgramaFilter, setEgrProgramaFilter] = useState('')
   const [egrModalidadFilter, setEgrModalidadFilter] = useState('')
   const [mostrarTodosCursantes, setMostrarTodosCursantes] = useState(false)
 
+  const countByPrograma = useMemo(() => {
+    const map = new Map()
+    for (const p of participantes) {
+      if (p.condicionAcademica === 'Aspirante') continue
+      const weight =
+        p.movimientos.length > 0 ||
+        p.condicionAcademica === 'Egresado' ||
+        p.egreso.elegibleGrado ||
+        p.condicionAcademica === 'Solo Trabajo/Tesis'
+          ? 1
+          : 0
+      if (weight > 0) {
+        map.set(p.programa, (map.get(p.programa) ?? 0) + 1)
+      }
+    }
+    return map
+  }, [participantes])
+
+  const programParticipantes = useMemo(() => {
+    if (!programaSeleccionado) return []
+    return participantes.filter((p) => p.programa === programaSeleccionado)
+  }, [participantes, programaSeleccionado])
+
   const allMovimientos = useMemo(() => {
     const items = []
-    for (const p of participantes) {
+    for (const p of programParticipantes) {
       for (const mov of p.movimientos) {
         items.push({ participante: p, movimiento: mov })
       }
@@ -39,10 +60,10 @@ export function useMovimientosEgresoView(participantes) {
         String(a.movimiento.fechaSolicitud),
       )
     })
-  }, [participantes])
+  }, [programParticipantes])
 
   const egresoBaseList = useMemo(() => {
-    return participantes
+    return programParticipantes
       .filter((p) => {
         if (p.condicionAcademica === 'Aspirante') return false
         if (mostrarTodosCursantes) return true
@@ -72,49 +93,39 @@ export function useMovimientosEgresoView(participantes) {
         }
         return b._reqGrado.completed - a._reqGrado.completed
       })
-  }, [participantes, mostrarTodosCursantes])
+  }, [programParticipantes, mostrarTodosCursantes])
 
   const summary = useMemo(() => {
     const pendientes = allMovimientos.filter(
       (item) => item.movimiento.estado === 'Pendiente',
     ).length
     const resueltos = allMovimientos.length - pendientes
-    const candidatos = participantes.filter(
+    const candidatos = programParticipantes.filter(
       (p) =>
         p.condicionAcademica !== 'Egresado' &&
         (p.egreso.elegibleGrado ||
           p.condicionAcademica === 'Solo Trabajo/Tesis'),
     ).length
-    const egresados = participantes.filter(
+    const egresados = programParticipantes.filter(
       (p) => p.condicionAcademica === 'Egresado',
     ).length
 
     return { pendientes, resueltos, candidatos, egresados }
-  }, [allMovimientos, participantes])
+  }, [allMovimientos, programParticipantes])
 
   const filteredMovimientos = useMemo(() => {
     return allMovimientos.filter(({ participante, movimiento }) => {
       if (movTipoFilter && movimiento.tipo !== movTipoFilter) return false
       if (movEstadoFilter && movimiento.estado !== movEstadoFilter) return false
-      if (movProgramaFilter && participante.programa !== movProgramaFilter) {
-        return false
-      }
       return matchesSearchQuery(movSearch, participante, [
         movimiento.id,
         movimiento.motivo,
       ])
     })
-  }, [
-    allMovimientos,
-    movSearch,
-    movTipoFilter,
-    movEstadoFilter,
-    movProgramaFilter,
-  ])
+  }, [allMovimientos, movSearch, movTipoFilter, movEstadoFilter])
 
   const filteredEgreso = useMemo(() => {
     return egresoBaseList.filter((item) => {
-      if (egrProgramaFilter && item.programa !== egrProgramaFilter) return false
       if (egrModalidadFilter) {
         if (egrModalidadFilter === 'SIN_DEFINIR') {
           if (item.egreso.modalidadGrado) return false
@@ -124,34 +135,31 @@ export function useMovimientosEgresoView(participantes) {
       }
       return matchesSearchQuery(egrSearch, item, [item.expediente])
     })
-  }, [egresoBaseList, egrSearch, egrProgramaFilter, egrModalidadFilter])
+  }, [egresoBaseList, egrSearch, egrModalidadFilter])
 
   const hasMovFilters = Boolean(
-    movSearch.trim() || movTipoFilter || movEstadoFilter || movProgramaFilter,
+    movSearch.trim() || movTipoFilter || movEstadoFilter,
   )
 
   const hasEgrFilters = Boolean(
-    egrSearch.trim() ||
-      egrProgramaFilter ||
-      egrModalidadFilter ||
-      mostrarTodosCursantes,
+    egrSearch.trim() || egrModalidadFilter || mostrarTodosCursantes,
   )
 
   const resetMovFilters = useCallback(() => {
     setMovSearch('')
     setMovTipoFilter('')
     setMovEstadoFilter('')
-    setMovProgramaFilter('')
   }, [])
 
   const resetEgrFilters = useCallback(() => {
     setEgrSearch('')
-    setEgrProgramaFilter('')
     setEgrModalidadFilter('')
     setMostrarTodosCursantes(false)
   }, [])
 
   return {
+    countByPrograma,
+    programParticipantes,
     activeTab,
     setActiveTab,
     allMovimientos,
@@ -162,15 +170,11 @@ export function useMovimientosEgresoView(participantes) {
     setMovTipoFilter,
     movEstadoFilter,
     setMovEstadoFilter,
-    movProgramaFilter,
-    setMovProgramaFilter,
     filteredMovimientos,
     hasMovFilters,
     resetMovFilters,
     egrSearch,
     setEgrSearch,
-    egrProgramaFilter,
-    setEgrProgramaFilter,
     egrModalidadFilter,
     setEgrModalidadFilter,
     mostrarTodosCursantes,

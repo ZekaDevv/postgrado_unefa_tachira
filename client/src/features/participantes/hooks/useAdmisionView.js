@@ -1,6 +1,10 @@
 import { useCallback, useMemo, useState } from 'react'
+import { useSyncedSearchQuery } from '../../../hooks/useSyncedSearchQuery'
 import { matchesSearchQuery } from '../../../utils/search'
+import { ESTADOS_ADMISION } from '../constants/participantesConstants'
 import { getRecaudosAdmisionResumen } from '../utils/participantesSelectors'
+
+const VALID_ESTADOS_ADMISION = new Set(ESTADOS_ADMISION)
 
 const ESTADO_PRIORITY = {
   'Entrevista Programada': 1,
@@ -19,15 +23,100 @@ export function isEnProcesoAdmision(estado) {
   )
 }
 
-export function useAdmisionView(participantes) {
-  const [searchQuery, setSearchQuery] = useState('')
-  const [programaFilter, setProgramaFilter] = useState('')
-  const [estadoFilter, setEstadoFilter] = useState('')
+export function useAdmisionView(participantes, programaSeleccionado) {
+  const {
+    searchParams,
+    setSearchParams,
+    searchQuery,
+    setSearchQuery,
+    clearSearchDraft,
+  } = useSyncedSearchQuery('buscar')
+  const paramEstado = searchParams.get('estado') ?? ''
+
+  const estadoFilter = VALID_ESTADOS_ADMISION.has(paramEstado)
+    ? paramEstado
+    : ''
   const [origenFilter, setOrigenFilter] = useState('')
   const [onlyEnProceso, setOnlyEnProceso] = useState(false)
+  const [onlyRecaudosIncompletos, setOnlyRecaudosIncompletos] = useState(false)
 
-  const enrichedList = useMemo(() => {
+  const setEstadoFilter = useCallback(
+    (value) => {
+      if (value) {
+        setOnlyEnProceso(false)
+        setOnlyRecaudosIncompletos(false)
+      }
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev)
+          if (value && VALID_ESTADOS_ADMISION.has(value)) {
+            next.set('estado', value)
+          } else {
+            next.delete('estado')
+          }
+          return next
+        },
+        { replace: true },
+      )
+    },
+    [setSearchParams],
+  )
+
+  const activeSummaryKey = onlyRecaudosIncompletos
+    ? 'recaudosPendientes'
+    : onlyEnProceso && !estadoFilter
+      ? 'enProceso'
+      : estadoFilter === 'Entrevista Programada'
+        ? 'entrevistas'
+        : estadoFilter === 'Admitido'
+          ? 'admitidos'
+          : null
+
+  const toggleSummaryFilter = useCallback(
+    (key) => {
+      if (key === 'enProceso') {
+        const nextActive = activeSummaryKey !== 'enProceso'
+        setOnlyEnProceso(nextActive)
+        setOnlyRecaudosIncompletos(false)
+        setEstadoFilter('')
+        return
+      }
+      if (key === 'entrevistas') {
+        const nextActive = activeSummaryKey !== 'entrevistas'
+        setOnlyEnProceso(false)
+        setOnlyRecaudosIncompletos(false)
+        setEstadoFilter(nextActive ? 'Entrevista Programada' : '')
+        return
+      }
+      if (key === 'recaudosPendientes') {
+        const nextActive = activeSummaryKey !== 'recaudosPendientes'
+        setOnlyRecaudosIncompletos(nextActive)
+        setOnlyEnProceso(false)
+        setEstadoFilter('')
+        return
+      }
+      if (key === 'admitidos') {
+        const nextActive = activeSummaryKey !== 'admitidos'
+        setOnlyEnProceso(false)
+        setOnlyRecaudosIncompletos(false)
+        setEstadoFilter(nextActive ? 'Admitido' : '')
+      }
+    },
+    [activeSummaryKey, setEstadoFilter],
+  )
+
+  const countByPrograma = useMemo(() => {
+    const map = new Map()
+    for (const item of participantes) {
+      map.set(item.programa, (map.get(item.programa) ?? 0) + 1)
+    }
+    return map
+  }, [participantes])
+
+  const programList = useMemo(() => {
+    if (!programaSeleccionado) return []
     return participantes
+      .filter((item) => item.programa === programaSeleccionado)
       .map((item) => ({
         ...item,
         _recaudos: getRecaudosAdmisionResumen(item),
@@ -40,20 +129,20 @@ export function useAdmisionView(participantes) {
           String(a.fechaPreinscripcion ?? ''),
         )
       })
-  }, [participantes])
+  }, [participantes, programaSeleccionado])
 
   const summary = useMemo(() => {
-    const total = enrichedList.length
-    const enProceso = enrichedList.filter((item) =>
+    const total = programList.length
+    const enProceso = programList.filter((item) =>
       isEnProcesoAdmision(item.admision.estado),
     )
-    const entrevistas = enrichedList.filter(
+    const entrevistas = programList.filter(
       (item) => item.admision.estado === 'Entrevista Programada',
     ).length
     const recaudosPendientes = enProceso.filter(
       (item) => !item._recaudos.isComplete,
     ).length
-    const admitidos = enrichedList.filter(
+    const admitidos = programList.filter(
       (item) => item.admision.estado === 'Admitido',
     ).length
 
@@ -64,14 +153,19 @@ export function useAdmisionView(participantes) {
       recaudosPendientes,
       admitidos,
     }
-  }, [enrichedList])
+  }, [programList])
 
   const filteredList = useMemo(() => {
-    return enrichedList.filter((item) => {
+    return programList.filter((item) => {
       if (onlyEnProceso && !isEnProcesoAdmision(item.admision.estado)) {
         return false
       }
-      if (programaFilter && item.programa !== programaFilter) return false
+      if (
+        onlyRecaudosIncompletos &&
+        (!isEnProcesoAdmision(item.admision.estado) || item._recaudos.isComplete)
+      ) {
+        return false
+      }
       if (estadoFilter && item.admision.estado !== estadoFilter) return false
       if (origenFilter && item.origenTitulo !== origenFilter) return false
 
@@ -82,9 +176,9 @@ export function useAdmisionView(participantes) {
       ])
     })
   }, [
-    enrichedList,
+    programList,
     onlyEnProceso,
-    programaFilter,
+    onlyRecaudosIncompletos,
     estadoFilter,
     origenFilter,
     searchQuery,
@@ -92,31 +186,42 @@ export function useAdmisionView(participantes) {
 
   const hasActiveFilters = Boolean(
     searchQuery.trim() ||
-      programaFilter ||
       estadoFilter ||
       origenFilter ||
-      onlyEnProceso,
+      onlyEnProceso ||
+      onlyRecaudosIncompletos,
   )
 
   const resetFilters = useCallback(() => {
-    setSearchQuery('')
-    setProgramaFilter('')
-    setEstadoFilter('')
+    clearSearchDraft()
     setOrigenFilter('')
     setOnlyEnProceso(false)
-  }, [])
+    setOnlyRecaudosIncompletos(false)
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev)
+        next.delete('estado')
+        next.delete('buscar')
+        return next
+      },
+      { replace: true },
+    )
+  }, [clearSearchDraft, setSearchParams])
 
   return {
+    countByPrograma,
+    programList,
+    programTotalCount: programList.length,
     searchQuery,
     setSearchQuery,
-    programaFilter,
-    setProgramaFilter,
     estadoFilter,
     setEstadoFilter,
     origenFilter,
     setOrigenFilter,
     onlyEnProceso,
     setOnlyEnProceso,
+    activeSummaryKey,
+    toggleSummaryFilter,
     summary,
     filteredList,
     hasActiveFilters,

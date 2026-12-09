@@ -1,5 +1,9 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Button } from '../../../components/ui/Button'
+import {
+  ProgramScopeBar,
+  ProgramScopeGrid,
+} from '../../../components/ui/ProgramScopeSelector'
 import { EntrevistaPrivadaModal } from '../components/entrevistas/EntrevistaPrivadaModal'
 import { EntrevistasFiltros } from '../components/entrevistas/EntrevistasFiltros'
 import { EntrevistasTabla } from '../components/entrevistas/EntrevistasTabla'
@@ -9,6 +13,11 @@ import { ExpedienteDetalleModal } from '../components/shared/ExpedienteDetalleMo
 import { ExportarInvestigacionModal } from '../components/shared/ExportarInvestigacionModal'
 import { useEntrevistasRevisionesView } from '../hooks/useEntrevistasRevisionesView'
 import { useInvestigacion } from '../hooks/useInvestigacion'
+import {
+  INVESTIGACION_SCOPE_OPTIONS,
+  buildInvestigacionProgramGroups,
+  useInvestigacionProgramaScope,
+} from '../hooks/useInvestigacionProgramaScope'
 
 export function EntrevistasRevisionesPage() {
   const {
@@ -19,23 +28,44 @@ export function EntrevistasRevisionesPage() {
   } = useInvestigacion()
 
   const {
+    programaSeleccionado,
+    nivelPrograma,
+    seleccionarPrograma,
+    limpiarPrograma,
+  } = useInvestigacionProgramaScope()
+
+  const {
+    countByPrograma,
     activeTab,
     setActiveTab,
     searchQuery,
     setSearchQuery,
-    programaFilter,
-    setProgramaFilter,
     tabCounts,
     filteredList,
     hasActiveFilters,
     resetFilters,
-  } = useEntrevistasRevisionesView(expedientes)
+  } = useEntrevistasRevisionesView(expedientes, programaSeleccionado)
 
   const [viewingId, setViewingId] = useState(null)
   const [juradoTargetId, setJuradoTargetId] = useState(null)
   const [revisionTargetId, setRevisionTargetId] = useState(null)
   const [entrevistaTargetId, setEntrevistaTargetId] = useState(null)
   const [isExportOpen, setIsExportOpen] = useState(false)
+
+  const programGroups = useMemo(
+    () => buildInvestigacionProgramGroups(countByPrograma, 'en revisión'),
+    [countByPrograma],
+  )
+
+  if (!programaSeleccionado) {
+    return (
+      <ProgramScopeGrid
+        title="Entrevistas y Revisiones"
+        groups={programGroups}
+        onSelect={seleccionarPrograma}
+      />
+    )
+  }
 
   const viewingExpediente = viewingId
     ? (expedientes.find((item) => item.id === viewingId) ?? null)
@@ -67,14 +97,29 @@ export function EntrevistasRevisionesPage() {
         </Button>
       </div>
 
+      <ProgramScopeBar
+        badgeLabel={nivelPrograma}
+        selectedValue={programaSeleccionado}
+        selectedLabel={programaSeleccionado}
+        options={INVESTIGACION_SCOPE_OPTIONS}
+        onSelect={(prog) => {
+          seleccionarPrograma(prog)
+          setActiveTab('todas')
+          resetFilters()
+        }}
+        onClear={() => {
+          limpiarPrograma()
+          setActiveTab('todas')
+          resetFilters()
+        }}
+      />
+
       <EntrevistasFiltros
         activeTab={activeTab}
         onTabChange={setActiveTab}
         tabCounts={tabCounts}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
-        programaFilter={programaFilter}
-        onProgramaChange={setProgramaFilter}
         hasActiveFilters={hasActiveFilters}
         onResetFilters={resetFilters}
       />

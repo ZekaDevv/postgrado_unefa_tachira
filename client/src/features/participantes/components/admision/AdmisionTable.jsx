@@ -10,6 +10,11 @@ import {
 
 export function AdmisionTable({
   items,
+  selectedIds = [],
+  headerCheckboxRef,
+  allVisibleSelected = false,
+  onToggleSelectAll,
+  onToggleSelectRow,
   hasActiveFilters,
   onResetFilters,
   onView,
@@ -41,17 +46,53 @@ export function AdmisionTable({
           )}
         </div>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[980px] border-collapse text-left text-sm">
-            <thead className="bg-surface-subtle text-xs font-semibold tracking-wider text-ink-secondary uppercase">
-              <tr>
-                <th className="px-4 py-3">Aspirante / Participante</th>
-                <th className="px-4 py-3">Programa y Cohorte</th>
-                <th className="px-4 py-3">Procedencia</th>
-                <th className="px-4 py-3">Recaudos</th>
-                <th className="px-4 py-3">Baremo / Entrevista</th>
-                <th className="px-4 py-3">Estado</th>
-                <th className="px-4 py-3 text-right">Acciones</th>
+        <div className="w-full overflow-x-auto">
+          <table className="w-full min-w-[1220px] border-collapse text-left text-sm">
+            <thead>
+              <tr className="border-b border-edge bg-surface-subtle text-xs font-semibold tracking-wider text-ink-secondary uppercase">
+                <th
+                  scope="col"
+                  className="w-10 px-3 py-2.5 text-center whitespace-nowrap"
+                >
+                  <input
+                    ref={headerCheckboxRef}
+                    type="checkbox"
+                    checked={allVisibleSelected}
+                    onChange={onToggleSelectAll}
+                    aria-label="Seleccionar o deseleccionar todos los aspirantes visibles"
+                    className="h-3.5 w-3.5 cursor-pointer rounded border-edge-strong accent-accent"
+                  />
+                </th>
+                <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
+                  Cédula
+                </th>
+                <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
+                  Participante
+                </th>
+                <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
+                  Programa
+                </th>
+                <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
+                  Cohorte
+                </th>
+                <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
+                  Procedencia
+                </th>
+                <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
+                  Recaudos
+                </th>
+                <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
+                  Entrevista
+                </th>
+                <th scope="col" className="px-3.5 py-2.5 whitespace-nowrap">
+                  Estado
+                </th>
+                <th
+                  scope="col"
+                  className="px-3.5 py-2.5 text-right whitespace-nowrap"
+                >
+                  Acciones
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-edge">
@@ -62,44 +103,63 @@ export function AdmisionTable({
                     ? Math.round((rec.completed / rec.total) * 100)
                     : 0
                 const displayName = getApellidosYNombres(item)
+                const faltantes = rec.total - rec.completed
+                const isRowSelected = selectedIds.includes(item.id)
 
                 return (
                   <tr
                     key={item.id}
-                    className="transition-colors duration-150 hover:bg-surface-subtle/60"
+                    className={cn(
+                      'transition-colors duration-100',
+                      isRowSelected
+                        ? 'bg-accent-subtle/35 hover:bg-accent-subtle/50'
+                        : 'hover:bg-surface-subtle/50',
+                    )}
                   >
-                    <td className="px-4 py-3 align-top">
-                      <p className="font-medium text-ink">{displayName}</p>
-                      <div className="mt-0.5 flex flex-wrap items-center gap-1.5 font-mono text-xs text-ink-muted tabular-nums">
-                        <span>{item.cedula}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{item.expediente}</span>
-                      </div>
+                    <td className="w-10 px-3 py-3 text-center align-top whitespace-nowrap">
+                      <input
+                        type="checkbox"
+                        checked={isRowSelected}
+                        onChange={() => onToggleSelectRow(item.id)}
+                        aria-label={`Seleccionar a ${displayName}`}
+                        className="mt-0.5 h-3.5 w-3.5 cursor-pointer rounded border-edge-strong accent-accent"
+                      />
                     </td>
 
-                    <td className="px-4 py-3 align-top">
-                      <p className="max-w-[250px] font-medium text-ink">
-                        {item.programa}
+                    <td className="px-3.5 py-3 align-top font-mono text-[13px] font-medium whitespace-nowrap text-ink tabular-nums">
+                      {item.cedula}
+                    </td>
+
+                    <td className="px-3.5 py-3 align-top">
+                      <p className="font-medium whitespace-nowrap text-ink">
+                        {displayName}
                       </p>
-                      <p className="mt-0.5 text-xs text-ink-muted tabular-nums">
-                        Cohorte {item.cohorte} · Preinsc.{' '}
-                        {item.fechaPreinscripcion ?? '—'}
+                      <p className="mt-0.5 font-mono text-xs whitespace-nowrap text-ink-muted tabular-nums">
+                        {item.expediente}
                       </p>
                     </td>
 
-                    <td className="px-4 py-3 align-top">
+                    <td className="min-w-[200px] px-3.5 py-3 align-top">
+                      <p className="font-medium text-ink">{item.programa}</p>
+                    </td>
+
+                    <td className="px-3.5 py-3 align-top font-mono text-xs font-medium whitespace-nowrap text-ink tabular-nums">
+                      {item.cohorte}
+                    </td>
+
+                    <td className="min-w-[190px] px-3.5 py-3 align-top">
                       <OrigenTituloBadge origen={item.origenTitulo} />
-                      <p className="mt-1 max-w-[210px] truncate text-xs text-ink-secondary">
+                      <p className="mt-1 text-xs text-ink-secondary">
                         {item.tituloPregrado || '—'}
                       </p>
-                      <p className="max-w-[210px] truncate text-[11px] text-ink-muted">
+                      <p className="text-[11px] text-ink-muted">
                         {item.universidadOrigen || '—'}
                       </p>
                     </td>
 
-                    <td className="px-4 py-3 align-top">
-                      <div className="w-28">
-                        <div className="flex items-baseline justify-between text-xs tabular-nums">
+                    <td className="px-3.5 py-3 align-top whitespace-nowrap">
+                      <div className="w-32">
+                        <div className="flex items-baseline justify-between gap-2 text-xs tabular-nums">
                           <span className="font-semibold text-ink">
                             {rec.completed} / {rec.total}
                           </span>
@@ -111,7 +171,9 @@ export function AdmisionTable({
                           >
                             {rec.isComplete
                               ? 'Completo'
-                              : `-${rec.total - rec.completed}`}
+                              : faltantes === 1
+                                ? 'Falta 1'
+                                : `Faltan ${faltantes}`}
                           </span>
                         </div>
                         <ProgressBar
@@ -124,46 +186,50 @@ export function AdmisionTable({
                       </div>
                     </td>
 
-                    <td className="px-4 py-3 align-top text-xs tabular-nums">
-                      <p className="font-semibold text-ink">
+                    <td className="px-3.5 py-3 align-top text-xs whitespace-nowrap tabular-nums">
+                      <p className="font-mono font-medium text-ink">
+                        {item.admision.fechaEntrevista ?? 'Por programar'}
+                      </p>
+                      <p className="mt-0.5 text-ink-secondary">
                         {item.admision.puntajeBaremo !== null
                           ? `Baremo: ${item.admision.puntajeBaremo} pts`
                           : 'Baremo pendiente'}
                       </p>
-                      <p className="mt-0.5 font-mono text-[11px] text-ink-muted">
-                        {item.admision.fechaEntrevista
-                          ? `Entrev.: ${item.admision.fechaEntrevista}`
-                          : 'Entrevista por definir'}
-                      </p>
                     </td>
 
-                    <td className="px-4 py-3 align-top">
+                    <td className="px-3.5 py-3 align-top whitespace-nowrap">
                       <EstadoAdmisionBadge estado={item.admision.estado} />
                     </td>
 
-                    <td className="px-4 py-3 text-right align-top">
-                      <div className="inline-flex items-center justify-end gap-1.5">
+                    <td className="px-3.5 py-2.5 text-right align-top whitespace-nowrap">
+                      <div className="inline-flex items-center justify-end gap-1">
                         <Button
                           variant="ghost"
-                          size="icon"
+                          size="sm"
                           onClick={() => onView(item.id)}
                           aria-label={`Ver expediente de admisión de ${displayName}`}
-                          title="Ver expediente y recaudos"
+                          className="h-8 px-2 text-xs"
                         >
-                          <Eye size={16} strokeWidth={1.75} aria-hidden="true" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => onEdit(item)}
-                          aria-label={`Editar registro de admisión de ${displayName}`}
-                          title="Editar datos de admisión"
-                        >
-                          <Pencil
-                            size={16}
+                          <Eye
+                            size={14}
                             strokeWidth={1.75}
                             aria-hidden="true"
                           />
+                          <span>Ver</span>
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => onEdit(item)}
+                          aria-label={`Editar registro de admisión de ${displayName}`}
+                          className="h-8 px-2 text-xs"
+                        >
+                          <Pencil
+                            size={13}
+                            strokeWidth={1.75}
+                            aria-hidden="true"
+                          />
+                          <span>Editar</span>
                         </Button>
                       </div>
                     </td>

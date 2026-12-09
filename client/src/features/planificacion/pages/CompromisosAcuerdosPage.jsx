@@ -1,7 +1,11 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { AlertTriangle, ClipboardPlus, FileDown } from 'lucide-react'
 import { Button } from '../../../components/ui/Button'
 import { CollapsibleSummary } from '../../../components/ui/CollapsibleSummary'
+import {
+  ProgramScopeBar,
+  ProgramScopeGrid,
+} from '../../../components/ui/ProgramScopeSelector'
 import { cn } from '../../../utils/cn'
 import { CompromisoDetalleModal } from '../components/compromisos/CompromisoDetalleModal'
 import { CompromisoFormModal } from '../components/compromisos/CompromisoFormModal'
@@ -10,6 +14,11 @@ import { CompromisosTable } from '../components/compromisos/CompromisosTable'
 import { ExportarPlanificacionModal } from '../components/shared/ExportarPlanificacionModal'
 import { useCompromisosView } from '../hooks/useCompromisosView'
 import { useCompromisos } from '../hooks/usePlanificacion'
+import {
+  PLANIFICACION_SCOPE_OPTIONS,
+  buildPlanificacionScopeGroups,
+  usePlanificacionProgramaScope,
+} from '../hooks/usePlanificacionProgramaScope'
 import {
   COMPROMISOS_EXPORT_COLUMNS,
   extractCompromisoExportValue,
@@ -22,13 +31,37 @@ export function CompromisosAcuerdosPage() {
     updateCompromiso,
     actualizarSeguimientoCompromiso,
   } = useCompromisos()
-  const view = useCompromisosView(compromisos)
+
+  const {
+    programaSeleccionado,
+    programaLabel,
+    programaBadge,
+    seleccionarPrograma,
+    limpiarPrograma,
+  } = usePlanificacionProgramaScope()
+
+  const view = useCompromisosView(compromisos, programaSeleccionado)
 
   const [isSummaryOpen, setIsSummaryOpen] = useState(true)
   const [viewingId, setViewingId] = useState(null)
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [editingId, setEditingId] = useState(null)
   const [isExportOpen, setIsExportOpen] = useState(false)
+
+  const scopeGroups = useMemo(
+    () => buildPlanificacionScopeGroups(view.countByPrograma, 'compromisos'),
+    [view.countByPrograma],
+  )
+
+  if (!programaSeleccionado) {
+    return (
+      <ProgramScopeGrid
+        title="Compromisos y Acuerdos"
+        groups={scopeGroups}
+        onSelect={seleccionarPrograma}
+      />
+    )
+  }
 
   const viewingCompromiso = viewingId
     ? (compromisos.find((item) => item.id === viewingId) ?? null)
@@ -62,13 +95,10 @@ export function CompromisosAcuerdosPage() {
 
   return (
     <div className="mx-auto w-full max-w-[1440px] space-y-4">
-      {/* Encabezado */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="font-serif text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-            Compromisos y Acuerdos
-          </h1>
-        </div>
+        <h1 className="font-serif text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+          Compromisos y Acuerdos
+        </h1>
 
         <div className="flex flex-wrap items-center gap-2">
           <Button
@@ -108,11 +138,25 @@ export function CompromisosAcuerdosPage() {
         </div>
       </div>
 
-      {/* Resumen estadístico */}
+      <ProgramScopeBar
+        badgeLabel={programaBadge}
+        selectedValue={programaSeleccionado}
+        selectedLabel={programaLabel}
+        options={PLANIFICACION_SCOPE_OPTIONS}
+        onSelect={(prog) => {
+          seleccionarPrograma(prog)
+          view.resetFilters()
+        }}
+        onClear={() => {
+          limpiarPrograma()
+          view.resetFilters()
+        }}
+      />
+
       <CollapsibleSummary
         panelId="compromisos-resumen-panel"
-        ariaLabel="Resumen de compromisos y acuerdos"
-        title="Resumen de cumplimiento"
+        ariaLabel="Resumen de compromisos y acuerdos del programa"
+        title={`Resumen de cumplimiento · ${programaLabel}`}
         isOpen={isSummaryOpen}
         onToggle={() => setIsSummaryOpen((prev) => !prev)}
         collapsedText={`Pendientes: ${view.summary.pendientes} · En progreso: ${view.summary.enProgreso} · Vencidos: ${view.summary.vencidos} · Cumplidos: ${view.summary.cumplidos} (${view.summary.tasaCumplimiento}%)`}
@@ -153,23 +197,19 @@ export function CompromisosAcuerdosPage() {
         </div>
       </CollapsibleSummary>
 
-      {/* Filtros */}
       <CompromisosFiltersBar
         searchQuery={view.searchQuery}
         onSearchChange={view.setSearchQuery}
         origenFilter={view.origenFilter}
         onOrigenChange={view.setOrigenFilter}
-        programaFilter={view.programaFilter}
-        onProgramaChange={view.setProgramaFilter}
         estadoFilter={view.estadoFilter}
         onEstadoChange={view.setEstadoFilter}
         filteredCount={view.filteredCompromisos.length}
-        totalCount={compromisos.length}
+        totalCount={view.programTotalCount}
         hasActiveFilters={view.hasActiveFilters}
         onReset={view.resetFilters}
       />
 
-      {/* Tabla */}
       <CompromisosTable
         compromisos={view.filteredCompromisos}
         hasActiveFilters={view.hasActiveFilters}
@@ -178,7 +218,6 @@ export function CompromisosAcuerdosPage() {
         onEdit={handleOpenEdit}
       />
 
-      {/* Modales */}
       {viewingCompromiso && (
         <CompromisoDetalleModal
           key={viewingCompromiso.id}
@@ -194,8 +233,9 @@ export function CompromisosAcuerdosPage() {
 
       {isFormOpen && (
         <CompromisoFormModal
-          key={editingId ?? 'nuevo-compromiso'}
+          key={editingId ?? `nuevo-compromiso-${programaSeleccionado}`}
           compromiso={editingCompromiso}
+          defaultPrograma={programaSeleccionado}
           onClose={() => {
             setIsFormOpen(false)
             setEditingId(null)
@@ -208,14 +248,14 @@ export function CompromisosAcuerdosPage() {
         isOpen={isExportOpen}
         onClose={() => setIsExportOpen(false)}
         title="Exportar Compromisos y Acuerdos"
-        description={`Se exportarán ${view.filteredCompromisos.length} compromisos según los filtros activos.`}
+        description={`Se exportarán ${view.filteredCompromisos.length} compromisos de ${programaLabel}.`}
         columnsConfig={COMPROMISOS_EXPORT_COLUMNS}
         registros={view.filteredCompromisos}
         extractValue={extractCompromisoExportValue}
         filePrefix="compromisos-acuerdos"
         sheetName="Compromisos y Acuerdos"
-        printTitle="Compromisos y Acuerdos — UNEFA Táchira"
-        printSubtitle="Control de Acuerdos Institucionales y Evidencias"
+        printTitle={`Compromisos y Acuerdos — ${programaLabel}`}
+        printSubtitle="UNEFA Núcleo Táchira · Control de Acuerdos y Evidencias"
       />
     </div>
   )

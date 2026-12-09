@@ -59,9 +59,9 @@ export const MODULOS_PERMISOS = [
 
 export const ACCIONES_PERMISO = [
   { id: 'consultar', label: 'Consultar' },
-  { id: 'gestionar', label: 'Registrar / Editar' },
-  { id: 'aprobar', label: 'Aprobar / Validar' },
-  { id: 'exportar', label: 'Exportar / Respaldar' },
+  { id: 'gestionar', label: 'Registrar y Editar' },
+  { id: 'aprobar', label: 'Aprobar y Validar' },
+  { id: 'exportar', label: 'Exportar y Respaldar' },
 ]
 
 export const MATRIZ_PERMISOS_INICIAL = [

@@ -1,8 +1,11 @@
 import { useCallback, useMemo, useState } from 'react'
+import { useSyncedSearchQuery } from '../../../hooks/useSyncedSearchQuery'
 import { getNombreCompleto } from '../../../utils/personFormatters'
 import { matchesSearchQuery } from '../../../utils/search'
 import {
   filterExpedientesPorFase,
+  isInvestigacionAprobada,
+  isInvestigacionDefensaProgramada,
   numeroALetrasCalificacion,
 } from '../utils/investigacionSelectors'
 
@@ -144,36 +147,79 @@ export function getEvaluadoresActivosJurado(expediente) {
   return lista
 }
 
-export function useDefensasVeredictosView(expedientes) {
+export function useDefensasVeredictosView(expedientes, programaSeleccionado) {
+  const {
+    searchParams,
+    setSearchParams,
+    searchQuery,
+    setSearchQuery,
+    clearSearchDraft,
+  } = useSyncedSearchQuery('buscar')
+  const paramEstado = searchParams.get('estado') ?? ''
+
   const [activeTab, setActiveTab] = useState('todos')
-  const [searchQuery, setSearchQuery] = useState('')
-  const [programaFilter, setProgramaFilter] = useState('')
-  const [estadoFilter, setEstadoFilter] = useState('')
+  const estadoFilter = paramEstado
+
+  const setEstadoFilter = useCallback(
+    (value) => {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev)
+          if (value) {
+            next.set('estado', value)
+          } else {
+            next.delete('estado')
+          }
+          return next
+        },
+        { replace: true },
+      )
+    },
+    [setSearchParams],
+  )
 
   const expedientesFase = useMemo(
     () => filterExpedientesPorFase(expedientes, 'defensas'),
     [expedientes],
   )
 
+  const countByPrograma = useMemo(() => {
+    const map = new Map()
+    for (const item of expedientesFase) {
+      map.set(item.programa, (map.get(item.programa) ?? 0) + 1)
+    }
+    return map
+  }, [expedientesFase])
+
+  const programExpedientes = useMemo(() => {
+    if (!programaSeleccionado) return []
+    return expedientesFase.filter((item) => item.programa === programaSeleccionado)
+  }, [expedientesFase, programaSeleccionado])
+
   const tabCounts = useMemo(() => {
-    const counts = { todos: expedientesFase.length }
+    const counts = { todos: programExpedientes.length }
     for (const tab of TABS_DEFENSAS) {
       if (!tab.estados) continue
-      counts[tab.id] = expedientesFase.filter((item) =>
+      counts[tab.id] = programExpedientes.filter((item) =>
         tab.estados.includes(item.estado),
       ).length
     }
     return counts
-  }, [expedientesFase])
+  }, [programExpedientes])
 
   const filteredList = useMemo(() => {
     const tabConfig = TABS_DEFENSAS.find((t) => t.id === activeTab)
-    return expedientesFase.filter((item) => {
+    return programExpedientes.filter((item) => {
       if (tabConfig?.estados && !tabConfig.estados.includes(item.estado)) {
         return false
       }
-      if (programaFilter && item.programa !== programaFilter) return false
-      if (estadoFilter && item.estado !== estadoFilter) return false
+      if (estadoFilter === 'Defensa Programada') {
+        if (!isInvestigacionDefensaProgramada(item)) return false
+      } else if (estadoFilter === 'Aprobado') {
+        if (!isInvestigacionAprobada(item)) return false
+      } else if (estadoFilter && item.estado !== estadoFilter) {
+        return false
+      }
 
       return matchesSearchQuery(searchQuery, item.participante, [
         item.codigo,
@@ -182,25 +228,30 @@ export function useDefensasVeredictosView(expedientes) {
         getNombreCompleto(item.tutor),
       ])
     })
-  }, [expedientesFase, activeTab, programaFilter, estadoFilter, searchQuery])
+  }, [programExpedientes, activeTab, estadoFilter, searchQuery])
 
-  const hasActiveFilters = Boolean(
-    searchQuery.trim() || programaFilter || estadoFilter,
-  )
+  const hasActiveFilters = Boolean(searchQuery.trim() || estadoFilter)
 
   const resetFilters = useCallback(() => {
-    setSearchQuery('')
-    setProgramaFilter('')
-    setEstadoFilter('')
-  }, [])
+    clearSearchDraft()
+    setActiveTab('todos')
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev)
+        next.delete('estado')
+        next.delete('buscar')
+        return next
+      },
+      { replace: true },
+    )
+  }, [clearSearchDraft, setSearchParams])
 
   return {
+    countByPrograma,
     activeTab,
     setActiveTab,
     searchQuery,
     setSearchQuery,
-    programaFilter,
-    setProgramaFilter,
     estadoFilter,
     setEstadoFilter,
     tabCounts,

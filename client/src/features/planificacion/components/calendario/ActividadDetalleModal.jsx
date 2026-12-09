@@ -10,6 +10,7 @@ import {
 import { Button } from '../../../../components/ui/Button'
 import { Label } from '../../../../components/ui/Label'
 import { Modal } from '../../../../components/ui/Modal'
+import { PersonAvatar } from '../../../../components/ui/PersonAvatar'
 import { Textarea } from '../../../../components/ui/Textarea'
 import { getEffectiveActividadEstado } from '../../utils/planificacionSelectors'
 import {
@@ -80,34 +81,45 @@ export function ActividadDetalleModal({
       </Modal.Header>
 
       <Modal.Body className="space-y-4">
-        <dl className="grid grid-cols-1 gap-3 rounded-[var(--radius-lg)] border border-edge bg-surface-subtle/50 p-4 text-sm sm:grid-cols-3">
+        <div className="flex items-center gap-4 rounded-[var(--radius-lg)] border border-edge bg-surface-subtle/50 p-4">
+          <PersonAvatar
+            src={actividad.responsableFotoUrl}
+            name={actividad.responsable}
+            variant="carnet"
+            size="md"
+          />
+          <div className="min-w-0 flex-1 space-y-1">
+            <p className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-ink uppercase">
+              <UserCheck size={13} strokeWidth={1.75} aria-hidden="true" />
+              <span>Persona Responsable</span>
+            </p>
+            <p className="text-base font-semibold text-ink">
+              {actividad.responsable}
+            </p>
+            {actividad.responsableCargo && (
+              <p className="text-xs text-ink">{actividad.responsableCargo}</p>
+            )}
+          </div>
+        </div>
+
+        <dl className="grid grid-cols-1 gap-3 rounded-[var(--radius-lg)] border border-edge p-4 text-sm sm:grid-cols-2">
           <div>
-            <dt className="inline-flex items-center gap-1.5 text-xs text-ink-muted">
+            <dt className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink">
               <Calendar size={13} strokeWidth={1.75} aria-hidden="true" />
-              <span>Fecha</span>
+              <span>Fecha y hora</span>
             </dt>
-            <dd className="mt-0.5 font-mono text-xs font-medium text-ink tabular-nums">
+            <dd className="mt-1 font-mono text-xs font-medium text-ink tabular-nums">
               {fechaLabel}
               {actividad.hora ? ` · ${actividad.hora}` : ''}
             </dd>
           </div>
 
           <div>
-            <dt className="inline-flex items-center gap-1.5 text-xs text-ink-muted">
-              <UserCheck size={13} strokeWidth={1.75} aria-hidden="true" />
-              <span>Responsable</span>
-            </dt>
-            <dd className="mt-0.5 text-xs font-medium text-ink">
-              {actividad.responsable}
-            </dd>
-          </div>
-
-          <div>
-            <dt className="inline-flex items-center gap-1.5 text-xs text-ink-muted">
+            <dt className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink">
               <MapPin size={13} strokeWidth={1.75} aria-hidden="true" />
               <span>Lugar</span>
             </dt>
-            <dd className="mt-0.5 text-xs font-medium text-ink">
+            <dd className="mt-1 text-xs font-medium text-ink">
               {actividad.lugar || 'Por definir'}
             </dd>
           </div>

@@ -13,7 +13,6 @@ export function ExportarAdministracionModal({
   isOpen,
   onClose,
   title,
-  description,
   columnsConfig,
   registros = [],
   extractValue,
@@ -100,17 +99,12 @@ export function ExportarAdministracionModal({
       className="max-h-[90dvh]"
     >
       <Modal.Header>
-        <div>
-          <h2
-            id={titleId}
-            className="font-serif text-xl font-semibold tracking-tight text-ink"
-          >
-            {title}
-          </h2>
-          <p className="mt-0.5 text-xs text-ink-secondary tabular-nums">
-            {description}
-          </p>
-        </div>
+        <h2
+          id={titleId}
+          className="font-serif text-xl font-semibold tracking-tight text-ink"
+        >
+          {title}
+        </h2>
         <Modal.CloseButton
           ref={closeButtonRef}
           onClick={onClose}

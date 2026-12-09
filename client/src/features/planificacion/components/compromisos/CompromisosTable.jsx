@@ -1,5 +1,6 @@
 import { Eye, FileCheck2, Pencil, RotateCcw } from 'lucide-react'
 import { Button } from '../../../../components/ui/Button'
+import { PersonAvatar } from '../../../../components/ui/PersonAvatar'
 import { EstadoCompromisoBadge } from '../shared/PlanificacionBadges'
 
 export function CompromisosTable({
@@ -98,8 +99,24 @@ export function CompromisosTable({
                   )}
                 </td>
 
-                <td className="px-4 py-3 align-top text-xs font-medium text-ink">
-                  <span className="block max-w-[210px]">{item.responsable}</span>
+                <td className="px-4 py-3 align-top text-xs">
+                  <div className="flex items-start gap-2.5">
+                    <PersonAvatar
+                      src={item.responsableFotoUrl}
+                      name={item.responsable}
+                      size="sm"
+                    />
+                    <div className="min-w-0">
+                      <p className="max-w-[190px] font-semibold text-ink">
+                        {item.responsable}
+                      </p>
+                      {item.responsableCargo && (
+                        <p className="mt-0.5 max-w-[190px] truncate text-[11px] text-ink">
+                          {item.responsableCargo}
+                        </p>
+                      )}
+                    </div>
+                  </div>
                 </td>
 
                 <td className="px-4 py-3 align-top font-mono text-xs tabular-nums">

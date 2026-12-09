@@ -19,7 +19,8 @@
     "condicion": "Ordinario",
     "disponible": true,
     "programas": [
-      "Doctorado en Innovaciones Educativas"
+      "Doctorado en Innovaciones Educativas",
+      "Maestría en Gerencia Ambiental"
     ],
     "roles": [
       "Docente",
@@ -29,9 +30,18 @@
     ],
     "lineasInvestigacion": [
       "Innovación y Tecnología Educativa",
-      "Gerencia Estratégica y Desarrollo Organizacional"
+      "Desarrollo Sustentable y Ordenamiento Territorial"
     ],
-    "tutoriasActivas": 4
+    "unidadesCurriculares": [
+      {
+        "id": "DIE-801",
+        "codigo": "DIE-801",
+        "nombre": "Epistemología de la Investigación Educativa",
+        "programa": "Doctorado en Innovaciones Educativas",
+        "periodo": "2026-II"
+      }
+    ],
+    "tutoriasActivas": 3
   },
   {
     "id": "PA-002",
@@ -53,7 +63,8 @@
     "condicion": "Ordinario",
     "disponible": true,
     "programas": [
-      "Doctorado en Ciencias Gerenciales"
+      "Doctorado en Ciencias Gerenciales",
+      "Maestría en Gerencia de Recursos Humanos"
     ],
     "roles": [
       "Docente",
@@ -62,9 +73,19 @@
       "Miembro de Comité Académico"
     ],
     "lineasInvestigacion": [
-      "Gerencia Estratégica y Desarrollo Organizacional"
+      "Gerencia Estratégica y Desarrollo Organizacional",
+      "Comportamiento Organizacional y Liderazgo"
     ],
-    "tutoriasActivas": 5
+    "unidadesCurriculares": [
+      {
+        "id": "DCG-801",
+        "codigo": "DCG-801",
+        "nombre": "Pensamiento Gerencial Contemporáneo",
+        "programa": "Doctorado en Ciencias Gerenciales",
+        "periodo": "2026-II"
+      }
+    ],
+    "tutoriasActivas": 2
   },
   {
     "id": "PA-003",
@@ -91,12 +112,23 @@
     "roles": [
       "Docente",
       "Tutor",
+      "Jurado",
       "Miembro de Comité Académico"
     ],
     "lineasInvestigacion": [
-      "Derecho Público y Constitucional"
+      "Derecho Público y Constitucional",
+      "Derecho Administrativo y Militar"
     ],
-    "tutoriasActivas": 3
+    "unidadesCurriculares": [
+      {
+        "id": "MCJ-701",
+        "codigo": "MCJ-701",
+        "nombre": "Derecho Constitucional y Garantías Procesales",
+        "programa": "Maestría en Ciencias Jurídicas",
+        "periodo": "2026-II"
+      }
+    ],
+    "tutoriasActivas": 2
   },
   {
     "id": "PA-004",
@@ -131,7 +163,16 @@
       "Gestión del Talento Humano",
       "Gerencia Estratégica y Desarrollo Organizacional"
     ],
-    "tutoriasActivas": 3
+    "unidadesCurriculares": [
+      {
+        "id": "DCG-802",
+        "codigo": "DCG-802",
+        "nombre": "Seminario de Gerencia Estratégica Avanzada",
+        "programa": "Doctorado en Ciencias Gerenciales",
+        "periodo": "2026-II"
+      }
+    ],
+    "tutoriasActivas": 2
   },
   {
     "id": "PA-005",
@@ -158,12 +199,22 @@
     "roles": [
       "Docente",
       "Tutor",
+      "Jurado",
       "Miembro de Comité Académico"
     ],
     "lineasInvestigacion": [
       "Gestión y Saneamiento Ambiental"
     ],
-    "tutoriasActivas": 2
+    "unidadesCurriculares": [
+      {
+        "id": "MGA-701",
+        "codigo": "MGA-701",
+        "nombre": "Gestión Integral y Saneamiento Ambiental",
+        "programa": "Maestría en Gerencia Ambiental",
+        "periodo": "2026-II"
+      }
+    ],
+    "tutoriasActivas": 1
   },
   {
     "id": "PA-006",
@@ -171,7 +222,7 @@
     "nombres": "Héctor Luis",
     "apellidos": "Chacón Contreras",
     "telefono": "0414-7026190",
-    "correo": "hchacon.investigacion@gmail.com",
+    "correo": "hector.chacon@correo.test",
     "gradoAcademico": "Postdoctorado",
     "tituloProfesional": "Postdoctor en Ciencias de la Educación",
     "procedencia": "Externo",
@@ -189,6 +240,7 @@
       "Doctorado en Ciencias Gerenciales"
     ],
     "roles": [
+      "Docente",
       "Tutor",
       "Jurado",
       "Miembro de Comité Académico"
@@ -197,7 +249,8 @@
       "Innovación y Tecnología Educativa",
       "Gerencia Estratégica y Desarrollo Organizacional"
     ],
-    "tutoriasActivas": 2
+    "unidadesCurriculares": [],
+    "tutoriasActivas": 0
   },
   {
     "id": "PA-007",
@@ -223,12 +276,23 @@
     ],
     "roles": [
       "Docente",
+      "Tutor",
+      "Jurado",
       "Miembro de Comité Académico"
     ],
     "lineasInvestigacion": [
       "Gestión del Talento Humano"
     ],
-    "tutoriasActivas": 0
+    "unidadesCurriculares": [
+      {
+        "id": "MRH-701",
+        "codigo": "MRH-701",
+        "nombre": "Gestión Estratégica del Talento Humano",
+        "programa": "Maestría en Gerencia de Recursos Humanos",
+        "periodo": "2026-II"
+      }
+    ],
+    "tutoriasActivas": 1
   },
   {
     "id": "PA-008",
@@ -236,16 +300,16 @@
     "nombres": "Carlos Eduardo",
     "apellidos": "Ramírez Osorio",
     "telefono": "0416-3742209",
-    "correo": "cramirez.juridico@gmail.com",
-    "gradoAcademico": "Especialización",
-    "tituloProfesional": "Especialista en Derecho Procesal",
+    "correo": "carlos.ramirez@correo.test",
+    "gradoAcademico": "Maestría",
+    "tituloProfesional": "Magíster en Derecho Procesal Constitucional",
     "procedencia": "Externo",
     "institucionOrigen": "Universidad Católica del Táchira (UCAT)",
     "recaudosExterno": {
       "fondoNegroTitulo": true,
       "sintesisCurricular": true,
       "copiaCedula": true,
-      "declaracionNoParentesco": false
+      "declaracionNoParentesco": true
     },
     "condicion": "Invitado",
     "disponible": false,
@@ -259,6 +323,7 @@
     "lineasInvestigacion": [
       "Derecho Público y Constitucional"
     ],
+    "unidadesCurriculares": [],
     "tutoriasActivas": 0
   },
   {
@@ -267,7 +332,7 @@
     "nombres": "Marisol",
     "apellidos": "Quintero Pernía",
     "telefono": "0414-9741156",
-    "correo": "marisol.quintero@ula.ve",
+    "correo": "marisol.quintero@correo.test",
     "gradoAcademico": "Doctorado",
     "tituloProfesional": "Doctora en Gestión Ambiental",
     "procedencia": "Externo",
@@ -285,6 +350,7 @@
       "Maestría en Gerencia Ambiental"
     ],
     "roles": [
+      "Docente",
       "Tutor",
       "Jurado",
       "Miembro de Comité Académico"
@@ -293,7 +359,16 @@
       "Gestión y Saneamiento Ambiental",
       "Innovación y Tecnología Educativa"
     ],
-    "tutoriasActivas": 2
+    "unidadesCurriculares": [
+      {
+        "id": "MGA-704",
+        "codigo": "MGA-704",
+        "nombre": "Ordenamiento Territorial y Cuencas Hidrográficas",
+        "programa": "Maestría en Gerencia Ambiental",
+        "periodo": "2026-II"
+      }
+    ],
+    "tutoriasActivas": 1
   },
   {
     "id": "PA-010",
@@ -321,12 +396,625 @@
     "roles": [
       "Docente",
       "Tutor",
-      "Miembro de Comité Académico"
+      "Jurado"
     ],
     "lineasInvestigacion": [
       "Gestión del Talento Humano",
       "Derecho Público y Constitucional"
     ],
+    "unidadesCurriculares": [
+      {
+        "id": "MRH-704",
+        "codigo": "MRH-704",
+        "nombre": "Compensación y Evaluación del Desempeño",
+        "programa": "Maestría en Gerencia de Recursos Humanos",
+        "periodo": "2026-II"
+      }
+    ],
+    "tutoriasActivas": 0
+  },
+  {
+    "id": "PA-011",
+    "cedula": "V-10.742.518",
+    "nombres": "Armando José",
+    "apellidos": "Barrios Useche",
+    "telefono": "0412-7410822",
+    "correo": "armando.barrios@correo.test",
+    "gradoAcademico": "Doctorado",
+    "tituloProfesional": "Doctor en Educación",
+    "procedencia": "Externo",
+    "institucionOrigen": "UPEL — Instituto Pedagógico Rural Gervasio Rubio",
+    "recaudosExterno": {
+      "fondoNegroTitulo": true,
+      "sintesisCurricular": true,
+      "copiaCedula": true,
+      "declaracionNoParentesco": true
+    },
+    "condicion": "Invitado",
+    "disponible": true,
+    "programas": [
+      "Doctorado en Innovaciones Educativas"
+    ],
+    "roles": [
+      "Docente",
+      "Tutor",
+      "Jurado"
+    ],
+    "lineasInvestigacion": [
+      "Currículo, Didáctica y Gestión del Conocimiento"
+    ],
+    "unidadesCurriculares": [],
+    "tutoriasActivas": 0
+  },
+  {
+    "id": "PA-012",
+    "cedula": "V-11.209.644",
+    "nombres": "Yelitza Coromoto",
+    "apellidos": "Sánchez de Ramírez",
+    "telefono": "0416-7734190",
+    "correo": "yelitza.sanchez@correo.test",
+    "gradoAcademico": "Doctorado",
+    "tituloProfesional": "Doctora en Ciencias Gerenciales",
+    "procedencia": "Externo",
+    "institucionOrigen": "Universidad de Los Andes (ULA)",
+    "recaudosExterno": {
+      "fondoNegroTitulo": true,
+      "sintesisCurricular": true,
+      "copiaCedula": true,
+      "declaracionNoParentesco": true
+    },
+    "condicion": "Invitado",
+    "disponible": true,
+    "programas": [
+      "Doctorado en Ciencias Gerenciales",
+      "Doctorado en Innovaciones Educativas"
+    ],
+    "roles": [
+      "Tutor",
+      "Jurado",
+      "Miembro de Comité Académico"
+    ],
+    "lineasInvestigacion": [
+      "Gerencia Estratégica y Desarrollo Organizacional",
+      "Currículo, Didáctica y Gestión del Conocimiento"
+    ],
+    "unidadesCurriculares": [],
+    "tutoriasActivas": 0
+  },
+  {
+    "id": "PA-013",
+    "cedula": "V-12.318.904",
+    "nombres": "Soraya Carolina",
+    "apellidos": "Buitrago Roa",
+    "telefono": "0414-7389201",
+    "correo": "soraya.buitrago@unefa.edu.ve",
+    "gradoAcademico": "Doctorado",
+    "tituloProfesional": "Doctora en Innovaciones Educativas",
+    "procedencia": "Interno",
+    "institucionOrigen": "",
+    "recaudosExterno": {
+      "fondoNegroTitulo": false,
+      "sintesisCurricular": false,
+      "copiaCedula": false,
+      "declaracionNoParentesco": false
+    },
+    "condicion": "Ordinario",
+    "disponible": true,
+    "programas": [
+      "Doctorado en Innovaciones Educativas"
+    ],
+    "roles": [
+      "Docente",
+      "Tutor",
+      "Jurado",
+      "Miembro de Comité Académico"
+    ],
+    "lineasInvestigacion": [
+      "Currículo, Didáctica y Gestión del Conocimiento"
+    ],
+    "unidadesCurriculares": [
+      {
+        "id": "DIE-803",
+        "codigo": "DIE-803",
+        "nombre": "Seminario de Tesis Doctoral I",
+        "programa": "Doctorado en Innovaciones Educativas",
+        "periodo": "2026-II"
+      }
+    ],
+    "tutoriasActivas": 2
+  },
+  {
+    "id": "PA-014",
+    "cedula": "V-14.620.115",
+    "nombres": "Ernesto Rafael",
+    "apellidos": "Mendoza Quintero",
+    "telefono": "0424-7541088",
+    "correo": "ernesto.mendoza@unefa.edu.ve",
+    "gradoAcademico": "Postdoctorado",
+    "tituloProfesional": "Postdoctor en Tecnología e Innovación Educativa",
+    "procedencia": "Interno",
+    "institucionOrigen": "",
+    "recaudosExterno": {
+      "fondoNegroTitulo": false,
+      "sintesisCurricular": false,
+      "copiaCedula": false,
+      "declaracionNoParentesco": false
+    },
+    "condicion": "Contratado",
+    "disponible": true,
+    "programas": [
+      "Doctorado en Innovaciones Educativas"
+    ],
+    "roles": [
+      "Docente",
+      "Tutor",
+      "Jurado"
+    ],
+    "lineasInvestigacion": [
+      "Innovación y Tecnología Educativa"
+    ],
+    "unidadesCurriculares": [
+      {
+        "id": "DIE-802",
+        "codigo": "DIE-802",
+        "nombre": "Seminario de Innovación y Tecnología Educativa",
+        "programa": "Doctorado en Innovaciones Educativas",
+        "periodo": "2026-II"
+      }
+    ],
     "tutoriasActivas": 1
+  },
+  {
+    "id": "PA-015",
+    "cedula": "V-10.945.322",
+    "nombres": "Gerardo Enrique",
+    "apellidos": "Moncada Peñaloza",
+    "telefono": "0414-7195560",
+    "correo": "gerardo.moncada@unefa.edu.ve",
+    "gradoAcademico": "Postdoctorado",
+    "tituloProfesional": "Postdoctor en Seguridad, Defensa y Gerencia Pública",
+    "procedencia": "Interno",
+    "institucionOrigen": "",
+    "recaudosExterno": {
+      "fondoNegroTitulo": false,
+      "sintesisCurricular": false,
+      "copiaCedula": false,
+      "declaracionNoParentesco": false
+    },
+    "condicion": "Ordinario",
+    "disponible": true,
+    "programas": [
+      "Doctorado en Ciencias Gerenciales"
+    ],
+    "roles": [
+      "Docente",
+      "Tutor",
+      "Jurado"
+    ],
+    "lineasInvestigacion": [
+      "Seguridad, Defensa Integral y Políticas Públicas"
+    ],
+    "unidadesCurriculares": [
+      {
+        "id": "DCG-803",
+        "codigo": "DCG-803",
+        "nombre": "Seminario de Tesis Doctoral II",
+        "programa": "Doctorado en Ciencias Gerenciales",
+        "periodo": "2026-II"
+      }
+    ],
+    "tutoriasActivas": 2
+  },
+  {
+    "id": "PA-016",
+    "cedula": "V-13.508.764",
+    "nombres": "Norka Patricia",
+    "apellidos": "Villamizar Colmenares",
+    "telefono": "0412-7632145",
+    "correo": "norka.villamizar@correo.test",
+    "gradoAcademico": "Doctorado",
+    "tituloProfesional": "Doctora en Ciencias Administrativas y Gerenciales",
+    "procedencia": "Externo",
+    "institucionOrigen": "Universidad Católica del Táchira (UCAT)",
+    "recaudosExterno": {
+      "fondoNegroTitulo": true,
+      "sintesisCurricular": true,
+      "copiaCedula": true,
+      "declaracionNoParentesco": true
+    },
+    "condicion": "Invitado",
+    "disponible": true,
+    "programas": [
+      "Doctorado en Ciencias Gerenciales"
+    ],
+    "roles": [
+      "Docente",
+      "Tutor",
+      "Jurado"
+    ],
+    "lineasInvestigacion": [
+      "Seguridad, Defensa Integral y Políticas Públicas",
+      "Gerencia Estratégica y Desarrollo Organizacional"
+    ],
+    "unidadesCurriculares": [
+      {
+        "id": "DCG-804",
+        "codigo": "DCG-804",
+        "nombre": "Políticas Públicas y Seguridad Estratégica",
+        "programa": "Doctorado en Ciencias Gerenciales",
+        "periodo": "2026-II"
+      }
+    ],
+    "tutoriasActivas": 0
+  },
+  {
+    "id": "PA-017",
+    "cedula": "V-11.832.490",
+    "nombres": "Oswaldo Vicente",
+    "apellidos": "Casanova Duque",
+    "telefono": "0416-7114820",
+    "correo": "oswaldo.casanova@unefa.edu.ve",
+    "gradoAcademico": "Doctorado",
+    "tituloProfesional": "Doctor en Derecho Constitucional",
+    "procedencia": "Interno",
+    "institucionOrigen": "",
+    "recaudosExterno": {
+      "fondoNegroTitulo": false,
+      "sintesisCurricular": false,
+      "copiaCedula": false,
+      "declaracionNoParentesco": false
+    },
+    "condicion": "Ordinario",
+    "disponible": true,
+    "programas": [
+      "Maestría en Ciencias Jurídicas"
+    ],
+    "roles": [
+      "Docente",
+      "Tutor",
+      "Jurado",
+      "Miembro de Comité Académico"
+    ],
+    "lineasInvestigacion": [
+      "Derecho Público y Constitucional"
+    ],
+    "unidadesCurriculares": [
+      {
+        "id": "MCJ-702",
+        "codigo": "MCJ-702",
+        "nombre": "Seminario de Investigación Jurídica",
+        "programa": "Maestría en Ciencias Jurídicas",
+        "periodo": "2026-II"
+      }
+    ],
+    "tutoriasActivas": 1
+  },
+  {
+    "id": "PA-018",
+    "cedula": "V-15.140.883",
+    "nombres": "Tibisay Andreína",
+    "apellidos": "Jaimes Pineda",
+    "telefono": "0424-7820911",
+    "correo": "tibisay.jaimes@unefa.edu.ve",
+    "gradoAcademico": "Maestría",
+    "tituloProfesional": "Magíster Scientiarum en Ciencias Jurídicas",
+    "procedencia": "Interno",
+    "institucionOrigen": "",
+    "recaudosExterno": {
+      "fondoNegroTitulo": false,
+      "sintesisCurricular": false,
+      "copiaCedula": false,
+      "declaracionNoParentesco": false
+    },
+    "condicion": "Contratado",
+    "disponible": true,
+    "programas": [
+      "Maestría en Ciencias Jurídicas"
+    ],
+    "roles": [
+      "Docente",
+      "Tutor",
+      "Jurado",
+      "Miembro de Comité Académico"
+    ],
+    "lineasInvestigacion": [
+      "Derecho Administrativo y Militar"
+    ],
+    "unidadesCurriculares": [
+      {
+        "id": "MCJ-703",
+        "codigo": "MCJ-703",
+        "nombre": "Derecho Administrativo y Contencioso",
+        "programa": "Maestría en Ciencias Jurídicas",
+        "periodo": "2026-II"
+      }
+    ],
+    "tutoriasActivas": 0
+  },
+  {
+    "id": "PA-019",
+    "cedula": "V-14.087.612",
+    "nombres": "Fabián Alejandro",
+    "apellidos": "Roa Sandoval",
+    "telefono": "0414-7256639",
+    "correo": "fabian.roa@correo.test",
+    "gradoAcademico": "Doctorado",
+    "tituloProfesional": "Doctor en Derecho Administrativo",
+    "procedencia": "Externo",
+    "institucionOrigen": "Universidad de Los Andes (ULA) — Núcleo Táchira",
+    "recaudosExterno": {
+      "fondoNegroTitulo": true,
+      "sintesisCurricular": true,
+      "copiaCedula": true,
+      "declaracionNoParentesco": false
+    },
+    "condicion": "Invitado",
+    "disponible": true,
+    "programas": [
+      "Maestría en Ciencias Jurídicas"
+    ],
+    "roles": [
+      "Docente",
+      "Tutor",
+      "Jurado"
+    ],
+    "lineasInvestigacion": [
+      "Derecho Administrativo y Militar",
+      "Derecho Público y Constitucional"
+    ],
+    "unidadesCurriculares": [
+      {
+        "id": "MCJ-704",
+        "codigo": "MCJ-704",
+        "nombre": "Seminario de Trabajo de Grado Jurídico",
+        "programa": "Maestría en Ciencias Jurídicas",
+        "periodo": "2026-II"
+      }
+    ],
+    "tutoriasActivas": 1
+  },
+  {
+    "id": "PA-020",
+    "cedula": "V-13.662.190",
+    "nombres": "Álvaro Enrique",
+    "apellidos": "Pacheco Durán",
+    "telefono": "0412-7149033",
+    "correo": "alvaro.pacheco@unefa.edu.ve",
+    "gradoAcademico": "Doctorado",
+    "tituloProfesional": "Doctor en Ciencias Ambientales",
+    "procedencia": "Interno",
+    "institucionOrigen": "",
+    "recaudosExterno": {
+      "fondoNegroTitulo": false,
+      "sintesisCurricular": false,
+      "copiaCedula": false,
+      "declaracionNoParentesco": false
+    },
+    "condicion": "Ordinario",
+    "disponible": true,
+    "programas": [
+      "Maestría en Gerencia Ambiental"
+    ],
+    "roles": [
+      "Docente",
+      "Tutor",
+      "Jurado",
+      "Miembro de Comité Académico"
+    ],
+    "lineasInvestigacion": [
+      "Desarrollo Sustentable y Ordenamiento Territorial",
+      "Gestión y Saneamiento Ambiental"
+    ],
+    "unidadesCurriculares": [
+      {
+        "id": "MGA-702",
+        "codigo": "MGA-702",
+        "nombre": "Seminario de Evaluación de Impacto Ambiental",
+        "programa": "Maestría en Gerencia Ambiental",
+        "periodo": "2026-II"
+      }
+    ],
+    "tutoriasActivas": 1
+  },
+  {
+    "id": "PA-021",
+    "cedula": "V-16.418.705",
+    "nombres": "Lilibeth del Valle",
+    "apellidos": "Castellanos Mora",
+    "telefono": "0416-7493120",
+    "correo": "lilibeth.castellanos@unefa.edu.ve",
+    "gradoAcademico": "Maestría",
+    "tituloProfesional": "Magíster en Gerencia Ambiental",
+    "procedencia": "Interno",
+    "institucionOrigen": "",
+    "recaudosExterno": {
+      "fondoNegroTitulo": false,
+      "sintesisCurricular": false,
+      "copiaCedula": false,
+      "declaracionNoParentesco": false
+    },
+    "condicion": "Contratado",
+    "disponible": true,
+    "programas": [
+      "Maestría en Gerencia Ambiental"
+    ],
+    "roles": [
+      "Docente",
+      "Tutor",
+      "Jurado"
+    ],
+    "lineasInvestigacion": [
+      "Gestión y Saneamiento Ambiental"
+    ],
+    "unidadesCurriculares": [
+      {
+        "id": "MGA-703",
+        "codigo": "MGA-703",
+        "nombre": "Legislación y Política Ambiental Venezolana",
+        "programa": "Maestría en Gerencia Ambiental",
+        "periodo": "2026-II"
+      }
+    ],
+    "tutoriasActivas": 2
+  },
+  {
+    "id": "PA-022",
+    "cedula": "V-14.920.538",
+    "nombres": "Renny Javier",
+    "apellidos": "Camargo Velasco",
+    "telefono": "0424-7112845",
+    "correo": "renny.camargo@correo.test",
+    "gradoAcademico": "Maestría",
+    "tituloProfesional": "Magíster en Ingeniería y Gestión Ambiental",
+    "procedencia": "Externo",
+    "institucionOrigen": "Universidad Nacional Experimental del Táchira (UNET)",
+    "recaudosExterno": {
+      "fondoNegroTitulo": true,
+      "sintesisCurricular": true,
+      "copiaCedula": true,
+      "declaracionNoParentesco": true
+    },
+    "condicion": "Invitado",
+    "disponible": true,
+    "programas": [
+      "Maestría en Gerencia Ambiental"
+    ],
+    "roles": [
+      "Docente",
+      "Jurado"
+    ],
+    "lineasInvestigacion": [
+      "Desarrollo Sustentable y Ordenamiento Territorial"
+    ],
+    "unidadesCurriculares": [],
+    "tutoriasActivas": 0
+  },
+  {
+    "id": "PA-023",
+    "cedula": "V-12.154.377",
+    "nombres": "Mireya Josefina",
+    "apellidos": "Orozco Useche",
+    "telefono": "0414-7508392",
+    "correo": "mireya.orozco@unefa.edu.ve",
+    "gradoAcademico": "Doctorado",
+    "tituloProfesional": "Doctora en Gerencia y Desarrollo Organizacional",
+    "procedencia": "Interno",
+    "institucionOrigen": "",
+    "recaudosExterno": {
+      "fondoNegroTitulo": false,
+      "sintesisCurricular": false,
+      "copiaCedula": false,
+      "declaracionNoParentesco": false
+    },
+    "condicion": "Ordinario",
+    "disponible": true,
+    "programas": [
+      "Maestría en Gerencia de Recursos Humanos",
+      "Doctorado en Ciencias Gerenciales"
+    ],
+    "roles": [
+      "Docente",
+      "Tutor",
+      "Jurado",
+      "Miembro de Comité Académico"
+    ],
+    "lineasInvestigacion": [
+      "Comportamiento Organizacional y Liderazgo",
+      "Gestión del Talento Humano"
+    ],
+    "unidadesCurriculares": [
+      {
+        "id": "MRH-702",
+        "codigo": "MRH-702",
+        "nombre": "Seminario de Comportamiento Organizacional",
+        "programa": "Maestría en Gerencia de Recursos Humanos",
+        "periodo": "2026-II"
+      }
+    ],
+    "tutoriasActivas": 1
+  },
+  {
+    "id": "PA-024",
+    "cedula": "V-15.873.429",
+    "nombres": "César Augusto",
+    "apellidos": "Salgado Nieto",
+    "telefono": "0412-7886514",
+    "correo": "cesar.salgado@correo.test",
+    "gradoAcademico": "Maestría",
+    "tituloProfesional": "Magíster en Relaciones Laborales y Talento Humano",
+    "procedencia": "Externo",
+    "institucionOrigen": "Universidad Católica del Táchira (UCAT)",
+    "recaudosExterno": {
+      "fondoNegroTitulo": true,
+      "sintesisCurricular": true,
+      "copiaCedula": true,
+      "declaracionNoParentesco": true
+    },
+    "condicion": "Invitado",
+    "disponible": true,
+    "programas": [
+      "Maestría en Gerencia de Recursos Humanos"
+    ],
+    "roles": [
+      "Docente",
+      "Tutor",
+      "Jurado"
+    ],
+    "lineasInvestigacion": [
+      "Gestión del Talento Humano"
+    ],
+    "unidadesCurriculares": [
+      {
+        "id": "MRH-703",
+        "codigo": "MRH-703",
+        "nombre": "Derecho Laboral y Seguridad Social",
+        "programa": "Maestría en Gerencia de Recursos Humanos",
+        "periodo": "2026-II"
+      }
+    ],
+    "tutoriasActivas": 2
+  },
+  {
+    "id": "PA-025",
+    "cedula": "V-10.491.860",
+    "nombres": "Gladys Marina",
+    "apellidos": "Escalona Labrador",
+    "telefono": "0416-7059412",
+    "correo": "gladys.escalona@unefa.edu.ve",
+    "gradoAcademico": "Postdoctorado",
+    "tituloProfesional": "Postdoctora en Ciencias Humanas y Gerencia",
+    "procedencia": "Interno",
+    "institucionOrigen": "",
+    "recaudosExterno": {
+      "fondoNegroTitulo": false,
+      "sintesisCurricular": false,
+      "copiaCedula": false,
+      "declaracionNoParentesco": false
+    },
+    "condicion": "Ordinario",
+    "disponible": true,
+    "programas": [
+      "Doctorado en Innovaciones Educativas",
+      "Maestría en Gerencia de Recursos Humanos"
+    ],
+    "roles": [
+      "Docente",
+      "Tutor",
+      "Jurado"
+    ],
+    "lineasInvestigacion": [
+      "Currículo, Didáctica y Gestión del Conocimiento",
+      "Comportamiento Organizacional y Liderazgo"
+    ],
+    "unidadesCurriculares": [
+      {
+        "id": "DIE-804",
+        "codigo": "DIE-804",
+        "nombre": "Currículo, Didáctica y Gestión del Conocimiento",
+        "programa": "Doctorado en Innovaciones Educativas",
+        "periodo": "2026-II"
+      }
+    ],
+    "tutoriasActivas": 0
   }
 ]

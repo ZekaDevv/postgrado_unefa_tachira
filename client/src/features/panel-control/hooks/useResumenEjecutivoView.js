@@ -1,69 +1,75 @@
-import { useMemo, useState } from 'react'
-import { generarAlertasNormativas } from '../utils/alertasEngine'
-import { computeProximasDefensas } from '../utils/resumenAgendaSelectors'
+import { useEffect, useMemo, useState } from 'react'
 import {
-  computeDistribucionProgramas,
-  computeKpisResumen,
-  computePipelineInvestigacion,
-} from '../utils/resumenSelectors'
+  buildProgramasSelectorCards,
+  computeAvanceInvestigacionesPrograma,
+  computeMetricasPrograma,
+  computeProximasDefensasHitosPrograma,
+  computeSituacionAcademicaPrograma,
+} from '../utils/panelControlSelectors'
 import { usePanelControlData } from './usePanelControlData'
+import { useProgramaSeleccionado } from './useProgramaSeleccionado'
 
 export function useResumenEjecutivoView() {
-  const { participantes, personalAcademico, investigaciones, atendidasMap } =
+  const { participantes, personalAcademico, investigaciones } =
     usePanelControlData()
-  const [nivelFilter, setNivelFilter] = useState('Todos')
-  const [isExportModalOpen, setIsExportModalOpen] = useState(false)
+  const { programaSeleccionado, seleccionarPrograma, limpiarPrograma } =
+    useProgramaSeleccionado()
+  const [isAnimated, setIsAnimated] = useState(false)
 
-  const kpis = useMemo(
-    () =>
-      computeKpisResumen({
-        participantes,
-        personalAcademico,
-        investigaciones,
-        nivelFilter,
-      }),
-    [participantes, personalAcademico, investigaciones, nivelFilter],
-  )
-
-  const pipelineEtapas = useMemo(
-    () => computePipelineInvestigacion(investigaciones, nivelFilter),
-    [investigaciones, nivelFilter],
-  )
-
-  const programasDistribucion = useMemo(
-    () =>
-      computeDistribucionProgramas(
-        participantes,
-        investigaciones,
-        nivelFilter,
-      ),
-    [participantes, investigaciones, nivelFilter],
-  )
-
-  const proximasDefensas = useMemo(
-    () => computeProximasDefensas(investigaciones, nivelFilter),
-    [investigaciones, nivelFilter],
-  )
-
-  const alertasPendientesCount = useMemo(() => {
-    const alertas = generarAlertasNormativas({
-      participantes,
-      personalAcademico,
-      investigaciones,
-      atendidasMap,
+  useEffect(() => {
+    const frameId = requestAnimationFrame(() => {
+      setIsAnimated(true)
     })
-    return alertas.filter((a) => !a.atendida).length
-  }, [participantes, personalAcademico, investigaciones, atendidasMap])
+    return () => cancelAnimationFrame(frameId)
+  }, [programaSeleccionado])
+
+  const selectorCards = useMemo(
+    () => buildProgramasSelectorCards({ participantes }),
+    [participantes],
+  )
+
+  const metricas = useMemo(
+    () =>
+      computeMetricasPrograma(
+        { participantes, personalAcademico, investigaciones },
+        programaSeleccionado,
+      ),
+    [participantes, personalAcademico, investigaciones, programaSeleccionado],
+  )
+
+  const avanceInvestigaciones = useMemo(
+    () =>
+      computeAvanceInvestigacionesPrograma(
+        investigaciones,
+        programaSeleccionado,
+      ),
+    [investigaciones, programaSeleccionado],
+  )
+
+  const situacionAcademica = useMemo(
+    () =>
+      computeSituacionAcademicaPrograma(participantes, programaSeleccionado),
+    [participantes, programaSeleccionado],
+  )
+
+  const proximasHitos = useMemo(
+    () =>
+      computeProximasDefensasHitosPrograma(
+        investigaciones,
+        programaSeleccionado,
+      ),
+    [investigaciones, programaSeleccionado],
+  )
 
   return {
-    nivelFilter,
-    setNivelFilter,
-    isExportModalOpen,
-    setIsExportModalOpen,
-    kpis,
-    pipelineEtapas,
-    programasDistribucion,
-    proximasDefensas,
-    alertasPendientesCount,
+    programaSeleccionado,
+    seleccionarPrograma,
+    limpiarPrograma,
+    selectorCards,
+    metricas,
+    avanceInvestigaciones,
+    situacionAcademica,
+    proximasHitos,
+    isAnimated,
   }
 }

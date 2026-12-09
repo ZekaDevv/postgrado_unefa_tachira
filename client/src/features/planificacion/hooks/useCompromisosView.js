@@ -6,23 +6,35 @@ import {
   sortCompromisos,
 } from '../utils/planificacionSelectors'
 
-export function useCompromisosView(compromisos) {
+export function useCompromisosView(compromisos, programaSeleccionado) {
   const [searchQuery, setSearchQuery] = useState('')
   const [origenFilter, setOrigenFilter] = useState('')
-  const [programaFilter, setProgramaFilter] = useState('')
   const [estadoFilter, setEstadoFilter] = useState('')
   const [onlyPendientesOVencidos, setOnlyPendientesOVencidos] = useState(false)
 
+  const countByPrograma = useMemo(() => {
+    const map = new Map()
+    for (const item of compromisos) {
+      map.set(item.programa, (map.get(item.programa) ?? 0) + 1)
+    }
+    return map
+  }, [compromisos])
+
+  const programCompromisos = useMemo(() => {
+    if (!programaSeleccionado) return []
+    return compromisos.filter((item) => item.programa === programaSeleccionado)
+  }, [compromisos, programaSeleccionado])
+
   const enriched = useMemo(() => {
-    return sortCompromisos(compromisos).map((item) => ({
+    return sortCompromisos(programCompromisos).map((item) => ({
       ...item,
       _estadoEfectivo: getEffectiveCompromisoEstado(item),
     }))
-  }, [compromisos])
+  }, [programCompromisos])
 
   const summary = useMemo(
-    () => computeCompromisosStats(compromisos),
-    [compromisos],
+    () => computeCompromisosStats(programCompromisos),
+    [programCompromisos],
   )
 
   const filteredCompromisos = useMemo(() => {
@@ -38,7 +50,6 @@ export function useCompromisosView(compromisos) {
         return false
       }
       if (origenFilter && item.origen !== origenFilter) return false
-      if (programaFilter && item.programa !== programaFilter) return false
       if (estadoFilter && item._estadoEfectivo !== estadoFilter) return false
       if (!query) return true
 
@@ -55,14 +66,12 @@ export function useCompromisosView(compromisos) {
     onlyPendientesOVencidos,
     searchQuery,
     origenFilter,
-    programaFilter,
     estadoFilter,
   ])
 
   const hasActiveFilters = Boolean(
     searchQuery.trim() ||
       origenFilter ||
-      programaFilter ||
       estadoFilter ||
       onlyPendientesOVencidos,
   )
@@ -70,18 +79,17 @@ export function useCompromisosView(compromisos) {
   const resetFilters = () => {
     setSearchQuery('')
     setOrigenFilter('')
-    setProgramaFilter('')
     setEstadoFilter('')
     setOnlyPendientesOVencidos(false)
   }
 
   return {
+    countByPrograma,
+    programTotalCount: programCompromisos.length,
     searchQuery,
     setSearchQuery,
     origenFilter,
     setOrigenFilter,
-    programaFilter,
-    setProgramaFilter,
     estadoFilter,
     setEstadoFilter,
     onlyPendientesOVencidos,

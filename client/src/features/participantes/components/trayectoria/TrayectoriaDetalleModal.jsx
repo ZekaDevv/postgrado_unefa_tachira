@@ -1,5 +1,14 @@
 import { useId, useRef } from 'react'
-import { GraduationCap, Languages, Mail, Pencil, Phone } from 'lucide-react'
+import {
+  AlertTriangle,
+  ArrowUpRight,
+  GraduationCap,
+  Languages,
+  Mail,
+  Pencil,
+  Phone,
+} from 'lucide-react'
+import { useNavigate } from 'react-router'
 import { Button } from '../../../../components/ui/Button'
 import { Modal } from '../../../../components/ui/Modal'
 import { ProgressBar } from '../../../../components/ui/ProgressBar'
@@ -8,21 +17,21 @@ import { REGLAS_NORMATIVAS } from '../../constants/participantesConstants'
 import {
   formatReconocidasLabel,
   getAlertasParticipante,
-  getApellidosYNombres,
   getPermanenciaResumen,
   getProgramaConfig,
 } from '../../utils/participantesSelectors'
 import {
-  AlertaPill,
   CondicionBadge,
   IdiomaBadge,
   PermanenciaBadge,
 } from '../shared/ParticipanteBadges'
+import { ParticipanteModalHeader } from '../shared/ParticipanteModalHeader'
 import { TrayectoriaAsignaturasTable } from './TrayectoriaAsignaturasTable'
 
 export function TrayectoriaDetalleModal({ participante, onClose, onEdit }) {
   const titleId = useId()
   const closeButtonRef = useRef(null)
+  const navigate = useNavigate()
   const isOpen = Boolean(participante)
 
   if (!participante) return null
@@ -51,56 +60,43 @@ export function TrayectoriaDetalleModal({ participante, onClose, onEdit }) {
       initialFocusRef={closeButtonRef}
       size="3xl"
     >
-      <Modal.Header className="py-4.5">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
-            <span className="font-mono font-medium tracking-wide text-ink tabular-nums">
-              {participante.expediente}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span className="font-mono text-ink-secondary tabular-nums">
-              {participante.cedula}
-            </span>
-            <span aria-hidden="true">·</span>
-            <CondicionBadge condicion={participante.condicionAcademica} />
-          </div>
-
-          <h2
-            id={titleId}
-            className="mt-1.5 font-serif text-xl font-semibold tracking-tight text-ink"
-          >
-            {getApellidosYNombres(participante)}
-          </h2>
-
-          <p className="mt-0.5 text-sm text-ink-secondary">
-            {participante.programa}{' '}
-            <span className="text-ink-muted">
-              · Cohorte {participante.cohorte}
-              {participante.terminoActual
-                ? ` · Término ${participante.terminoActual}`
-                : ''}
-            </span>
-          </p>
-        </div>
-
-        <Modal.CloseButton
-          ref={closeButtonRef}
-          onClick={onClose}
-          ariaLabel="Cerrar ficha de trayectoria"
-        />
-      </Modal.Header>
+      <ParticipanteModalHeader
+        titleId={titleId}
+        closeButtonRef={closeButtonRef}
+        onClose={onClose}
+        closeAriaLabel="Cerrar ficha de trayectoria"
+        participante={participante}
+        metaLine={`${participante.cedula} · ${participante.expediente}`}
+        programLine={`${participante.programa} · Cohorte ${participante.cohorte}${participante.terminoActual ? ` · Término ${participante.terminoActual}` : ''}`}
+        badges={<CondicionBadge condicion={participante.condicionAcademica} />}
+      />
 
       <Modal.Body className="space-y-5">
         {alertas.length > 0 && (
-          <div className="space-y-2" aria-label="Alertas académicas">
-            {alertas.map((alerta, index) => (
-              <AlertaPill
-                key={`${alerta.area}-${index}`}
-                nivel={alerta.nivel}
-                mensaje={alerta.mensaje}
-              />
-            ))}
-          </div>
+          <button
+            type="button"
+            onClick={() => {
+              onClose()
+              navigate(
+                `/panel-control/alertas-consultas?programa=${encodeURIComponent(participante.programa)}`,
+              )
+            }}
+            className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-warning-border bg-warning-bg px-4 py-3 text-left transition-colors hover:border-warning"
+          >
+            <div className="flex items-center gap-2.5 text-sm font-semibold text-warning">
+              <AlertTriangle size={16} strokeWidth={1.75} aria-hidden="true" />
+              <span>
+                Este participante presenta {alertas.length}{' '}
+                {alertas.length === 1 ? 'alerta activa' : 'alertas activas'} — Ver en Panel de Control
+              </span>
+            </div>
+            <ArrowUpRight
+              size={16}
+              strokeWidth={1.75}
+              aria-hidden="true"
+              className="shrink-0 text-warning"
+            />
+          </button>
         )}
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">

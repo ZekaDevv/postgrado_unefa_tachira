@@ -1,10 +1,3 @@
-import {
-  BookOpen,
-  CheckCircle2,
-  Clock,
-  FileCheck2,
-  UserCheck,
-} from 'lucide-react'
 import { Button } from '../../../../components/ui/Button'
 import { Modal } from '../../../../components/ui/Modal'
 import { cn } from '../../../../utils/cn'
@@ -12,31 +5,47 @@ import {
   getApellidosYNombres,
   getNombreCompleto,
 } from '../../../../utils/personFormatters'
+import { PersonaAvatar } from '../../../personal-academico/components/shared/PersonaAvatar'
 import { getReglasNivel } from '../../utils/investigacionSelectors'
 import { ExpedienteHistorialSection } from './ExpedienteHistorialSection'
-import { InvestigacionEstadoBadge } from './InvestigacionEstadoBadge'
 
-function CheckItem({ ok, label }) {
+const ETAPA_FORMAL_MAP = {
+  'Propuesta en Comité': 'Propuesta en comité',
+  'Tema Aprobado': 'Tema aprobado',
+  'Proyecto en Desarrollo': 'Proyecto en desarrollo',
+  'Proyecto Consignado': 'Proyecto consignado',
+  'Jurado por Designar': 'Jurado por designar',
+  'Proyecto en Revisión': 'Proyecto en revisión',
+  'Correcciones de Proyecto': 'Correcciones de proyecto',
+  'Rústico en Revisión': 'Rústico en revisión',
+  'Entrevista Privada': 'Entrevista privada',
+  'Apto para Defensa': 'Apto para defensa',
+  'Defensa Programada': 'Defensa programada',
+  'Suspendida / Reprogramada': 'Suspendida y reprogramada',
+  'Aprobado (Pend. Tomo)': 'Pendiente de tomo corregido (10 días)',
+  'Cerrado / Consignado': 'Cerrado y consignado en Secretaría',
+  'No Aprobado': 'No aprobado',
+}
+
+function CampoFicha({ label, children, mono = false, accent = null }) {
   return (
-    <div className="flex items-center gap-2 text-xs">
-      {ok ? (
-        <CheckCircle2
-          size={14}
-          strokeWidth={1.75}
-          aria-hidden="true"
-          className="shrink-0 text-success"
-        />
-      ) : (
-        <Clock
-          size={14}
-          strokeWidth={1.75}
-          aria-hidden="true"
-          className="shrink-0 text-ink-muted"
-        />
-      )}
-      <span className={cn(ok ? 'font-medium text-ink' : 'text-ink-muted')}>
+    <div>
+      <p className="text-xs font-medium tracking-wide text-ink-muted uppercase">
         {label}
-      </span>
+      </p>
+      <p
+        className={cn(
+          'mt-0.5 text-sm font-medium',
+          accent === 'danger'
+            ? 'text-danger'
+            : accent === 'accent'
+              ? 'text-accent'
+              : 'text-ink',
+          mono && 'font-mono tabular-nums',
+        )}
+      >
+        {children}
+      </p>
     </div>
   )
 }
@@ -47,9 +56,18 @@ export function ExpedienteDetalleModal({ expediente, onClose, onEdit }) {
 
   const reglas = getReglasNivel(expediente.nivel)
   const participanteNombre = getApellidosYNombres(expediente.participante)
-  const tutorNombre = expediente.tutor
-    ? getNombreCompleto(expediente.tutor)
+  const tutor = expediente.tutor
+  const tutorTexto = tutor
+    ? `${tutor.gradoAcademico ? `${tutor.gradoAcademico} · ` : ''}${getNombreCompleto(tutor)}`
     : 'Sin tutor asignado'
+  const etapaTexto = ETAPA_FORMAL_MAP[expediente.estado] ?? expediente.estado
+  const etapaAccent =
+    expediente.estado === 'No Aprobado'
+      ? 'danger'
+      : expediente.estado === 'Cerrado / Consignado' ||
+          expediente.estado === 'Proyecto Consignado'
+        ? 'accent'
+        : null
 
   return (
     <Modal
@@ -59,114 +77,145 @@ export function ExpedienteDetalleModal({ expediente, onClose, onEdit }) {
       ariaLabelledBy="expediente-detalle-title"
     >
       <Modal.Header>
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-[var(--radius-xs)] border border-edge bg-surface-subtle px-2 py-0.5 font-mono text-xs font-semibold text-ink tabular-nums">
-              {expediente.codigo}
-            </span>
-            <InvestigacionEstadoBadge estado={expediente.estado} />
-          </div>
-          <h2
-            id="expediente-detalle-title"
-            className="mt-2 font-serif text-xl font-semibold text-ink"
-          >
-            {expediente.titulo}
-          </h2>
-          <p className="mt-1 text-xs text-ink-secondary">
-            {expediente.tipoProducto} · {expediente.programa}
-          </p>
-        </div>
+        <h2
+          id="expediente-detalle-title"
+          className="font-serif text-xl font-semibold text-ink"
+        >
+          Ficha de Expediente · {expediente.codigo}
+        </h2>
         <Modal.CloseButton onClick={onClose} />
       </Modal.Header>
 
       <Modal.Body className="space-y-5">
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <section className="rounded-[var(--radius-lg)] border border-edge bg-surface-subtle/40 p-3.5">
-            <p className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-ink-secondary uppercase">
-              <UserCheck size={14} strokeWidth={1.75} aria-hidden="true" />
-              <span>Participante</span>
-            </p>
-            <p className="mt-1.5 text-sm font-semibold text-ink">
-              {participanteNombre}
-            </p>
-            <p className="mt-0.5 font-mono text-xs text-ink-muted tabular-nums">
-              {expediente.participante?.cedula} ·{' '}
-              {expediente.participante?.expediente || 'Sin exp.'} · Cohorte{' '}
-              {expediente.participante?.cohorte || '—'}
-            </p>
-          </section>
+        <section className="flex flex-col gap-5 sm:flex-row sm:items-start">
+          <PersonaAvatar
+            foto={
+              expediente.participante?.fotoUrl ?? expediente.participante?.foto
+            }
+            nombres={expediente.participante?.nombres}
+            apellidos={expediente.participante?.apellidos}
+            cedula={expediente.participante?.cedula}
+            size="lg"
+          />
 
-          <section className="rounded-[var(--radius-lg)] border border-edge bg-surface-subtle/40 p-3.5">
-            <p className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-ink-secondary uppercase">
-              <BookOpen size={14} strokeWidth={1.75} aria-hidden="true" />
-              <span>Clasificación Metodológica</span>
-            </p>
-            <p className="mt-1.5 text-sm font-medium text-ink">
-              {expediente.lineaInvestigacion}
-            </p>
-            <p className="mt-0.5 text-xs text-ink-secondary">
-              Modalidad:{' '}
-              {expediente.modalidadMetodologica || 'Investigación de Campo'}
-            </p>
-          </section>
-        </div>
-
-        <section className="rounded-[var(--radius-lg)] border border-edge bg-surface p-4">
-          <h3 className="flex items-center gap-2 text-xs font-semibold tracking-wider text-ink-secondary uppercase">
-            <FileCheck2 size={14} strokeWidth={1.75} aria-hidden="true" />
-            <span>Prerrequisitos, Consignación y Tutoría</span>
-          </h3>
-
-          <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="space-y-2">
-              <CheckItem
-                ok={Boolean(expediente.proyecto?.prerrequisitosVerificados)}
-                label="Prerrequisitos académicos e idioma verificados"
-              />
-              <CheckItem
-                ok={Boolean(expediente.proyecto?.autorizacionEscritaTutor)}
-                label="Autorización escrita del tutor consignada"
-              />
-              <div className="pt-1 text-xs text-ink-secondary tabular-nums">
-                Extensión:{' '}
-                <strong className="text-ink">
-                  {expediente.proyecto?.paginas ?? 0} /{' '}
-                  {reglas.maxPaginasProyecto} págs.
-                </strong>{' '}
-                · Anillados:{' '}
-                <strong className="text-ink">
-                  {expediente.proyecto?.ejemplaresConsignados ?? 0} /{' '}
-                  {reglas.ejemplaresProyecto}
-                </strong>
-              </div>
-            </div>
-
-            <div className="rounded-[var(--radius-md)] border border-edge bg-surface-subtle/50 p-3">
-              <p className="text-xs font-medium text-ink-muted">Tutor Actual</p>
-              <p className="mt-0.5 text-sm font-semibold text-ink">
-                {tutorNombre}
-              </p>
-              {expediente.tutor && (
-                <p className="mt-0.5 text-xs text-ink-secondary">
-                  {expediente.tutor.gradoAcademico} ·{' '}
-                  {expediente.tutor.procedencia}
-                  {expediente.tutor.institucionOrigen
-                    ? ` (${expediente.tutor.institucionOrigen})`
-                    : ''}
-                </p>
-              )}
-            </div>
+          <div className="grid flex-1 grid-cols-1 gap-4 sm:grid-cols-2">
+            <CampoFicha label="Cédula" mono>
+              {expediente.participante?.cedula || '—'}
+            </CampoFicha>
+            <CampoFicha label="Participante">{participanteNombre}</CampoFicha>
+            <CampoFicha label="Programa académico">
+              {expediente.programa}
+            </CampoFicha>
+            <CampoFicha label="Etapa actual" accent={etapaAccent}>
+              {etapaTexto}
+            </CampoFicha>
           </div>
         </section>
 
-        <ExpedienteHistorialSection expediente={expediente} />
+        <section className="space-y-4 border-t border-edge pt-5">
+          <h3 className="text-xs font-semibold tracking-wider text-ink-muted uppercase">
+            Datos de la Investigación
+          </h3>
 
-        {expediente.observaciones && (
-          <div className="rounded-[var(--radius-md)] border border-edge bg-surface-subtle/40 px-3.5 py-2.5 text-xs text-ink-secondary">
-            <span className="font-semibold text-ink">Observaciones: </span>
-            {expediente.observaciones}
+          <CampoFicha label="Título del trabajo">
+            {expediente.titulo}
+          </CampoFicha>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <CampoFicha label="Línea de investigación">
+              {expediente.lineaInvestigacion}
+            </CampoFicha>
+            <CampoFicha label="Modalidad metodológica">
+              {expediente.modalidadMetodologica || 'Investigación de Campo'}
+            </CampoFicha>
+            <CampoFicha label="Producto académico">
+              {expediente.tipoProducto}
+            </CampoFicha>
           </div>
-        )}
+        </section>
+
+        <section className="space-y-4 border-t border-edge pt-5">
+          <h3 className="text-xs font-semibold tracking-wider text-ink-muted uppercase">
+            Control y Consignación
+          </h3>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <CampoFicha label="Extensión registrada" mono>
+              {expediente.proyecto?.paginas ?? 0} de {reglas.maxPaginasProyecto}{' '}
+              páginas
+            </CampoFicha>
+            <CampoFicha label="Ejemplares consignados" mono>
+              {expediente.proyecto?.ejemplaresConsignados ?? 0} de{' '}
+              {reglas.ejemplaresProyecto} ejemplares anillados
+            </CampoFicha>
+            <CampoFicha label="Estado de prerrequisitos">
+              {expediente.proyecto?.prerrequisitosVerificados
+                ? 'Verificados'
+                : 'Pendientes'}
+            </CampoFicha>
+          </div>
+        </section>
+
+        <section className="space-y-3 border-t border-edge pt-5">
+          <h3 className="text-xs font-semibold tracking-wider text-ink-muted uppercase">
+            Cartilla de Tutoría
+          </h3>
+
+          <div className="flex flex-col gap-3 rounded-[var(--radius-md)] border border-edge bg-surface p-3.5 sm:flex-row sm:items-center">
+            <PersonaAvatar
+              foto={tutor?.fotoUrl ?? tutor?.foto}
+              nombres={tutor?.nombres}
+              apellidos={tutor?.apellidos}
+              cedula={tutor?.cedula}
+              size="md"
+            />
+            <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-4">
+              <CampoFicha label="Tutor asignado">{tutorTexto}</CampoFicha>
+              <CampoFicha label="Cédula" mono>
+                {tutor?.cedula || '—'}
+              </CampoFicha>
+              <CampoFicha label="Vinculación">
+                {tutor?.procedencia || '—'}
+              </CampoFicha>
+              <CampoFicha label="Autorización escrita">
+                {expediente.proyecto?.autorizacionEscritaTutor
+                  ? 'Consignada'
+                  : 'Pendiente'}
+              </CampoFicha>
+            </div>
+          </div>
+
+          {(expediente.historialTutores?.length ?? 0) > 0 && (
+            <div className="overflow-x-auto rounded-[var(--radius-md)] border border-edge">
+              <table className="w-full border-collapse text-left">
+                <thead className="border-b border-edge bg-surface-subtle text-xs font-medium tracking-wide text-ink-muted uppercase">
+                  <tr>
+                    <th className="px-3 py-2">Tutor anterior</th>
+                    <th className="px-3 py-2">Período</th>
+                    <th className="px-3 py-2">Motivo</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-edge text-sm text-ink">
+                  {expediente.historialTutores.map((item, idx) => (
+                    <tr key={`${item.personalId}-${idx}`}>
+                      <td className="px-3 py-2 font-medium">
+                        {item.gradoAcademico
+                          ? `${item.gradoAcademico} · ${item.nombreCompleto}`
+                          : item.nombreCompleto}
+                      </td>
+                      <td className="px-3 py-2 font-mono whitespace-nowrap tabular-nums">
+                        {item.fechaInicio || '—'} — {item.fechaFin || '—'}
+                      </td>
+                      <td className="px-3 py-2">{item.motivoCambio}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+
+        <ExpedienteHistorialSection expediente={expediente} />
       </Modal.Body>
 
       <Modal.Footer>

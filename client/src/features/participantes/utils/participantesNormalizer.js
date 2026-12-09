@@ -60,6 +60,7 @@ export function normalizeParticipanteRecord(record) {
     cedula: String(record.cedula ?? '').trim(),
     nombres: String(record.nombres ?? '').trim(),
     apellidos: String(record.apellidos ?? '').trim(),
+    fotoUrl: String(record.fotoUrl ?? '').trim(),
     telefono: normalizeVenezuelanPhonePrefix(record.telefono),
     correo: String(record.correo ?? '').trim(),
     origenTitulo,

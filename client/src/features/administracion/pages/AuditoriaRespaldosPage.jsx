@@ -1,8 +1,6 @@
 import { useState } from 'react'
-import { DatabaseBackup, FileDown, History } from 'lucide-react'
+import { FileDown } from 'lucide-react'
 import { Button } from '../../../components/ui/Button'
-import { CollapsibleSummary } from '../../../components/ui/CollapsibleSummary'
-import { cn } from '../../../utils/cn'
 import { useAuth } from '../../auth/hooks/useAuth'
 import { AuditoriaDetalleModal } from '../components/auditoria/AuditoriaDetalleModal'
 import { AuditoriaFiltersBar } from '../components/auditoria/AuditoriaFiltersBar'
@@ -35,15 +33,13 @@ export function AuditoriaRespaldosPage() {
     setModuloFilter,
     accionFilter,
     setAccionFilter,
-    resultadoFilter,
-    setResultadoFilter,
+    fechaFilter,
+    setFechaFilter,
     filteredAuditoria,
-    summary,
     hasActiveFilters,
     resetFilters,
-  } = useAuditoriaRespaldosView(auditoria, respaldos)
+  } = useAuditoriaRespaldosView(auditoria)
 
-  const [isSummaryOpen, setIsSummaryOpen] = useState(true)
   const [viewingEventId, setViewingEventId] = useState(null)
   const [isExportOpen, setIsExportOpen] = useState(false)
 
@@ -54,20 +50,18 @@ export function AuditoriaRespaldosPage() {
   const tabs = [
     {
       id: 'auditoria',
-      label: 'Historial de Cambios',
-      icon: History,
+      label: 'Registro de Auditoría',
       count: auditoria.length,
     },
     {
       id: 'respaldos',
-      label: 'Respaldo y Recuperación',
-      icon: DatabaseBackup,
+      label: 'Respaldos del Sistema',
       count: respaldos.length,
     },
   ]
 
   return (
-    <div className="mx-auto w-full max-w-[1440px] space-y-4">
+    <div className="mx-auto w-full max-w-[1440px] space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <h1 className="font-serif text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
           Auditoría y Respaldos
@@ -86,63 +80,8 @@ export function AuditoriaRespaldosPage() {
               <span>Exportar Bitácora</span>
             </Button>
           )}
-
-          {activeTab === 'auditoria' && (
-            <Button
-              variant="primary"
-              size="md"
-              onClick={() => setActiveTab('respaldos')}
-              className="shrink-0"
-            >
-              <DatabaseBackup size={16} strokeWidth={1.75} aria-hidden="true" />
-              <span>Ir a Respaldos</span>
-            </Button>
-          )}
         </div>
       </div>
-
-      <CollapsibleSummary
-        panelId="admin-auditoria-resumen"
-        ariaLabel="Resumen de auditoría y respaldos del sistema"
-        title="Resumen de trazabilidad y resguardo"
-        collapsedText={`Eventos: ${summary.totalEventos} · Hoy: ${summary.accionesHoy} · Respaldos: ${summary.totalRespaldos} · Último: ${summary.ultimoRespaldo}`}
-        isOpen={isSummaryOpen}
-        onToggle={() => setIsSummaryOpen((prev) => !prev)}
-      >
-        <div className="px-4 py-3">
-          <p className="text-xs font-medium text-ink-muted">
-            Eventos Registrados
-          </p>
-          <p className="mt-0.5 text-xl font-bold tracking-tight text-ink tabular-nums">
-            {summary.totalEventos}
-          </p>
-        </div>
-        <div className="px-4 py-3">
-          <p className="text-xs font-medium text-ink-muted">Acciones de Hoy</p>
-          <p className="mt-0.5 text-xl font-bold tracking-tight text-info tabular-nums">
-            {summary.accionesHoy}
-          </p>
-        </div>
-        <div className="px-4 py-3">
-          <p className="text-xs font-medium text-ink-muted">
-            Alertas / Denegados
-          </p>
-          <p
-            className={cn(
-              'mt-0.5 text-xl font-bold tracking-tight tabular-nums',
-              summary.denegados > 0 ? 'text-warning' : 'text-ink',
-            )}
-          >
-            {summary.denegados}
-          </p>
-        </div>
-        <div className="px-4 py-3">
-          <p className="text-xs font-medium text-ink-muted">Último Respaldo</p>
-          <p className="mt-0.5 font-mono text-base font-bold tracking-tight text-success tabular-nums">
-            {summary.ultimoRespaldo}
-          </p>
-        </div>
-      </CollapsibleSummary>
 
       <SectionTabs
         tabs={tabs}
@@ -152,7 +91,7 @@ export function AuditoriaRespaldosPage() {
       />
 
       {activeTab === 'auditoria' && (
-        <>
+        <div className="space-y-4">
           <AuditoriaFiltersBar
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
@@ -160,8 +99,8 @@ export function AuditoriaRespaldosPage() {
             onModuloChange={setModuloFilter}
             accionFilter={accionFilter}
             onAccionChange={setAccionFilter}
-            resultadoFilter={resultadoFilter}
-            onResultadoChange={setResultadoFilter}
+            fechaFilter={fechaFilter}
+            onFechaChange={setFechaFilter}
             filteredCount={filteredAuditoria.length}
             totalCount={auditoria.length}
             hasActiveFilters={hasActiveFilters}
@@ -174,7 +113,7 @@ export function AuditoriaRespaldosPage() {
             onResetFilters={resetFilters}
             onView={setViewingEventId}
           />
-        </>
+        </div>
       )}
 
       {activeTab === 'respaldos' && (
@@ -195,7 +134,6 @@ export function AuditoriaRespaldosPage() {
         isOpen={isExportOpen}
         onClose={() => setIsExportOpen(false)}
         title="Exportar Bitácora de Auditoría"
-        description={`${filteredAuditoria.length} eventos seleccionados según filtros actuales.`}
         columnsConfig={AUDITORIA_EXPORT_COLUMNS}
         registros={filteredAuditoria}
         extractValue={extractAuditoriaExportValue}

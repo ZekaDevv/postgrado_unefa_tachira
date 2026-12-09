@@ -16,12 +16,19 @@ import { ChecklistToggleItem } from '../shared/ChecklistToggleItem'
 import { AdmisionIdentificacionFields } from './AdmisionIdentificacionFields'
 import { AdmisionPostulacionFields } from './AdmisionPostulacionFields'
 
-export function AdmisionFormModal({ participante, onClose, onSave }) {
+export function AdmisionFormModal({
+  participante,
+  defaultPrograma = '',
+  onClose,
+  onSave,
+}) {
   const titleId = useId()
   const closeButtonRef = useRef(null)
   const isEditing = Boolean(participante)
 
-  const [form, setForm] = useState(() => buildInitialAdmisionForm(participante))
+  const [form, setForm] = useState(() =>
+    buildInitialAdmisionForm(participante, defaultPrograma),
+  )
   const [errors, setErrors] = useState({})
 
   const programaCfg = getProgramaConfig(form.programa)
@@ -53,9 +60,15 @@ export function AdmisionFormModal({ participante, onClose, onSave }) {
       return next
     })
     setErrors((prev) => {
-      if (!prev[key]) return prev
+      const errorKey =
+        key === 'cedulaPrefijo' || key === 'cedulaNumero'
+          ? 'cedula'
+          : key === 'telefonoCodigo' || key === 'telefonoNumero'
+            ? 'telefono'
+            : key
+      if (!prev[errorKey]) return prev
       const next = { ...prev }
-      delete next[key]
+      delete next[errorKey]
       return next
     })
   }

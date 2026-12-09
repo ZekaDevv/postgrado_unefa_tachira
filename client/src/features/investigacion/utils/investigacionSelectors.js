@@ -217,6 +217,22 @@ export function filterExpedientesPorFase(expedientes, fase) {
   return expedientes.filter((exp) => exp.fase === fase)
 }
 
+export function isInvestigacionDefensaProgramada(exp) {
+  return (
+    exp?.estado === 'Defensa Programada' ||
+    exp?.estado === 'Suspendida / Reprogramada'
+  )
+}
+
+export function isInvestigacionAprobada(exp) {
+  return (
+    exp?.estado === 'Aprobado (Pend. Tomo)' ||
+    exp?.estado === 'Cerrado / Consignado' ||
+    exp?.veredicto?.resultado === 'Aprobado' ||
+    exp?.veredicto?.resultado === 'Aprobado con Mención'
+  )
+}
+
 export function filterExpedientes(
   expedientes,
   { fase = '', searchQuery = '', programaFilter = '', estadoFilter = '', soloAlertas = false } = {},

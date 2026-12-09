@@ -1,14 +1,24 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { ClipboardCheck, FileDown, UserPlus } from 'lucide-react'
 import { Button } from '../../../components/ui/Button'
-import { CollapsibleSummary } from '../../../components/ui/CollapsibleSummary'
+import {
+  ProgramScopeBar,
+  ProgramScopeGrid,
+} from '../../../components/ui/ProgramScopeSelector'
 import { cn } from '../../../utils/cn'
 import { AdmisionDetalleModal } from '../components/admision/AdmisionDetalleModal'
 import { AdmisionFiltersBar } from '../components/admision/AdmisionFiltersBar'
 import { AdmisionFormModal } from '../components/admision/AdmisionFormModal'
+import { AdmisionSummaryBar } from '../components/admision/AdmisionSummaryBar'
 import { AdmisionTable } from '../components/admision/AdmisionTable'
 import { ExportarAdmisionModal } from '../components/admision/ExportarAdmisionModal'
+import { useAdmisionRowSelection } from '../hooks/useAdmisionRowSelection'
 import { useAdmisionView } from '../hooks/useAdmisionView'
+import {
+  PROGRAMAS_SCOPE_OPTIONS,
+  buildParticipantesProgramGroups,
+  useParticipanteProgramaScope,
+} from '../hooks/useParticipanteProgramaScope'
 import { useParticipantes } from '../hooks/useParticipantes'
 
 export function AdmisionIngresoPage() {
@@ -21,27 +31,59 @@ export function AdmisionIngresoPage() {
   } = useParticipantes()
 
   const {
+    programaSeleccionado,
+    nivelPrograma,
+    seleccionarPrograma,
+    limpiarPrograma,
+  } = useParticipanteProgramaScope()
+
+  const {
+    countByPrograma,
+    programList,
+    programTotalCount,
     searchQuery,
     setSearchQuery,
-    programaFilter,
-    setProgramaFilter,
     estadoFilter,
     setEstadoFilter,
     origenFilter,
     setOrigenFilter,
-    onlyEnProceso,
-    setOnlyEnProceso,
+    activeSummaryKey,
+    toggleSummaryFilter,
     summary,
     filteredList,
     hasActiveFilters,
     resetFilters,
-  } = useAdmisionView(participantes)
+  } = useAdmisionView(participantes, programaSeleccionado)
+
+  const {
+    selectedIds,
+    headerCheckboxRef,
+    allVisibleSelected,
+    toggleSelectAll,
+    toggleSelectRow,
+    clearSelection,
+  } = useAdmisionRowSelection(filteredList)
 
   const [isSummaryOpen, setIsSummaryOpen] = useState(true)
   const [viewingId, setViewingId] = useState(null)
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [editingId, setEditingId] = useState(null)
   const [isExportOpen, setIsExportOpen] = useState(false)
+
+  const programGroups = useMemo(
+    () => buildParticipantesProgramGroups(countByPrograma, 'postulaciones'),
+    [countByPrograma],
+  )
+
+  if (!programaSeleccionado) {
+    return (
+      <ProgramScopeGrid
+        title="Admisión e Ingreso"
+        groups={programGroups}
+        onSelect={seleccionarPrograma}
+      />
+    )
+  }
 
   const viewingParticipante = viewingId
     ? (participantes.find((item) => item.id === viewingId) ?? null)
@@ -50,6 +92,8 @@ export function AdmisionIngresoPage() {
   const editingParticipante = editingId
     ? (participantes.find((item) => item.id === editingId) ?? null)
     : null
+
+  const isEnProcesoActive = activeSummaryKey === 'enProceso'
 
   const handleOpenCreate = () => {
     setEditingId(null)
@@ -78,18 +122,16 @@ export function AdmisionIngresoPage() {
   return (
     <div className="mx-auto w-full max-w-[1440px] space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="font-serif text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-            Admisión e Ingreso
-          </h1>
-        </div>
+        <h1 className="font-serif text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+          Admisión e Ingreso
+        </h1>
 
         <div className="flex flex-wrap items-center gap-2">
           <Button
-            variant={onlyEnProceso ? 'accent' : 'secondary'}
+            variant={isEnProcesoActive ? 'accent' : 'secondary'}
             size="md"
-            onClick={() => setOnlyEnProceso((prev) => !prev)}
-            aria-pressed={onlyEnProceso}
+            onClick={() => toggleSummaryFilter('enProceso')}
+            aria-pressed={isEnProcesoActive}
             className="shrink-0"
           >
             <ClipboardCheck size={16} strokeWidth={1.75} aria-hidden="true" />
@@ -97,7 +139,7 @@ export function AdmisionIngresoPage() {
             <span
               className={cn(
                 'ml-0.5 rounded-[var(--radius-xs)] px-1.5 py-0.5 font-mono text-xs font-semibold tabular-nums',
-                onlyEnProceso
+                isEnProcesoActive
                   ? 'bg-on-accent/15 text-on-accent'
                   : 'bg-info-bg text-info',
               )}
@@ -110,11 +152,16 @@ export function AdmisionIngresoPage() {
             variant="secondary"
             size="md"
             onClick={() => setIsExportOpen(true)}
-            disabled={filteredList.length === 0}
+            disabled={programList.length === 0}
             className="shrink-0"
           >
             <FileDown size={16} strokeWidth={1.75} aria-hidden="true" />
-            <span>Exportar Reporte</span>
+            <span>Exportar Listado</span>
+            {selectedIds.length > 0 && (
+              <span className="ml-1 rounded-[var(--radius-xs)] bg-accent-subtle px-1.5 py-0.5 font-mono text-xs font-semibold text-accent tabular-nums">
+                {selectedIds.length}
+              </span>
+            )}
           </Button>
 
           <Button
@@ -129,73 +176,54 @@ export function AdmisionIngresoPage() {
         </div>
       </div>
 
-      <CollapsibleSummary
-        panelId="admision-resumen-panel"
-        ariaLabel="Resumen estadístico de admisión e ingreso"
-        title="Resumen de admisión"
-        collapsedText={`Total: ${summary.total} · En proceso: ${summary.enProceso} · Entrevistas: ${summary.entrevistas} · Recaudos incompletos: ${summary.recaudosPendientes}`}
+      <ProgramScopeBar
+        badgeLabel={nivelPrograma}
+        selectedValue={programaSeleccionado}
+        selectedLabel={programaSeleccionado}
+        options={PROGRAMAS_SCOPE_OPTIONS}
+        onSelect={(prog) => {
+          seleccionarPrograma(prog)
+          resetFilters()
+          clearSelection()
+        }}
+        onClear={() => {
+          limpiarPrograma()
+          resetFilters()
+          clearSelection()
+        }}
+      />
+
+      <AdmisionSummaryBar
+        programaSeleccionado={programaSeleccionado}
+        summary={summary}
+        activeSummaryKey={activeSummaryKey}
+        onToggleFilter={toggleSummaryFilter}
         isOpen={isSummaryOpen}
-        onToggle={() => setIsSummaryOpen((prev) => !prev)}
-      >
-        <div className="px-4 py-3">
-          <p className="text-xs font-medium text-ink-muted">
-            En Proceso de Admisión
-          </p>
-          <p className="mt-0.5 text-xl font-bold tracking-tight text-ink tabular-nums">
-            {summary.enProceso}{' '}
-            <span className="text-xs font-normal text-ink-muted">
-              de {summary.total} registros
-            </span>
-          </p>
-        </div>
-        <div className="px-4 py-3">
-          <p className="text-xs font-medium text-ink-muted">
-            Entrevistas Programadas
-          </p>
-          <p className="mt-0.5 text-xl font-bold tracking-tight text-info tabular-nums">
-            {summary.entrevistas}
-          </p>
-        </div>
-        <div className="px-4 py-3">
-          <p className="text-xs font-medium text-ink-muted">
-            Recaudos Incompletos
-          </p>
-          <p
-            className={cn(
-              'mt-0.5 text-xl font-bold tracking-tight tabular-nums',
-              summary.recaudosPendientes > 0 ? 'text-warning' : 'text-ink',
-            )}
-          >
-            {summary.recaudosPendientes}
-          </p>
-        </div>
-        <div className="px-4 py-3">
-          <p className="text-xs font-medium text-ink-muted">
-            Ingresos Formalizados
-          </p>
-          <p className="mt-0.5 text-xl font-bold tracking-tight text-success tabular-nums">
-            {summary.admitidos}
-          </p>
-        </div>
-      </CollapsibleSummary>
+        onToggleOpen={() => setIsSummaryOpen((prev) => !prev)}
+      />
 
       <AdmisionFiltersBar
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
-        programaFilter={programaFilter}
-        onProgramaChange={setProgramaFilter}
         estadoFilter={estadoFilter}
         onEstadoChange={setEstadoFilter}
         origenFilter={origenFilter}
         onOrigenChange={setOrigenFilter}
         filteredCount={filteredList.length}
-        totalCount={participantes.length}
+        totalCount={programTotalCount}
+        selectedCount={selectedIds.length}
+        onClearSelection={clearSelection}
         hasActiveFilters={hasActiveFilters}
         onResetFilters={resetFilters}
       />
 
       <AdmisionTable
         items={filteredList}
+        selectedIds={selectedIds}
+        headerCheckboxRef={headerCheckboxRef}
+        allVisibleSelected={allVisibleSelected}
+        onToggleSelectAll={toggleSelectAll}
+        onToggleSelectRow={toggleSelectRow}
         hasActiveFilters={hasActiveFilters}
         onResetFilters={resetFilters}
         onView={setViewingId}
@@ -215,8 +243,9 @@ export function AdmisionIngresoPage() {
 
       {isFormOpen && (
         <AdmisionFormModal
-          key={editingId ?? 'nuevo-aspirante'}
+          key={editingId ?? `nuevo-aspirante-${programaSeleccionado}`}
           participante={editingParticipante}
+          defaultPrograma={programaSeleccionado}
           onClose={handleCloseForm}
           onSave={handleSaveForm}
         />
@@ -225,7 +254,11 @@ export function AdmisionIngresoPage() {
       <ExportarAdmisionModal
         isOpen={isExportOpen}
         onClose={() => setIsExportOpen(false)}
-        registros={filteredList}
+        programaLabel={programaSeleccionado}
+        allRegistros={programList}
+        filteredRegistros={filteredList}
+        selectedIds={selectedIds}
+        onClearSelection={clearSelection}
       />
     </div>
   )

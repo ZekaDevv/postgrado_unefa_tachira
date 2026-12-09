@@ -209,8 +209,8 @@ export function OrigenTituloBadge({ origen, className }) {
     origen === 'UNEFA'
       ? 'Egresado UNEFA'
       : origen === 'Extranjero'
-        ? 'Univ. Extranjera'
-        : 'Univ. Nacional'
+        ? 'Universidad Extranjera'
+        : 'Universidad Nacional'
 
   return <Badge className={cn(style, className)}>{label}</Badge>
 }

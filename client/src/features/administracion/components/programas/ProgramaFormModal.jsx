@@ -4,6 +4,7 @@ import { FieldError } from '../../../../components/ui/FieldError'
 import { Input } from '../../../../components/ui/Input'
 import { Label } from '../../../../components/ui/Label'
 import { Modal } from '../../../../components/ui/Modal'
+import { PhotoUploadField } from '../../../../components/ui/PhotoUploadField'
 import { Select } from '../../../../components/ui/Select'
 import { Textarea } from '../../../../components/ui/Textarea'
 import {
@@ -76,17 +77,12 @@ export function ProgramaFormModal({
       className="max-h-[90dvh]"
     >
       <Modal.Header>
-        <div>
-          <h2
-            id={titleId}
-            className="font-serif text-xl font-semibold tracking-tight text-ink"
-          >
-            {isEditing ? 'Editar Programa Académico' : 'Registrar Nuevo Programa'}
-          </h2>
-          <p className="mt-0.5 text-xs text-ink-secondary">
-            Configura código, nivel, coordinación y parámetros del plan de estudios.
-          </p>
-        </div>
+        <h2
+          id={titleId}
+          className="font-serif text-xl font-semibold tracking-tight text-ink"
+        >
+          {isEditing ? 'Editar Programa Académico' : 'Registrar Nuevo Programa'}
+        </h2>
         <Modal.CloseButton
           ref={closeRef}
           onClick={onClose}
@@ -105,7 +101,7 @@ export function ProgramaFormModal({
                 id="prg-codigo"
                 value={form.codigo}
                 onChange={(e) => handleFieldChange('codigo', e.target.value)}
-                placeholder="Ej. MGD"
+                placeholder="Código del programa"
                 error={Boolean(errors.codigo)}
                 className="font-mono uppercase"
               />
@@ -120,7 +116,7 @@ export function ProgramaFormModal({
                 id="prg-nombre"
                 value={form.nombre}
                 onChange={(e) => handleFieldChange('nombre', e.target.value)}
-                placeholder="Ej. Maestría en Gestión de Proyectos"
+                placeholder="Maestría en Gerencia Ambiental"
                 error={Boolean(errors.nombre)}
               />
               <FieldError message={errors.nombre} />
@@ -153,7 +149,7 @@ export function ProgramaFormModal({
                 id="prg-plan"
                 value={form.versionPlan}
                 onChange={(e) => handleFieldChange('versionPlan', e.target.value)}
-                placeholder="Ej. Plan 2026-A"
+                placeholder="Plan 2026-A"
                 error={Boolean(errors.versionPlan)}
               />
               <FieldError message={errors.versionPlan} />
@@ -180,7 +176,7 @@ export function ProgramaFormModal({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="sm:col-span-1">
               <Label htmlFor="prg-uc" required>
-                UC mínimas
+                Unidades de crédito mínimas
               </Label>
               <Input
                 id="prg-uc"
@@ -197,7 +193,7 @@ export function ProgramaFormModal({
 
             <div className="sm:col-span-1">
               <Label htmlFor="prg-permanencia" required>
-                Permanencia máx. (años)
+                Permanencia máxima (años)
               </Label>
               <Input
                 id="prg-permanencia"
@@ -222,7 +218,7 @@ export function ProgramaFormModal({
                 id="prg-coordinador"
                 value={form.coordinador}
                 onChange={(e) => handleFieldChange('coordinador', e.target.value)}
-                placeholder="Ej. Dr. Alberto Salas"
+                placeholder="Nombre completo del coordinador"
                 error={Boolean(errors.coordinador)}
               />
               <FieldError message={errors.coordinador} />
@@ -256,6 +252,13 @@ export function ProgramaFormModal({
               <FieldError message={errors.vigenciaFin} />
             </div>
           </div>
+
+          <PhotoUploadField
+            value={form.coordinadorFotoUrl}
+            name={form.coordinador}
+            onChange={(dataUrl) => handleFieldChange('coordinadorFotoUrl', dataUrl)}
+            label="Fotografía del coordinador designado"
+          />
 
           <div>
             <Label htmlFor="prg-observaciones">Observaciones</Label>

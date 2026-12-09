@@ -1,9 +1,7 @@
 import { Button } from '../../../../components/ui/Button'
+import { PersonAvatar } from '../../../../components/ui/PersonAvatar'
 import { cn } from '../../../../utils/cn'
-import {
-  getApellidosYNombres,
-  getNombreCompleto,
-} from '../../../../utils/personFormatters'
+import { getApellidosYNombres } from '../../../../utils/personFormatters'
 import {
   formatEtapaFormal,
   getJuradoDetalle,
@@ -12,19 +10,16 @@ import {
 
 function getAccionContextual(estado) {
   if (estado === 'Jurado por Designar') return 'Designar Jurado'
-  if (estado === 'Proyecto en Revisión' || estado === 'Correcciones de Proyecto') {
+  if (
+    estado === 'Proyecto en Revisión' ||
+    estado === 'Correcciones de Proyecto'
+  ) {
     return 'Registrar Dictamen'
   }
   if (estado === 'Rústico en Revisión' || estado === 'Entrevista Privada') {
     return 'Entrevista Privada'
   }
   return null
-}
-
-function formatTutorTexto(tutor) {
-  if (!tutor) return 'Sin tutor asignado'
-  const nombre = getNombreCompleto(tutor)
-  return tutor.gradoAcademico ? `${tutor.gradoAcademico} · ${nombre}` : nombre
 }
 
 export function EntrevistasTabla({
@@ -54,8 +49,8 @@ export function EntrevistasTabla({
 
   return (
     <section
-      aria-label="Listado institucional de entrevistas y revisiones"
-      className="overflow-hidden rounded-[var(--radius-lg)] border border-edge bg-surface shadow-xs"
+      aria-label="Listado de entrevistas y revisiones"
+      className="overflow-hidden rounded-[var(--radius-lg)] border border-edge bg-surface"
     >
       {items.length === 0 ? (
         <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
@@ -75,33 +70,23 @@ export function EntrevistasTabla({
         </div>
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[1360px] border-collapse text-left text-sm">
-            <thead className="bg-surface-subtle text-xs font-semibold tracking-wider text-ink-secondary uppercase">
+          <table className="w-full min-w-[1180px] border-collapse text-left">
+            <thead className="border-b border-edge bg-surface-subtle text-xs font-semibold tracking-wider text-ink-muted uppercase">
               <tr>
                 <th className="px-4 py-3 whitespace-nowrap">Cédula</th>
                 <th className="px-4 py-3 whitespace-nowrap">Participante</th>
-                <th className="px-4 py-3 whitespace-nowrap">
-                  Programa Académico
-                </th>
-                <th className="px-4 py-3 whitespace-nowrap">
-                  Título de la Investigación
-                </th>
-                <th className="px-4 py-3 whitespace-nowrap">Tutor</th>
+                <th className="px-4 py-3 whitespace-nowrap">Programa</th>
+                <th className="px-4 py-3 whitespace-nowrap">Título</th>
                 <th className="px-4 py-3 whitespace-nowrap">
                   Jurado Evaluador
                 </th>
-                <th className="px-4 py-3 whitespace-nowrap">
-                  Etapa del Trámite
-                </th>
-                <th className="px-4 py-3 whitespace-nowrap">
-                  Plazo Reglamentario
-                </th>
+                <th className="px-4 py-3 whitespace-nowrap">Etapa y Plazo</th>
                 <th className="px-4 py-3 text-right whitespace-nowrap">
-                  Acciones
+                  Acción
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-edge">
+            <tbody className="divide-y divide-edge text-sm">
               {items.map((item) => {
                 const participanteNombre = getApellidosYNombres(
                   item.participante,
@@ -113,89 +98,79 @@ export function EntrevistasTabla({
                 return (
                   <tr
                     key={item.id}
-                    className="align-top transition-colors duration-150 hover:bg-surface-subtle/50"
+                    className="align-top transition-colors duration-150 hover:bg-surface-subtle/40"
                   >
-                    <td className="px-4 py-3.5 font-mono text-xs whitespace-nowrap text-ink-secondary tabular-nums">
+                    <td className="px-4 py-3.5 font-mono whitespace-nowrap text-ink-secondary tabular-nums">
                       {item.participante?.cedula || '—'}
                     </td>
 
-                    <td className="px-4 py-3.5 font-medium text-ink">
-                      {participanteNombre}
+                    <td className="min-w-[190px] px-4 py-3.5 font-medium text-ink">
+                      <div className="flex items-center gap-2.5">
+                        <PersonAvatar
+                          src={item.participante?.fotoUrl}
+                          name={`${item.participante?.nombres ?? ''} ${item.participante?.apellidos ?? ''}`.trim()}
+                          size="xs"
+                        />
+                        <span>{participanteNombre}</span>
+                      </div>
                     </td>
 
-                    <td className="min-w-[200px] px-4 py-3.5 text-xs text-ink-secondary">
+                    <td className="min-w-[200px] px-4 py-3.5 text-ink-secondary">
                       {item.programa}
                     </td>
 
-                    <td className="max-w-[280px] min-w-[230px] px-4 py-3.5 text-sm text-ink">
+                    <td className="max-w-[270px] min-w-[220px] px-4 py-3.5 text-ink">
                       <p title={item.titulo} className="line-clamp-2">
                         {item.titulo}
                       </p>
                     </td>
 
-                    <td className="min-w-[170px] px-4 py-3.5 text-xs text-ink-secondary">
-                      {formatTutorTexto(item.tutor)}
-                    </td>
-
-                    <td className="min-w-[240px] px-4 py-3.5 text-xs text-ink-secondary">
+                    <td className="min-w-[230px] px-4 py-3.5 text-ink-secondary">
                       {!jurado.designado ? (
                         <span className="text-ink-muted">
                           Sin jurado designado
                         </span>
                       ) : (
-                        <div className="space-y-0.5 leading-relaxed">
+                        <div className="space-y-1">
                           <p className="text-ink">
-                            <span className="font-medium">Presidente:</span>{' '}
-                            {jurado.presidente.nombre}
+                            Presidente: {jurado.presidente.nombre}
                             {jurado.presidente.esExterno ? ' (Externo)' : ''}
                           </p>
-                          {jurado.principales.length > 0 && (
-                            <p>
-                              <span className="font-medium text-ink">
-                                Principales:
-                              </span>{' '}
-                              {jurado.principales
-                                .map((m) =>
-                                  m.esExterno
-                                    ? `${m.nombre} (Externo)`
-                                    : m.nombre,
-                                )
-                                .join(', ')}
-                            </p>
-                          )}
-                          <p className="text-ink-muted tabular-nums">
-                            Suplentes: {jurado.suplentesTexto}
+                          <p className="text-xs text-ink-secondary">
+                            {jurado.principales.length > 0
+                              ? `Principales: ${jurado.principales.map((m) => (m.esExterno ? `${m.nombre} (Externo)` : m.nombre)).join(', ')} · `
+                              : ''}
+                            {jurado.suplentesTexto}
                           </p>
                         </div>
                       )}
                     </td>
 
-                    <td className="px-4 py-3.5 text-xs font-medium whitespace-nowrap text-ink">
-                      {formatEtapaFormal(item.estado)}
-                    </td>
-
-                    <td className="px-4 py-3.5 text-xs whitespace-nowrap tabular-nums">
-                      <span
+                    <td className="min-w-[180px] px-4 py-3.5 whitespace-nowrap">
+                      <p className="font-medium text-ink">
+                        {formatEtapaFormal(item.estado)}
+                      </p>
+                      <p
                         className={cn(
+                          'mt-0.5 text-xs tabular-nums',
                           plazo.vencido
-                            ? 'font-semibold text-ink underline decoration-edge-strong underline-offset-4'
+                            ? 'font-semibold text-danger'
                             : 'text-ink-secondary',
                         )}
                       >
                         {plazo.texto}
-                      </span>
+                      </p>
                     </td>
 
                     <td className="px-4 py-3.5 text-right whitespace-nowrap">
                       <div className="inline-flex items-center justify-end gap-2">
-                        <button
-                          type="button"
+                        <Button
+                          variant="ghost"
+                          size="sm"
                           onClick={() => onView(item.id)}
-                          className="text-xs font-medium text-ink-secondary underline-offset-4 transition-colors hover:text-ink hover:underline"
                         >
-                          Ver Ficha
-                        </button>
-
+                          Ver ficha
+                        </Button>
                         {accionLabel && (
                           <Button
                             variant="secondary"

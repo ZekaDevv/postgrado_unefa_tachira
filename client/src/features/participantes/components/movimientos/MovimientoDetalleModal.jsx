@@ -3,6 +3,7 @@ import { CheckCircle2, XCircle } from 'lucide-react'
 import { Button } from '../../../../components/ui/Button'
 import { Label } from '../../../../components/ui/Label'
 import { Modal } from '../../../../components/ui/Modal'
+import { PersonAvatar } from '../../../../components/ui/PersonAvatar'
 import { Textarea } from '../../../../components/ui/Textarea'
 import { getApellidosYNombres } from '../../utils/participantesSelectors'
 import {
@@ -45,30 +46,32 @@ export function MovimientoDetalleModal({ item, onClose, onResolver }) {
       size="2xl"
       className="max-h-[90dvh]"
     >
-      <Modal.Header className="py-4.5">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
-            <span className="font-mono font-medium text-ink tabular-nums">
-              {movimiento.id}
-            </span>
-            <span aria-hidden="true">·</span>
-            <TipoMovimientoBadge tipo={movimiento.tipo} />
-            <EstadoSolicitudBadge estado={movimiento.estado} />
+      <Modal.Header className="items-start py-5">
+        <div className="flex min-w-0 items-start gap-4">
+          <PersonAvatar
+            src={participante.fotoUrl}
+            name={`${participante.nombres} ${participante.apellidos}`}
+            variant="carnet"
+            size="lg"
+          />
+          <div className="min-w-0 space-y-1.5">
+            <h2
+              id={titleId}
+              className="font-serif text-xl font-semibold tracking-tight text-ink"
+            >
+              {getApellidosYNombres(participante)}
+            </h2>
+            <p className="font-mono text-xs text-ink tabular-nums">
+              {movimiento.id} · {participante.cedula}
+            </p>
+            <p className="text-sm font-medium text-ink">
+              {participante.programa} · Cohorte {participante.cohorte}
+            </p>
+            <div className="flex flex-wrap items-center gap-2 pt-0.5">
+              <TipoMovimientoBadge tipo={movimiento.tipo} />
+              <EstadoSolicitudBadge estado={movimiento.estado} />
+            </div>
           </div>
-
-          <h2
-            id={titleId}
-            className="mt-1.5 font-serif text-xl font-semibold tracking-tight text-ink"
-          >
-            {getApellidosYNombres(participante)}
-          </h2>
-
-          <p className="mt-0.5 text-xs text-ink-secondary">
-            {participante.programa} · Cohorte {participante.cohorte} ·{' '}
-            <span className="font-mono tabular-nums">
-              {participante.cedula}
-            </span>
-          </p>
         </div>
 
         <Modal.CloseButton

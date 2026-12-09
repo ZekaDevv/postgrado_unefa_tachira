@@ -1,16 +1,10 @@
 import { SearchInput } from '../../../../components/ui/SearchInput'
 import { Select } from '../../../../components/ui/Select'
-import { NOMBRES_PROGRAMAS_INVESTIGACION } from '../../constants/investigacionConstants'
 import { ESTADOS_FASE_PROYECTOS } from '../../hooks/useProyectosLineasView'
 
 export function ProyectosFiltros({
   searchQuery,
   onSearchChange,
-  programaFilter,
-  onProgramaChange,
-  lineaFilter,
-  onLineaChange,
-  lineasDisponibles,
   estadoFilter,
   onEstadoChange,
   filteredCount,
@@ -20,16 +14,16 @@ export function ProyectosFiltros({
 }) {
   return (
     <section
-      aria-label="Filtros de proyectos y líneas de investigación"
-      className="border border-edge bg-surface p-3.5"
+      aria-label="Filtros de proyectos de investigación"
+      className="rounded-[var(--radius-lg)] border border-edge bg-surface p-4"
     >
-      <div className="grid grid-cols-1 gap-3 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-4">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-12 md:items-end">
+        <div className="md:col-span-8">
           <label
             htmlFor="inv-proy-search"
-            className="mb-1 block text-[11px] font-semibold tracking-wider text-ink-secondary uppercase"
+            className="mb-1.5 block text-xs font-semibold tracking-wider text-ink-muted uppercase"
           >
-            Buscar por cédula, participante o título
+            Buscar participante o título
           </label>
           <SearchInput
             id="inv-proy-search"
@@ -40,52 +34,10 @@ export function ProyectosFiltros({
           />
         </div>
 
-        <div className="lg:col-span-3">
-          <label
-            htmlFor="inv-proy-programa"
-            className="mb-1 block text-[11px] font-semibold tracking-wider text-ink-secondary uppercase"
-          >
-            Programa Académico
-          </label>
-          <Select
-            id="inv-proy-programa"
-            value={programaFilter}
-            onChange={(e) => onProgramaChange(e.target.value)}
-          >
-            <option value="">Todos los programas académicos</option>
-            {NOMBRES_PROGRAMAS_INVESTIGACION.map((prog) => (
-              <option key={prog} value={prog}>
-                {prog}
-              </option>
-            ))}
-          </Select>
-        </div>
-
-        <div className="lg:col-span-3">
-          <label
-            htmlFor="inv-proy-linea"
-            className="mb-1 block text-[11px] font-semibold tracking-wider text-ink-secondary uppercase"
-          >
-            Línea de Investigación
-          </label>
-          <Select
-            id="inv-proy-linea"
-            value={lineaFilter}
-            onChange={(e) => onLineaChange(e.target.value)}
-          >
-            <option value="">Todas las líneas de investigación</option>
-            {lineasDisponibles.map((linea) => (
-              <option key={linea} value={linea}>
-                {linea}
-              </option>
-            ))}
-          </Select>
-        </div>
-
-        <div className="lg:col-span-2">
+        <div className="md:col-span-4">
           <label
             htmlFor="inv-proy-estado"
-            className="mb-1 block text-[11px] font-semibold tracking-wider text-ink-secondary uppercase"
+            className="mb-1.5 block text-xs font-semibold tracking-wider text-ink-muted uppercase"
           >
             Etapa
           </label>
@@ -104,17 +56,19 @@ export function ProyectosFiltros({
         </div>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-edge pt-2.5 text-xs text-ink-muted">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-edge pt-2.5 text-xs text-ink-secondary">
         <span className="tabular-nums">
-          Mostrando <strong className="font-semibold text-ink">{filteredCount}</strong> de{' '}
-          <strong className="font-semibold text-ink">{totalCount}</strong> proyectos
+          Mostrando{' '}
+          <strong className="font-semibold text-ink">{filteredCount}</strong> de{' '}
+          <strong className="font-semibold text-ink">{totalCount}</strong>{' '}
+          proyectos del programa
         </span>
 
         {hasActiveFilters && (
           <button
             type="button"
             onClick={onResetFilters}
-            className="font-medium text-ink-secondary underline-offset-4 transition-colors hover:text-ink hover:underline"
+            className="font-medium text-accent underline-offset-4 transition-colors hover:underline"
           >
             Limpiar filtros
           </button>

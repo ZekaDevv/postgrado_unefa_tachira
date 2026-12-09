@@ -1,15 +1,13 @@
 import { useCallback, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router'
+import { useParticipantes } from '../../participantes/hooks/useParticipantes'
+import { filterSeccionesOferta } from '../utils/programacionFilters'
 import {
-  collectAulasFilterOptions,
-  filterSeccionesOferta,
-  groupSeccionesByCohorte,
-} from '../utils/programacionFilters'
-import {
-  computePeriodoKpis,
+  buildProgramaOfertaResumen,
+  enrichCohortesConInscritos,
   enrichSeccionesPeriodo,
   sortPeriodosCronologicamente,
 } from '../utils/programacionSelectors'
-import { useCohortesView } from './useCohortesView'
 
 export function usePeriodosOfertaView({
   periodos,
@@ -18,6 +16,8 @@ export function usePeriodosOfertaView({
   docentesById,
   programas,
 }) {
+  const { participantes } = useParticipantes()
+
   const sortedPeriodos = useMemo(
     () => sortPeriodosCronologicamente(periodos),
     [periodos],
@@ -28,14 +28,14 @@ export function usePeriodosOfertaView({
     return active?.id ?? sortedPeriodos[0]?.id ?? ''
   })
 
+  const [searchParams, setSearchParams] = useSearchParams()
+  const paramPrograma = searchParams.get('programa')
+
   const [activeTab, setActiveTab] = useState('oferta')
-  const [ofertaViewMode, setOfertaViewMode] = useState('tabla')
 
   const [searchQuery, setSearchQuery] = useState('')
-  const [programaFilter, setProgramaFilter] = useState('')
   const [cohorteFilter, setCohorteFilter] = useState('')
   const [terminoFilter, setTerminoFilter] = useState('')
-  const [aulaFilter, setAulaFilter] = useState('')
   const [estadoFilter, setEstadoFilter] = useState('')
   const [onlyAlertas, setOnlyAlertas] = useState(false)
 
@@ -50,16 +50,19 @@ export function usePeriodosOfertaView({
 
   const activePeriodoId = selectedPeriodo?.id ?? ''
 
-  const handleSelectPeriodo = useCallback((nextPeriodoId) => {
-    setSelectedPeriodoId(nextPeriodoId)
-    setCohorteFilter('')
-  }, [])
+  const selectedPrograma = useMemo(() => {
+    if (!paramPrograma) return null
+    return (
+      programas.find(
+        (p) => p.nombre === paramPrograma || p.id === paramPrograma,
+      ) ?? null
+    )
+  }, [programas, paramPrograma])
+
+  const selectedProgramaId = selectedPrograma?.id ?? ''
 
   const cohortesPeriodoRaw = useMemo(
-    () =>
-      cohortes
-        .filter((c) => c.periodoId === activePeriodoId)
-        .sort((a, b) => a.programaNombre.localeCompare(b.programaNombre, 'es')),
+    () => cohortes.filter((c) => c.periodoId === activePeriodoId),
     [cohortes, activePeriodoId],
   )
 
@@ -74,143 +77,151 @@ export function usePeriodosOfertaView({
       if (sec.estado === 'Suspendida') return
       counts[sec.cohorteId] = (counts[sec.cohorteId] ?? 0) + 1
     })
-    return cohortesPeriodoRaw.map((coh) => ({
+    const conSecciones = cohortesPeriodoRaw.map((coh) => ({
       ...coh,
       _seccionesCount: counts[coh.id] ?? 0,
     }))
-  }, [cohortesPeriodoRaw, seccionesPeriodoRaw])
-
-  const cohortesView = useCohortesView({ cohortesPeriodo, programas })
-
-  const cohortesDisponiblesParaFiltro = useMemo(
-    () =>
-      cohortesPeriodo.filter((coh) =>
-        programaFilter ? coh.programaId === programaFilter : true,
-      ),
-    [cohortesPeriodo, programaFilter],
-  )
-
-  const handleProgramaFilterChange = useCallback(
-    (nextPrograma) => {
-      setProgramaFilter(nextPrograma)
-      if (nextPrograma && cohorteFilter) {
-        const match = cohortesPeriodo.find((c) => c.id === cohorteFilter)
-        if (match && match.programaId !== nextPrograma) {
-          setCohorteFilter('')
-        }
-      }
-    },
-    [cohorteFilter, cohortesPeriodo],
-  )
+    return enrichCohortesConInscritos(conSecciones, participantes)
+  }, [cohortesPeriodoRaw, seccionesPeriodoRaw, participantes])
 
   const seccionesPeriodo = useMemo(
     () => enrichSeccionesPeriodo(seccionesPeriodoRaw, docentesById),
     [seccionesPeriodoRaw, docentesById],
   )
 
-  const aulasFilterOptions = useMemo(
-    () => collectAulasFilterOptions(seccionesPeriodo),
-    [seccionesPeriodo],
+  const programasResumenCards = useMemo(
+    () =>
+      buildProgramaOfertaResumen(programas, cohortesPeriodo, seccionesPeriodo),
+    [programas, cohortesPeriodo, seccionesPeriodo],
+  )
+
+  const cohortesPrograma = useMemo(
+    () =>
+      selectedProgramaId
+        ? cohortesPeriodo
+            .filter((c) => c.programaId === selectedProgramaId)
+            .sort((a, b) =>
+              String(b.codigoCohorte).localeCompare(String(a.codigoCohorte)),
+            )
+        : [],
+    [cohortesPeriodo, selectedProgramaId],
+  )
+
+  const seccionesPrograma = useMemo(
+    () =>
+      selectedProgramaId
+        ? seccionesPeriodo.filter((s) => s.programaId === selectedProgramaId)
+        : [],
+    [seccionesPeriodo, selectedProgramaId],
   )
 
   const filteredSecciones = useMemo(
     () =>
-      filterSeccionesOferta(seccionesPeriodo, {
+      filterSeccionesOferta(seccionesPrograma, {
         searchQuery,
-        programaFilter,
+        programaFilter: selectedProgramaId,
         cohorteFilter,
         terminoFilter,
-        aulaFilter,
         estadoFilter,
         onlyAlertas,
       }),
     [
-      seccionesPeriodo,
+      seccionesPrograma,
       searchQuery,
-      programaFilter,
+      selectedProgramaId,
       cohorteFilter,
       terminoFilter,
-      aulaFilter,
       estadoFilter,
       onlyAlertas,
     ],
   )
 
-  const ofertaAgrupada = useMemo(
-    () => groupSeccionesByCohorte(filteredSecciones, cohortesPeriodo),
-    [filteredSecciones, cohortesPeriodo],
-  )
-
-  const kpis = useMemo(
-    () => computePeriodoKpis(cohortesPeriodo, seccionesPeriodo),
-    [cohortesPeriodo, seccionesPeriodo],
+  const alertasProgramaCount = useMemo(
+    () => seccionesPrograma.filter((s) => s._hasAlertas).length,
+    [seccionesPrograma],
   )
 
   const hasActiveFilters = Boolean(
     searchQuery.trim() ||
-      programaFilter ||
       cohorteFilter ||
       terminoFilter ||
-      aulaFilter ||
       estadoFilter ||
       onlyAlertas,
   )
 
   const resetFilters = useCallback(() => {
     setSearchQuery('')
-    setProgramaFilter('')
     setCohorteFilter('')
     setTerminoFilter('')
-    setAulaFilter('')
     setEstadoFilter('')
     setOnlyAlertas(false)
   }, [])
 
-  const verOfertaDeCohorte = useCallback(
-    (cohorteId) => {
+  const handleSelectPeriodo = useCallback(
+    (nextPeriodoId) => {
+      setSelectedPeriodoId(nextPeriodoId)
       resetFilters()
-      setCohorteFilter(cohorteId)
-      setActiveTab('oferta')
     },
     [resetFilters],
   )
+
+  const handleSelectPrograma = useCallback(
+    (programaId) => {
+      const match = programas.find(
+        (p) => p.id === programaId || p.nombre === programaId,
+      )
+      const next = new URLSearchParams(searchParams)
+      if (match) {
+        next.set('programa', match.nombre)
+      } else {
+        next.delete('programa')
+      }
+      setSearchParams(next, { replace: true })
+      setActiveTab('oferta')
+      resetFilters()
+    },
+    [programas, searchParams, setSearchParams, resetFilters],
+  )
+
+  const handleClearPrograma = useCallback(() => {
+    const next = new URLSearchParams(searchParams)
+    next.delete('programa')
+    setSearchParams(next, { replace: true })
+    resetFilters()
+  }, [searchParams, setSearchParams, resetFilters])
 
   return {
     sortedPeriodos,
     selectedPeriodo,
     handleSelectPeriodo,
+    selectedProgramaId,
+    selectedPrograma,
+    handleSelectPrograma,
+    handleClearPrograma,
+    programasResumenCards,
     activeTab,
     setActiveTab,
-    ofertaViewMode,
-    setOfertaViewMode,
     cohortesPeriodo,
-    cohortesDisponiblesParaFiltro,
+    cohortesPrograma,
     seccionesPeriodo,
+    seccionesPrograma,
     filteredSecciones,
-    ofertaAgrupada,
-    aulasFilterOptions,
-    kpis,
+    alertasProgramaCount,
     ofertaFilters: {
       searchQuery,
-      programaFilter,
       cohorteFilter,
       terminoFilter,
-      aulaFilter,
       estadoFilter,
       onlyAlertas,
     },
     ofertaSetters: {
       setSearchQuery,
-      handleProgramaFilterChange,
       setCohorteFilter,
       setTerminoFilter,
-      setAulaFilter,
       setEstadoFilter,
       setOnlyAlertas,
     },
     hasActiveFilters,
     resetFilters,
-    cohortesView,
-    verOfertaDeCohorte,
   }
 }

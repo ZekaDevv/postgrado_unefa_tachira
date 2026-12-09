@@ -5,7 +5,6 @@ import {
   CATEGORIAS_ACTIVIDAD,
   ESTADOS_ACTIVIDAD,
   PERIODOS_PLANIFICACION,
-  PROGRAMAS_PLANIFICACION,
 } from '../../constants/planificacionConstants'
 
 export function CalendarioFiltersBar({
@@ -13,8 +12,6 @@ export function CalendarioFiltersBar({
   onSearchChange,
   categoriaFilter,
   onCategoriaChange,
-  programaFilter,
-  onProgramaChange,
   periodoFilter,
   onPeriodoChange,
   estadoFilter,
@@ -30,7 +27,7 @@ export function CalendarioFiltersBar({
       className="rounded-[var(--radius-lg)] border border-edge bg-surface p-3.5 shadow-xs"
     >
       <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
-        <div className="md:col-span-4">
+        <div className="md:col-span-5">
           <label
             htmlFor="cal-search"
             className="mb-1 block text-xs font-semibold tracking-wider text-ink-secondary uppercase"
@@ -42,7 +39,7 @@ export function CalendarioFiltersBar({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             onClear={() => onSearchChange('')}
-            placeholder="Ej. CAL-003, defensa o Consejo"
+            placeholder="Ej. CAL-003, defensa o Rivas"
           />
         </div>
 
@@ -68,27 +65,6 @@ export function CalendarioFiltersBar({
         </div>
 
         <div className="md:col-span-2">
-          <label
-            htmlFor="cal-filter-programa"
-            className="mb-1 block text-xs font-semibold tracking-wider text-ink-secondary uppercase"
-          >
-            Programa
-          </label>
-          <Select
-            id="cal-filter-programa"
-            value={programaFilter}
-            onChange={(e) => onProgramaChange(e.target.value)}
-          >
-            <option value="">Todos</option>
-            {PROGRAMAS_PLANIFICACION.map((prog) => (
-              <option key={prog} value={prog}>
-                {prog}
-              </option>
-            ))}
-          </Select>
-        </div>
-
-        <div className="md:col-span-1">
           <label
             htmlFor="cal-filter-periodo"
             className="mb-1 block text-xs font-semibold tracking-wider text-ink-secondary uppercase"

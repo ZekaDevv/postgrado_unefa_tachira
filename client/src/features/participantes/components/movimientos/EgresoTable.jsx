@@ -1,5 +1,6 @@
 import { ClipboardCheck } from 'lucide-react'
 import { Button } from '../../../../components/ui/Button'
+import { PersonAvatar } from '../../../../components/ui/PersonAvatar'
 import { ProgressBar } from '../../../../components/ui/ProgressBar'
 import { cn } from '../../../../utils/cn'
 import { getApellidosYNombres } from '../../utils/participantesSelectors'
@@ -41,13 +42,22 @@ export function EgresoTable({ items, onVerifyEgreso }) {
                     className="transition-colors duration-150 hover:bg-surface-subtle/60"
                   >
                     <td className="px-4 py-3 align-top">
-                      <p className="font-medium text-ink">
-                        {getApellidosYNombres(item)}
-                      </p>
-                      <div className="mt-0.5 flex items-center gap-1.5 font-mono text-xs text-ink-muted tabular-nums">
-                        <span>{item.cedula}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{item.expediente}</span>
+                      <div className="flex items-start gap-2.5">
+                        <PersonAvatar
+                          src={item.fotoUrl}
+                          name={`${item.nombres} ${item.apellidos}`}
+                          size="sm"
+                        />
+                        <div className="min-w-0">
+                          <p className="font-medium text-ink">
+                            {getApellidosYNombres(item)}
+                          </p>
+                          <div className="mt-0.5 flex items-center gap-1.5 font-mono text-xs text-ink-muted tabular-nums">
+                            <span>{item.cedula}</span>
+                            <span aria-hidden="true">·</span>
+                            <span>{item.expediente}</span>
+                          </div>
+                        </div>
                       </div>
                     </td>
 

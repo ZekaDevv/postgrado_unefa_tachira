@@ -1,21 +1,19 @@
 import { Button } from '../../../../components/ui/Button'
+import { PersonAvatar } from '../../../../components/ui/PersonAvatar'
+import { cn } from '../../../../utils/cn'
 import { getApellidosYNombres } from '../../../../utils/personFormatters'
 import {
   formatEstadoCierreFormal,
-  formatVeredictoFormal,
   getJuradoDefensaDetalle,
 } from '../../hooks/useDefensasVeredictosView'
 
-function formatFechaLugar(item) {
+function formatFechaHora(item) {
   if (item.estado === 'Apto para Defensa' || !item.defensa?.fecha) {
-    return { linea1: 'Pendiente por programar', linea2: '' }
+    return 'Pendiente por programar'
   }
-  const horaTexto = item.defensa.hora ? ` · ${item.defensa.hora}` : ''
-  const lugarTexto = item.defensa.lugar || item.defensa.modalidad || ''
-  return {
-    linea1: `${item.defensa.fecha}${horaTexto}`,
-    linea2: lugarTexto,
-  }
+  return item.defensa.hora
+    ? `${item.defensa.fecha} · ${item.defensa.hora}`
+    : item.defensa.fecha
 }
 
 export function DefensasTabla({
@@ -25,17 +23,25 @@ export function DefensasTabla({
   onView,
   onProgramarDefensa,
   onRegistrarVeredicto,
-  onImprimirActa,
 }) {
   return (
     <section
-      aria-label="Listado institucional de defensas y veredictos"
-      className="overflow-hidden rounded-[var(--radius-lg)] border border-edge bg-surface shadow-xs"
+      aria-label="Próximas defensas programadas"
+      className="overflow-hidden rounded-[var(--radius-lg)] border border-edge bg-surface"
     >
+      <div className="flex items-center justify-between border-b border-edge px-4 py-3">
+        <h2 className="font-serif text-lg font-semibold text-ink">
+          Próximas Defensas Programadas
+        </h2>
+        <span className="text-xs font-semibold text-ink-secondary tabular-nums">
+          {items.length}
+        </span>
+      </div>
+
       {items.length === 0 ? (
-        <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
+        <div className="flex flex-col items-center justify-center px-6 py-10 text-center">
           <p className="text-sm font-medium text-ink">
-            No se encontraron expedientes en esta etapa.
+            No hay defensas pendientes o programadas con los filtros actuales.
           </p>
           {hasActiveFilters && (
             <Button
@@ -50,164 +56,116 @@ export function DefensasTabla({
         </div>
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[1440px] border-collapse text-left text-sm">
-            <thead className="bg-surface-subtle text-xs font-semibold tracking-wider text-ink-secondary uppercase">
+          <table className="w-full min-w-[1140px] border-collapse text-left">
+            <thead className="border-b border-edge bg-surface-subtle text-xs font-semibold tracking-wider text-ink-muted uppercase">
               <tr>
-                <th className="px-4 py-3 whitespace-nowrap">Cédula</th>
-                <th className="px-4 py-3 whitespace-nowrap">Participante</th>
+                <th className="px-4 py-3 whitespace-nowrap">Fecha y Hora</th>
+                <th className="px-4 py-3 whitespace-nowrap">Lugar</th>
                 <th className="px-4 py-3 whitespace-nowrap">
-                  Programa Académico
+                  Participante y Programa
                 </th>
-                <th className="px-4 py-3 whitespace-nowrap">
-                  Título de la Investigación
-                </th>
-                <th className="px-4 py-3 whitespace-nowrap">
-                  Jurado Evaluador
-                </th>
-                <th className="px-4 py-3 whitespace-nowrap">Fecha y Lugar</th>
-                <th className="px-4 py-3 whitespace-nowrap">
-                  Calificación y Veredicto
-                </th>
-                <th className="px-4 py-3 whitespace-nowrap">
-                  Estado del Cierre
-                </th>
+                <th className="px-4 py-3 whitespace-nowrap">Título</th>
+                <th className="px-4 py-3 whitespace-nowrap">Jurado</th>
                 <th className="px-4 py-3 text-right whitespace-nowrap">
-                  Acciones
+                  Acción
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-edge">
+            <tbody className="divide-y divide-edge text-sm">
               {items.map((item) => {
                 const participanteNombre = getApellidosYNombres(
                   item.participante,
                 )
                 const jurado = getJuradoDefensaDetalle(item)
-                const fechaLugar = formatFechaLugar(item)
-                const veredicto = formatVeredictoFormal(item.veredicto)
-
                 const esApto = item.estado === 'Apto para Defensa'
-                const esProgramadaOReprogramada =
-                  item.estado === 'Defensa Programada' ||
-                  item.estado === 'Suspendida / Reprogramada'
-                const puedeEditarVeredicto =
-                  esProgramadaOReprogramada ||
-                  item.estado === 'Aprobado (Pend. Tomo)'
+                const esSuspendida = item.estado === 'Suspendida / Reprogramada'
 
                 return (
                   <tr
                     key={item.id}
-                    className="align-top transition-colors duration-150 hover:bg-surface-subtle/50"
+                    className="align-top transition-colors duration-150 hover:bg-surface-subtle/40"
                   >
-                    <td className="px-4 py-3.5 font-mono text-xs whitespace-nowrap text-ink-secondary tabular-nums">
-                      {item.participante?.cedula || '—'}
+                    <td className="min-w-[180px] px-4 py-3.5 whitespace-nowrap">
+                      <p className="font-medium text-ink tabular-nums">
+                        {formatFechaHora(item)}
+                      </p>
+                      <p
+                        className={cn(
+                          'mt-0.5 text-xs',
+                          esSuspendida
+                            ? 'font-medium text-warning'
+                            : esApto
+                              ? 'text-ink-muted'
+                              : 'text-accent',
+                        )}
+                      >
+                        {formatEstadoCierreFormal(item.estado)}
+                      </p>
                     </td>
 
-                    <td className="px-4 py-3.5 font-medium text-ink">
-                      {participanteNombre}
+                    <td className="min-w-[190px] px-4 py-3.5 text-ink-secondary">
+                      {item.defensa?.lugar || 'Por definir'}
                     </td>
 
-                    <td className="min-w-[200px] px-4 py-3.5 text-xs text-ink-secondary">
-                      {item.programa}
+                    <td className="min-w-[230px] px-4 py-3.5">
+                      <div className="flex items-start gap-2.5">
+                        <PersonAvatar
+                          src={item.participante?.fotoUrl}
+                          name={`${item.participante?.nombres ?? ''} ${item.participante?.apellidos ?? ''}`.trim()}
+                          size="sm"
+                        />
+                        <div className="min-w-0">
+                          <p className="font-medium text-ink">
+                            {participanteNombre}
+                          </p>
+                          <p className="mt-0.5 text-xs text-ink-secondary">
+                            {item.programa}
+                          </p>
+                        </div>
+                      </div>
                     </td>
 
-                    <td className="max-w-[260px] min-w-[220px] px-4 py-3.5 text-sm text-ink">
+                    <td className="max-w-[260px] min-w-[210px] px-4 py-3.5 text-ink">
                       <p title={item.titulo} className="line-clamp-2">
                         {item.titulo}
                       </p>
                     </td>
 
-                    <td className="min-w-[250px] px-4 py-3.5 text-xs text-ink-secondary">
-                      <div className="space-y-0.5 leading-relaxed">
-                        {jurado.presidente && (
-                          <p className="text-ink">
-                            <span className="font-medium">Presidente:</span>{' '}
-                            {jurado.presidente}
-                          </p>
-                        )}
-                        <p>
-                          <span className="font-medium text-ink">Tutor:</span>{' '}
-                          {jurado.tutor}
-                        </p>
-                        {jurado.principales.length > 0 && (
-                          <p>
-                            <span className="font-medium text-ink">
-                              Principales:
-                            </span>{' '}
-                            {jurado.principales.join(', ')}
-                          </p>
-                        )}
-                      </div>
-                    </td>
-
-                    <td className="min-w-[180px] px-4 py-3.5 text-xs text-ink-secondary">
-                      <p className="font-medium text-ink tabular-nums">
-                        {fechaLugar.linea1}
+                    <td className="min-w-[240px] px-4 py-3.5">
+                      <p className="text-ink">
+                        Presidente: {jurado.presidente || 'Sin asignar'}
                       </p>
-                      {fechaLugar.linea2 && (
-                        <p className="mt-0.5">{fechaLugar.linea2}</p>
-                      )}
-                    </td>
-
-                    <td className="min-w-[200px] px-4 py-3.5 text-xs">
-                      {!veredicto.evaluado ? (
-                        <span className="text-ink-muted">
-                          {veredicto.veredictoTexto}
-                        </span>
-                      ) : (
-                        <div className="space-y-0.5">
-                          <p className="font-semibold text-ink tabular-nums">
-                            {veredicto.calificacionTexto}
-                          </p>
-                          <p className="text-ink-secondary">
-                            {veredicto.veredictoTexto}
-                          </p>
-                        </div>
-                      )}
-                    </td>
-
-                    <td className="px-4 py-3.5 text-xs font-medium text-ink">
-                      {formatEstadoCierreFormal(item.estado)}
+                      <p className="mt-0.5 text-xs text-ink-secondary">
+                        Tutor: {jurado.tutor}
+                        {jurado.principales.length > 0
+                          ? ` · Principales: ${jurado.principales.join(', ')}`
+                          : ''}
+                      </p>
                     </td>
 
                     <td className="px-4 py-3.5 text-right whitespace-nowrap">
-                      <div className="inline-flex flex-wrap items-center justify-end gap-2">
-                        <button
-                          type="button"
+                      <div className="inline-flex items-center justify-end gap-2">
+                        <Button
+                          variant="ghost"
+                          size="sm"
                           onClick={() => onView(item.id)}
-                          className="text-xs font-medium text-ink-secondary underline-offset-4 transition-colors hover:text-ink hover:underline"
                         >
-                          Ver Ficha
-                        </button>
-
-                        {(esApto || esProgramadaOReprogramada) && (
+                          Ver ficha
+                        </Button>
+                        <Button
+                          variant="secondary"
+                          size="sm"
+                          onClick={() => onProgramarDefensa(item)}
+                        >
+                          {esApto ? 'Programar' : 'Reprogramar'}
+                        </Button>
+                        {!esApto && (
                           <Button
-                            variant="secondary"
-                            size="sm"
-                            onClick={() => onProgramarDefensa(item)}
-                          >
-                            {esApto
-                              ? 'Programar Defensa'
-                              : 'Reprogramar / Sustituir Jurado'}
-                          </Button>
-                        )}
-
-                        {puedeEditarVeredicto && (
-                          <Button
-                            variant="secondary"
+                            variant="primary"
                             size="sm"
                             onClick={() => onRegistrarVeredicto(item)}
                           >
                             Registrar Veredicto
-                          </Button>
-                        )}
-
-                        {veredicto.evaluado && (
-                          <Button
-                            variant="primary"
-                            size="sm"
-                            onClick={() => onImprimirActa(item)}
-                          >
-                            Imprimir Acta
                           </Button>
                         )}
                       </div>
